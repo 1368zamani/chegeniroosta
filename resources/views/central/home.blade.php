@@ -18,6 +18,9 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="preload" href="{{ asset('fonts/lalezar-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/mikhak-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/mikhak-bold.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=6">
     @include('partials.pwa')
     @include('partials.org-jsonld')
@@ -102,7 +105,7 @@
                     @foreach($news->take(5) as $fi => $fnews)
                         <div class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}">
                             @if($fnews->image)
-                                <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}">
+                                <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}" loading="{{ $fi === 0 ? 'eager' : 'lazy' }}" decoding="async"{!! $fi === 0 ? ' fetchpriority="high"' : '' !!}>
                             @endif
                             <div class="feat-cap">
                                 <span class="chip"><svg><use href="#i-news"/></svg> {{ $fnews->section->name ?? 'بخش' }}</span>
