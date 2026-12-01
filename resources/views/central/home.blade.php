@@ -105,7 +105,7 @@
                     @foreach($news->take(5) as $fi => $fnews)
                         <div class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}">
                             @if($fnews->image)
-                                <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}" loading="{{ $fi === 0 ? 'eager' : 'lazy' }}" decoding="async"{!! $fi === 0 ? ' fetchpriority="high"' : '' !!}>
+                                <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}" width="1600" height="900" loading="{{ $fi === 0 ? 'eager' : 'lazy' }}" decoding="async"{!! $fi === 0 ? ' fetchpriority="high"' : '' !!}>
                             @endif
                             <div class="feat-cap">
                                 <span class="chip"><svg><use href="#i-news"/></svg> {{ $fnews->section->name ?? 'بخش' }}</span>
@@ -153,7 +153,7 @@
                                 <a class="card {{ $__tone }}" href="{{ $__newsUrl($item) ?: '#' }}">
                                     <div class="img">
                                         @if($item->image)
-                                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy">
+                                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" width="640" height="400" loading="lazy" decoding="async">
                                         @else
                                             <span class="art">
                                                 <span class="glyph"><svg><use href="#i-news"/></svg></span>
