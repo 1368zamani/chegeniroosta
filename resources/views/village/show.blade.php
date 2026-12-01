@@ -1,10 +1,24 @@
+@php
+    $__villageLoc = $village->section ?: ('شهرستان ' . ($village->county ?: 'چگنی'));
+    $__villageSectionLabel = $village->section ? preg_replace('/^بخش\s+/u', '', $village->section) : null;
+    $__villageAutoText = 'روستای ' . $village->name . ' در ' . $__villageLoc . '، شهرستان ' . ($village->county ?: 'چگنی') . '، استان ' . ($village->province ?: 'لرستان') . ' واقع شده است.';
+    if (($village->population ?? 0) > 0) {
+        $__villageAutoText .= ' بر اساس اطلاعات ثبت‌شده، جمعیت این روستا ' . \App\Support\Number::fa(number_format((int) $village->population)) . ' نفر در قالب ' . \App\Support\Number::fa(number_format((int) $village->households)) . ' خانوار است.';
+    }
+    if ($village->dehyar_name) {
+        $__villageAutoText .= ' امور دهیاری روستا بر عهده ' . $village->dehyar_name . ' است.';
+    }
+    $__villageMeta = $village->description
+        ? \Illuminate\Support\Str::limit(strip_tags($village->description), 155)
+        : \Illuminate\Support\Str::limit($__villageAutoText, 155);
+@endphp
 <!DOCTYPE html>
 <html lang="fa-IR" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پایگاه اط‌رسانی روستای {{ $village->name }}</title>
-    <meta name="description" content="{{ $village->description ? \Illuminate\Support\Str::limit(strip_tags($village->description), 155) : 'اطلاعات و اخبار روستای ' . $village->name }}">
+    <meta name="description" content="{{ $__villageMeta }}">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#c94a2b">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -13,6 +27,7 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
     @include('partials.pwa')
+    @include('partials.village-place-schema')
 </head>
 <body class="v3-body">
 
@@ -60,7 +75,7 @@
         {{-- ══════════ هیرو ══════════ --}}
         <section class="hero">
             <div class="hero-copy reveal">
-                <span class="eyebrow"><i></i> روستای {{ $village->name }}@if($village->section) · بخش {{ $village->section }}@endif</span>
+                <span class="eyebrow"><i></i> روستای {{ $village->name }}@if($__villageSectionLabel) · بخش {{ $__villageSectionLabel }}@endif</span>
                 <h1>روستای <em>{{ $village->name }}</em></h1>
                 <p class="lede">
                     @if($village->welcome_text)
@@ -178,7 +193,7 @@
                         @elseif($village->history_text)
                             {!! nl2br(e($village->history_text)) !!}
                         @else
-                            <span class="vg-muted">توضیحات این روستا در حال تکمیل است.</span>
+                            {{ $__villageAutoText }}
                         @endif
                         @if($village->naming_story)
                             <p class="vg-note"><b>داستان نام‌گذاری:</b> {{ $village->naming_story }}</p>
@@ -257,7 +272,7 @@
                 <div class="panel reveal">
                     <h3>اطلاعات روستا</h3>
                     @if($village->section)
-                        <div class="kv"><span>بخش</span><b>{{ $village->section }}</b></div>
+                        <div class="kv"><span>بخش</span><b>{{ $__villageSectionLabel }}</b></div>
                     @endif
                     @if($village->district)
                         <div class="kv"><span>دهستان</span><b>{{ $village->district }}</b></div>
@@ -565,7 +580,7 @@
                 <div>
                     <span class="kicker-line">موقعیت</span>
                     <h2 id="mapTitle">موقعیت {{ $village->name }} روی نقشه</h2>
-                    <p>بخش {{ $village->section ?: 'چگنی' }}، شهرستان {{ $village->county ?: 'چگنی' }}، استان {{ $village->province ?: 'لرستان' }}</p>
+                    <p>بخش {{ $__villageSectionLabel ?: 'چگنی' }}، شهرستان {{ $village->county ?: 'چگنی' }}، استان {{ $village->province ?: 'لرستان' }}</p>
                 </div>
             </header>
             @include('partials.village-map', ['village' => $village])
