@@ -23,6 +23,13 @@ class SitemapController extends Controller
             'changefreq' => 'daily',
         ];
 
+        // فهرست روستاها (صفحه HTML عمومی)
+        $urls[] = [
+            'loc' => $scheme . $baseDomain . '/villages.html',
+            'priority' => '0.8',
+            'changefreq' => 'weekly',
+        ];
+
         // بخش‌ها
         $sections = Section::where('is_active', true)->get();
         foreach ($sections as $section) {
