@@ -34,7 +34,7 @@
         return \App\Support\Number::fa(number_format((int) $n));
     };
     $__vCount = isset($villages) ? $villages->count() : 0;
-    $__nCount = isset($news) ? $news->count() : 0;
+    $__nCount = $newsTotal ?? (isset($news) ? $news->count() : 0);
 @endphp
 
 {{-- ══════════ نوار خبری ══════════ --}}
@@ -173,50 +173,40 @@
             @if(isset($news) && $news->count() > 0)
                 <div class="cols">
                     <div class="news-col">
-                        <div class="news-slider per-2 reveal">
-                            <div class="news-viewport">
-                                <div class="cards news-track">
-                                    @foreach($news->take(6) as $i => $item)
-                                        @php
-                                            $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3];
-                                            $__glyph = ['i-sprout', 'i-chart', 'i-pin', 'i-news'][$i % 4];
-                                        @endphp
-                                        <a class="card {{ $__tone }}" href="{{ route('section.news.show', $item->slug) }}">
-                                            <div class="img">
-                                                @if($item->image)
-                                                    <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy">
-                                                @else
-                                                    <span class="art"><span class="glyph"><svg><use href="#{{ $__glyph }}"/></svg></span></span>
-                                                @endif
-                                                @if($item->is_pinned)
-                                                    <span class="cat"><span class="chip">مهم</span></span>
-                                                @endif
-                                            </div>
-                                            <div class="body">
-                                                <h3>{{ $item->title }}</h3>
-                                                <p class="excerpt">{{ \Illuminate\Support\Str::limit($item->excerpt ?: strip_tags($item->content), 130) }}</p>
-                                                <div class="meta">
-                                                    <span><svg><use href="#i-calendar"/></svg> {{ $item->published_at ? jalali($item->published_at) : jalali($item->created_at) }}</span>
-                                                    @if(($item->stat_views ?? 0) > 0)
-                                                        <span><svg><use href="#i-eye"/></svg> {{ $__fa($item->stat_views) }} بازدید</span>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <div class="news-nav">
-                                <button type="button" class="news-arrow news-prev" aria-label="خبرهای پیشین">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                                </button>
-                                <div class="news-dots" aria-label="صفحه‌های اخبار"></div>
-                                <button type="button" class="news-arrow news-next" aria-label="خبرهای بعدی">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-                                </button>
-                            </div>
+                        <div class="vnx-list reveal">
+                            @foreach($news->take(10) as $i => $item)
+                                @php
+                                    $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3];
+                                    $__glyph = ['i-sprout', 'i-chart', 'i-pin', 'i-news'][$i % 4];
+                                @endphp
+                                <a class="vnx {{ $__tone }}" href="{{ route('section.news.show', $item->slug) }}">
+                                    <span class="vnx-thumb">
+                                        @if($item->image)
+                                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy">
+                                        @else
+                                            <span class="art"><span class="glyph"><svg><use href="#{{ $__glyph }}"/></svg></span></span>
+                                        @endif
+                                        @if($item->is_pinned)
+                                            <span class="vnx-pin">مهم</span>
+                                        @endif
+                                    </span>
+                                    <span class="vnx-body">
+                                        <h3>{{ $item->title }}</h3>
+                                        <span class="vnx-exc">{{ \Illuminate\Support\Str::limit($item->excerpt ?: strip_tags($item->content), 190) }}</span>
+                                        <span class="vnx-meta">
+                                            <span><svg><use href="#i-calendar"/></svg> {{ $item->published_at ? jalali($item->published_at) : jalali($item->created_at) }}</span>
+                                            @if(($item->stat_views ?? 0) > 0)
+                                                <span><svg><use href="#i-eye"/></svg> {{ $__fa($item->stat_views) }} بازدید</span>
+                                            @endif
+                                        </span>
+                                    </span>
+                                </a>
+                            @endforeach
                         </div>
+
+                        @if($__nCount > $news->count())
+                            <a class="vnx-more" href="/news">مشاهدهٔ همهٔ {{ $__fa($__nCount) }} خبر <svg><use href="#i-arrow"/></svg></a>
+                        @endif
                     </div>
 
                     <aside>
@@ -554,6 +544,58 @@
         .sh-ticker-more { display: none; }
         .sh-expert { padding: 20px; }
         .sh-expert-btn { width: 100%; justify-content: center; }
+    }
+
+    /* ═══ فهرست مستطیلی اخبار (VNX) ═══ */
+    .vnx-list { display: grid; gap: 14px; }
+    .vnx {
+        display: grid; grid-template-columns: 190px 1fr;
+        background: var(--paper); border: 1px solid var(--line);
+        border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit;
+        box-shadow: var(--shadow-sm);
+        transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s;
+    }
+    .vnx:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--teal-300); }
+    .vnx-thumb { position: relative; min-height: 136px; overflow: hidden; background: var(--teal-50); }
+    .vnx-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .vnx-thumb .art { position: absolute; inset: 0; }
+    .vnx-thumb .glyph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, .38); }
+    .vnx-thumb .glyph svg { width: 46px; height: 46px; }
+    .vnx-pin {
+        position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+        background: var(--saffron-500); color: #5c2313;
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 10.5px; font-weight: 700;
+        padding: 3px 10px; border-radius: 999px;
+    }
+    .vnx-body { display: flex; flex-direction: column; gap: 7px; padding: 14px 18px; min-width: 0; }
+    .vnx-body h3 {
+        margin: 0; font-size: 15.5px; line-height: 1.75; color: var(--ink);
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .vnx:hover h3 { color: var(--teal-700); }
+    .vnx-exc {
+        font-size: 12.5px; line-height: 1.95; color: var(--ink-2);
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .vnx-meta {
+        margin-top: auto; padding-top: 4px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: var(--muted);
+    }
+    .vnx-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .vnx-meta svg { width: 13px; height: 13px; }
+    .vnx-more {
+        display: inline-flex; align-items: center; gap: 7px; margin-top: 14px;
+        color: var(--teal-700); font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .vnx-more svg { width: 14px; height: 14px; }
+    .vnx-more:hover { color: var(--clay); }
+
+    @media (max-width: 720px) {
+        .vnx { grid-template-columns: 112px 1fr; border-radius: 16px; }
+        .vnx-thumb { min-height: 116px; }
+        .vnx-body { padding: 11px 13px; gap: 5px; }
+        .vnx-body h3 { font-size: 13.5px; -webkit-line-clamp: 3; }
+        .vnx-exc { display: none; }
     }
 </style>
 

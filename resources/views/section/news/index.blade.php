@@ -487,38 +487,17 @@ a[href^="tel:"] {
     font-weight: 600;
 }
 
-        /* ✨ hover روی کارت خبر — متن سفید */
-
-        .news-list-item { transition: all .25s ease; }
-        .news-list-item:hover {
-            background: #5c2313 !important;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(13,46,79,0.3);
-        }
-        .news-list-item:hover h1, .news-list-item:hover h2, .news-list-item:hover h3, .news-list-item:hover h4, .news-list-item:hover h5,
-        .news-list-item:hover p, .news-list-item:hover a, .news-list-item:hover .date, .news-list-item:hover .meta, .news-list-item:hover span {
-            color: #2b2119 !important;
-        }
-
-        <style>
-        /* ============ NEWS-CARD-DARK-2026 ============ */
+        /* ✨ کارت خبر — ظاهر خوانا */
         .news-list-item {
-            background: #5c2313 !important;
-            border-radius: 10px !important;
-            padding: 14px 16px !important;
-            margin-bottom: 10px !important;
-            border-bottom: none !important;
+            background: #fff; border: 1px solid #f2e4cd; border-radius: 12px;
+            padding: 14px 16px; margin-bottom: 10px; transition: all .25s ease;
         }
-        .news-list-item h4, .news-list-item h4 a, .news-list-item p,
-        .news-list-item span, .news-list-item .meta, .news-list-item .date,
-        .news-list-item .news-content, .news-list-item .news-content * {
-            color: #2b2119 !important;
-            -webkit-text-fill-color: #2b2119 !important;
+        .news-list-item:hover {
+            background: #fff7e9;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -20px rgba(74, 27, 15, .45);
         }
-        .news-list-item h4 a:hover { color: #f5b841 !important; }
-        .news-list-item:hover { background: #5c2313 !important; }
-        /* ============ END ============ */
-        </style>
+        .news-list-item:hover h4 a { color: #c94a2b; }
         </style>
 
 <link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">

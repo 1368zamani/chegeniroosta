@@ -19,11 +19,15 @@ class SectionSiteController extends Controller
             ->orderBy('name')
             ->get();
 
+        $newsTotal = $section->sectionNews()
+            ->where('is_published', true)
+            ->count();
+
         $news = $section->sectionNews()
             ->where('is_published', true)
             ->orderBy('is_pinned', 'desc')
             ->orderBy('published_at', 'desc')
-            ->limit(6)
+            ->limit(10)
             ->get();
 
         // گالری تصاویر بخش
@@ -37,6 +41,7 @@ class SectionSiteController extends Controller
             'section',
             'villages',
             'news',
+            'newsTotal',
             'gallery'
         ));
     }
