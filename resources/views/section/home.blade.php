@@ -244,32 +244,24 @@
 
         {{-- ══════════ روستاها ══════════ --}}
         <section class="block" id="villages" aria-labelledby="villTitle">
-            <header class="block-head reveal">
+            <div class="sh-vhead reveal">
                 <div>
-                    <span class="kicker-line">فهرست</span>
+                    <span class="sh-vkick">فهرست روستاها</span>
                     <h2 id="villTitle">روستاهای بخش {{ $section->name }}</h2>
                     <p>برای دیدن صفحهٔ هر روستا روی نام آن بزنید</p>
                 </div>
                 @if($__vCount > 0)
-                    <span class="link-more">همهٔ {{ $__fa($__vCount) }} روستا</span>
+                    <span class="sh-vcount"><svg><use href="#i-homes"/></svg> {{ $__fa($__vCount) }} روستا</span>
                 @endif
-            </header>
+            </div>
 
             @if($__vCount > 0)
-                <div class="vgrid">
+                <div class="sh-vgrid">
                     @foreach($villages as $i => $village)
-                        <a class="vchip reveal" href="{{ route('public.village.show', $village->slug) }}" style="--d:{{ ($i % 4) * 60 }}ms">
-                            <span>
-                                <b>{{ $village->name }}</b>
-                                <small>
-                                    @if($village->population > 0)
-                                        {{ $__fa($village->population) }} نفر
-                                    @else
-                                        روستای بخش {{ $section->name }}
-                                    @endif
-                                </small>
-                            </span>
-                            <svg><use href="#i-arrow"/></svg>
+                        <a class="sh-vcard reveal" href="{{ route('public.village.show', $village->slug) }}" style="--d:{{ ($i % 4) * 60 }}ms">
+                            <span class="sh-vmono">روستا</span>
+                            <span class="sh-vname">{{ $village->name }}</span>
+                            <span class="sh-varrow"><svg><use href="#i-arrow"/></svg></span>
                         </a>
                     @endforeach
                 </div>
@@ -589,6 +581,64 @@
     }
     .vnx-more svg { width: 14px; height: 14px; }
     .vnx-more:hover { color: var(--clay); }
+
+    /* ═══ فهرست روستاها (VHEAD/VGRID) ═══ */
+    .sh-vhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+    .sh-vkick {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; font-weight: 700;
+        letter-spacing: .5px; color: #a8730f;
+    }
+    .sh-vkick::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #f5b841, #c94a2b); }
+    .sh-vhead h2 { margin: 5px 0 5px; font-size: 27px; color: var(--ink); letter-spacing: -.2px; }
+    .sh-vhead p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .sh-vcount {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+        padding: 8px 16px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 12px; font-weight: 700;
+        color: var(--night); box-shadow: 0 10px 22px -20px rgba(74, 27, 15, .5);
+    }
+    .sh-vcount svg { width: 14px; height: 14px; color: var(--teal-700); }
+
+    .sh-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); gap: 14px; }
+    .sh-vcard {
+        position: relative; display: flex; align-items: center; gap: 14px;
+        height: 94px; padding: 0 18px; overflow: hidden;
+        background: linear-gradient(160deg, #fffdf9, #fdf8f0);
+        border: 1px solid #efe0c9; border-radius: 18px;
+        text-decoration: none; color: inherit;
+        transition: transform .28s, box-shadow .28s, border-color .28s;
+    }
+    .sh-vcard::after {
+        content: ""; position: absolute; inset-inline-start: 0; bottom: 0;
+        width: 0; height: 3px; border-radius: 3px;
+        background: linear-gradient(90deg, var(--teal-500), var(--saffron-500));
+        transition: width .32s ease;
+    }
+    .sh-vcard:hover { transform: translateY(-3px); border-color: #e8cbb2; box-shadow: 0 20px 36px -30px rgba(92, 35, 19, .6); }
+    .sh-vcard:hover::after { width: 100%; }
+    .sh-vmono {
+        flex: none; display: grid; place-items: center;
+        min-width: 58px; height: 40px; padding: 0 10px; border-radius: 12px;
+        background: linear-gradient(150deg, #fdf3e6, #fbe7d2);
+        color: var(--teal-700); box-shadow: inset 0 0 0 1px #f3ddb8;
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .3px;
+        transition: background .25s, color .25s, box-shadow .25s;
+    }
+    .sh-vcard:hover .sh-vmono { background: linear-gradient(150deg, var(--teal-500), var(--teal-700)); color: var(--cream); box-shadow: none; }
+    .sh-vname { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .sh-varrow { margin-inline-start: auto; color: var(--teal-700); opacity: 0; transform: translateX(5px); transition: opacity .25s, transform .25s; }
+    .sh-varrow svg { width: 15px; height: 15px; }
+    .sh-vcard:hover .sh-varrow { opacity: 1; transform: none; }
+
+    @media (max-width: 720px) {
+        .sh-vhead h2 { font-size: 22px; }
+        .sh-vgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sh-vcard { height: 82px; padding: 0 13px; gap: 10px; border-radius: 14px; }
+        .sh-vmono { min-width: 48px; height: 34px; font-size: 9.5px; padding: 0 7px; border-radius: 10px; }
+        .sh-vname { font-size: 13.5px; }
+        .sh-varrow { display: none; }
+    }
 
     @media (max-width: 720px) {
         .vnx { grid-template-columns: 112px 1fr; border-radius: 16px; }
