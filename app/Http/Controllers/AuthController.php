@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -28,6 +29,11 @@ class AuthController extends Controller
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            Log::warning('Failed login attempt', [
+                'email' => $credentials['email'],
+                'ip'    => $request->ip(),
+            ]);
+
             return back()
                 ->withErrors(['email' => 'ایمیل یا رمز عبور اشتباه است.'])
                 ->onlyInput('email');

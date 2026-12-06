@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Api\SectionApiController;
 use App\Http\Controllers\Api\VillageApiController;
 use App\Http\Controllers\Api\NewsApiController;
@@ -46,7 +47,22 @@ Route::prefix('v1')->group(function () {
     Route::get('/stats', [SectionApiController::class, 'stats']);
 });
 
-// fallback برای 404
+// Receive CSP violation reports (no CSRF, rate-limited)
+Route::post('/csp-report', function (Request $request) {
+    $raw = (string) $request->getContent();
+    if (strlen($raw) > 8192) {
+        return response()->noContent(413);
+    }
+    $decoded = json_decode($raw, true);
+    Log::channel('csp')->info('csp-report', [
+        'ip' => $request->ip(),
+        'ua' => substr((string) $request->userAgent(), 0, 300),
+        'report' => $decoded ?: mb_substr($raw, 0, 4000),
+    ]);
+    return response()->noContent();
+})->middleware('throttle:60,1');
+
+// API fallback (404)
 Route::fallback(function () {
     return response()->json([
         'error' => 'Route not found',

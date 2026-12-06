@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Only the local nginx proxy is trusted; prevents X-Forwarded-For
+        // spoofing and login-throttle bypass.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         $middleware->alias([
             'admin-section'  => \App\Http\Middleware\IdentifyAdminSubdomain::class,
             'section'        => \App\Http\Middleware\IdentifySection::class,
