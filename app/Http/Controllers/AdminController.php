@@ -48,12 +48,23 @@ class AdminController extends Controller
 
     public function create()
     {
-        $sections = Section::orderBy('name')->get();
+        $user = auth()->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->isSectionAdmin())) {
+            abort(403);
+        }
+        $sections = $user->isSuperAdmin()
+            ? Section::orderBy('name')->get()
+            : Section::where('id', $user->section_id)->get();
         return view('admin.villages.create', compact('sections'));
     }
 
     public function store(Request $request)
     {
+        $user = auth()->user();
+        if (!$user || (!$user->isSuperAdmin() && !$user->isSectionAdmin())) {
+            abort(403);
+        }
+
         $validated = $request->validate([
             'name'        => ['required', 'string', 'max:255'],
             'slug'        => ['required', 'string', 'max:255', 'unique:villages,slug'],
@@ -63,6 +74,13 @@ class AdminController extends Controller
             'province'    => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
         ]);
+
+        if (!$user->isSuperAdmin()) {
+            $validated['section_id'] = $user->section_id;
+        }
+        if (empty($validated['section_id']) || !$user->canManageSection((int)$validated['section_id'])) {
+            abort(403);
+        }
 
         Village::create($validated);
 

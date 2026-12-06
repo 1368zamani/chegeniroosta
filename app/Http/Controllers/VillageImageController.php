@@ -11,6 +11,9 @@ class VillageImageController extends Controller
 
     public function create(Village $village)
     {
+        if (!auth()->user() || !auth()->user()->canManageVillage($village)) {
+            abort(403);
+        }
         return view('admin.images.create', compact('village'));
     }
 
@@ -18,6 +21,9 @@ class VillageImageController extends Controller
 
     public function store(Request $request, Village $village)
     {
+        if (!auth()->user() || !auth()->user()->canManageVillage($village)) {
+            abort(403);
+        }
 
         $request->validate([
             'image' => 'required|image|max:2048',

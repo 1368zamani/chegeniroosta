@@ -25,43 +25,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/villages', [\App\Http\Controllers\AdminVillageController::class, 'store'])
         ->name('admin.villages.store');
 
-    Route::get('/admin/village/{village}/images/create',
-        [VillageImageController::class, 'create'])
-        ->name('admin.images.create');
-
-    Route::post('/admin/village/{village}/images',
-        [VillageImageController::class, 'store'])
-        ->name('admin.images.store');
-
-    Route::get('/admin/village/{village}/contact',
-        [VillageContactController::class, 'edit'])
-        ->name('admin.contact.edit');
-
-    Route::put('/admin/village/{village}/contact',
-        [VillageContactController::class, 'update'])
-        ->name('admin.contact.update');
 
 });
-
-/*
-|--------------------------------------------------------------------------
-| تست روستا
-|--------------------------------------------------------------------------
-*/
-
-Route::middleware('village')->group(function () {
-    Route::get('/__village_test', function () {
-        $village = app('currentVillage');
-
-        return response()->json([
-            'status' => 'ok',
-            'village' => $village->name,
-            'slug' => $village->slug,
-            'subdomain' => $village->subdomain,
-        ]);
-    });
-});
-
 /*
 |--------------------------------------------------------------------------
 | ادمین‌های village

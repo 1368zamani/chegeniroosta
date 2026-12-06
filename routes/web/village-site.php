@@ -46,6 +46,7 @@ Route::prefix('village/{slug}')->group(function () {
         ->name('village.site.request.create');
 
     Route::post('/request', [\App\Http\Controllers\PublicVillageSiteController::class, 'requestStore'])
+        ->middleware('throttle:10,1')
         ->name('village.site.request.store');
 
     Route::get('/request/success/{code}', [\App\Http\Controllers\PublicVillageSiteController::class, 'requestSuccess'])
@@ -55,6 +56,7 @@ Route::prefix('village/{slug}')->group(function () {
         ->name('village.site.request.track');
 
     Route::post('/track', [\App\Http\Controllers\PublicVillageSiteController::class, 'requestTrackResult'])
+        ->middleware('throttle:20,1')
         ->name('village.site.request.track.result');
 
     // دانلود فایل‌های روستا (با شمارش تعداد دانلود)

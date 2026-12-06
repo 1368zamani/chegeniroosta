@@ -23,12 +23,12 @@ Route::middleware(['auth'])
     ->group(function () {
         Route::get('/', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('index');
         Route::get('/create', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('create');
-        Route::post('/', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('store');
+        Route::post('/', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('store')->middleware('throttle:20,1');
         Route::get('/{tariffSet}', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('show');
         Route::get('/{tariffSet}/edit', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('edit');
         Route::put('/{tariffSet}', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('update');
-        Route::post('/{tariffSet}/items', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('items.update');
-        Route::post('/{tariffSet}/transition/{to}', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('transition');
+        Route::post('/{tariffSet}/items', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('items.update')->middleware('throttle:20,1');
+        Route::post('/{tariffSet}/transition/{to}', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('transition')->middleware('throttle:20,1');
         Route::delete('/{tariffSet}', [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('destroy');
     });
 
@@ -38,10 +38,10 @@ Route::middleware(['auth'])
     ->prefix('admin/works-fees')->name('admin.works-fees.')
     ->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\WorksFeeController::class, 'index'])->name('index');
-        Route::post('/', [\App\Http\Controllers\Admin\WorksFeeController::class, 'store'])->name('store');
+        Route::post('/', [\App\Http\Controllers\Admin\WorksFeeController::class, 'store'])->name('store')->middleware('throttle:20,1');
         Route::put('/items/{title}', [\App\Http\Controllers\Admin\WorksFeeController::class, 'update'])->name('update');
         Route::patch('/items/{title}/amount', [\App\Http\Controllers\Admin\WorksFeeController::class, 'updateAmount'])->name('amount');
-        Route::post('/items/{title}/toggle', [\App\Http\Controllers\Admin\WorksFeeController::class, 'toggle'])->name('toggle');
+        Route::post('/items/{title}/toggle', [\App\Http\Controllers\Admin\WorksFeeController::class, 'toggle'])->name('toggle')->middleware('throttle:20,1');
         Route::get('/items/{title}/logs', [\App\Http\Controllers\Admin\WorksFeeController::class, 'logs'])->name('logs');
     });
 
@@ -106,7 +106,7 @@ Route::post('/tariff-officer/logout', function () {
 // ═══ مدیریت کارشناسان عوارض (فقط super_admin) ═══
 Route::middleware(['auth'])->prefix('admin/tariff-officers')->name('admin.tariff-officers.')->group(function () {
     Route::get('/',              [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('index');
-    Route::post('/',             [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('store');
+    Route::post('/',             [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('store')->middleware('throttle:20,1');
     Route::put('/{officer}',     [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('update');
     Route::delete('/{officer}',  [\App\Http\Controllers\LegacyLevyController::class, 'index'])->name('destroy');
     Route::post('/{officer}/reset-password',
