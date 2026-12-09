@@ -301,6 +301,7 @@ tr:hover { background: #fffdf9; }
             <li><a href="{{ route('admin.village.tariff-reports.index', $village->id) }}" class="{{ request()->routeIs('admin.village.tariff-reports.*') ? 'active' : '' }}">📊 گزارش عوارض</a></li>
             <li><a href="{{ route('admin.village.facilities.index', $village->id) }}" class="{{ request()->routeIs('admin.village.facilities.*') ? 'active' : '' }}">🏛 امکانات</a></li>
             <li><a href="{{ route('admin.village.council.index', $village->id) }}" class="{{ request()->routeIs('admin.village.council.*') ? 'active' : '' }}">👥 شورا</a></li>
+            <li><a href="{{ route('admin.village.notables.index', $village->id) }}" class="{{ request()->routeIs('admin.village.notables.*') ? 'active' : '' }}">🌟 مفاخر و شخصیت‌ها</a></li>
             <li><a href="{{ route('admin.village.resolutions.index', $village->id) }}" class="{{ request()->routeIs('admin.village.resolutions.*') ? 'active' : '' }}">📋 مصوبات شورا</a></li>
             <li><a href="{{ route('admin.village.attractions.index', $village->id) }}" class="{{ request()->routeIs('admin.village.attractions.*') ? 'active' : '' }}">🏞 جاذبه‌ها</a></li>
             <li><a href="{{ route('admin.village.downloads.index', $village->id) }}" class="{{ request()->routeIs('admin.village.downloads.*') ? 'active' : '' }}">📥 فایل‌های دانلود</a></li>

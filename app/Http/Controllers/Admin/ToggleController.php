@@ -12,6 +12,7 @@ use App\Models\VillageCouncilResolution;
 use App\Models\VillageEvent;
 use App\Models\VillageFacility;
 use App\Models\VillageNews;
+use App\Models\VillageNotable;
 use App\Models\VillageProject;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,6 +36,7 @@ class ToggleController extends Controller
         'project'            => [VillageProject::class,          'is_active',    'پروژه'],
         'event'              => [VillageEvent::class,            'is_active',    'رویداد'],
         'village-council'    => [VillageCouncilMember::class,    'is_active',    'عضو شورای روستا'],
+        'village-notable'    => [VillageNotable::class,          'is_active',    'مفاخر روستا'],
         'village-news'       => [VillageNews::class,             'is_published', 'خبر روستا'],
         'village-resolution' => [VillageCouncilResolution::class,'is_public',    'مصوبه‌ی شورا'],
         'section-council'    => [SectionCouncilMember::class,    'is_active',    'عضو شورای بخش'],

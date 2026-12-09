@@ -9,6 +9,7 @@ use App\Models\VillageProject;
 use App\Models\VillageRequest;
 use App\Models\VillageFacility;
 use App\Models\VillageCouncilMember;
+use App\Models\VillageNotable;
 use App\Models\VillageAttraction;
 
 class PublicVillageController extends Controller
@@ -60,6 +61,13 @@ class PublicVillageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        // مفاخر و شخصیت‌ها
+        $notables = VillageNotable::where('village_id', $village->id)
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
         // جاذبه‌ها
         $attractions = VillageAttraction::where('village_id', $village->id)
             ->where('is_active', true)
@@ -97,6 +105,7 @@ class PublicVillageController extends Controller
             'projects',
             'facilities',
             'councilMembers',
+            'notables',
             'attractions',
             'productCount',
             'featuredProducts',

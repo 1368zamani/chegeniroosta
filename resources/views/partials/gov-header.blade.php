@@ -181,6 +181,24 @@
                         </div>
                     </div>
                 @endif
+
+                @if($__hdrVillageSlug)
+                    @php $__vQuickHome = route('public.village.show', $__hdrVillageSlug); @endphp
+                    <div class="v3h-item">
+                        <a href="#">?????? ???? <svg><use href="#i-chevron"/></svg></a>
+                        <div class="v3h-menu">
+                            @if(isset($notables) && $notables->count() > 0)
+                                <a href="{{ $__vQuickHome }}#vnotablesTitle">????? ? ????????</a>
+                            @endif
+                            <a href="{{ $__vQuickHome }}#projTitle">????????? ??????</a>
+                            <a href="{{ $__vQuickHome }}#prodTitle">??????? ?????</a>
+                            <a href="{{ $__vQuickHome }}#decTitle">?????? ????</a>
+                            <a href="{{ $__vQuickHome }}#fileTitle">??????? ? ????????</a>
+                            <a href="{{ route('village.site.events', $__hdrVillageSlug) }}">????????</a>
+                            <a href="{{ $__vQuickHome }}#mapTitle">???? ? ??????</a>
+                        </div>
+                    </div>
+                @endif
             @elseif(isset($section))
                 <a href="/#villages">روستاها</a>
                 <a href="/news" class="{{ str_contains(request()->path(), 'news') ? 'on' : '' }}">اخبار</a>

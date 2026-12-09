@@ -161,9 +161,45 @@
             @endif
         </div>
 
+        {{-- ══════════ مفاخر و شخصیت‌ها ══════════ --}}
+        @if(isset($notables) && $notables->count() > 0)
+            <section class="block" style="margin-top:34px" aria-labelledby="vnotablesTitle">
+                <header class="block-head reveal">
+                    <div>
+                        <span class="kicker-line">افتخارات روستا</span>
+                        <h2 id="vnotablesTitle">مفاخر و شخصیت‌های روستای {{ $village->name }}</h2>
+                        <p>چهره‌های برجسته و افتخارآفرین روستا</p>
+                    </div>
+                </header>
+                <div class="vg-people">
+                    @foreach($notables as $i => $notable)
+                        <article class="vg-person-row reveal" style="--d:{{ ($i % 4) * 50 }}ms">
+                            @if($notable->photo)
+                                <img class="vg-av" src="{{ asset('storage/' . $notable->photo) }}" alt="{{ $notable->name }}" loading="lazy">
+                            @else
+                                <span class="vg-av">{{ mb_substr($notable->name, 0, 1) }}</span>
+                            @endif
+                            <div class="vg-person-body">
+                                <div class="vg-person-top">
+                                    <h3>{{ $notable->name }}</h3>
+                                    @if($notable->role)
+                                        <span class="vg-rolechip">{{ $notable->role }}</span>
+                                    @endif
+                                </div>
+                                @if($notable->bio)
+                                    <p>{!! nl2br(e($notable->bio)) !!}</p>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         <nav class="tabs" aria-label="بخش‌های صفحه">
             <a class="on" href="#vnewsTitle">اخبار</a>
             <a href="#vaboutTitle">معرفی</a>
+            @if(isset($notables) && $notables->count() > 0)<a href="#vnotablesTitle">مفاخر</a>@endif
             @if(isset($images) && $images->count() > 0)<a href="#vgalTitle">تصاویر</a>@endif
             @if(isset($facilities) && $facilities->count() > 0)<a href="#facTitle">امکانات</a>@endif
             @if(isset($featuredProducts) && $featuredProducts->count() > 0)<a href="#prodTitle">محصولات</a>@endif
@@ -679,6 +715,18 @@
     }
     .vg-tariff-menu a:hover { background: #fdeee7; color: #c94a2b; }
     .vg-tariff-menu a svg { width: 14px; height: 14px; }
+
+    /* ═══ مفاخر و شخصیت‌ها ═══ */
+    .vg-people { background: #fffdf9; border: 1px solid #f0e2d6; border-radius: 22px; padding: 4px 22px; box-shadow: 0 14px 34px -30px rgba(74,27,15,.4); }
+    .vg-person-row { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px dashed #efdfd2; }
+    .vg-person-row:last-child { border-bottom: none; }
+    .vg-person-row .vg-av { width: 54px; height: 54px; font-size: 23px; box-shadow: 0 8px 18px -12px rgba(201,74,43,.45); }
+    .vg-person-body { flex: 1; min-width: 0; }
+    .vg-person-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
+    .vg-person-top h3 { font-size: 15px; margin: 0; color: #5c2313; }
+    .vg-rolechip { display: inline-block; font-size: 10.5px; font-weight: 700; color: #a8730f; background: #fdf1dc; border-radius: 999px; padding: 2px 9px; }
+    .vg-person-body p { margin: 0; font-size: 12.5px; line-height: 1.95; color: #7a6a5c; text-align: justify; }
+    .vg-person-body p b { color: #8a5a08; }
 
     @media (max-width: 900px) {
         .vg-projs { grid-template-columns: 1fr 1fr; }

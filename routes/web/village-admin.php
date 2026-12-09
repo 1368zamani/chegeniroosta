@@ -174,6 +174,22 @@ Route::middleware(['auth', 'village-access'])->prefix('admin/village/{village}')
             ->name('admin.village.council.destroy');
     });
 
+    // مفاخر و شخصیت‌ها
+    Route::prefix('notables')->group(function () {
+        Route::get('/', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'index'])
+            ->name('admin.village.notables.index');
+        Route::get('/create', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'create'])
+            ->name('admin.village.notables.create');
+        Route::post('/', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'store'])
+            ->name('admin.village.notables.store');
+        Route::get('/{id}/edit', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'edit'])
+            ->name('admin.village.notables.edit');
+        Route::put('/{id}', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'update'])
+            ->name('admin.village.notables.update');
+        Route::delete('/{id}', [\App\Http\Controllers\VillageAdmin\NotableController::class, 'destroy'])
+            ->name('admin.village.notables.destroy');
+    });
+
     // جاذبه‌ها
     Route::prefix('attractions')->group(function () {
         Route::get('/', [\App\Http\Controllers\VillageAdmin\AttractionController::class, 'index'])

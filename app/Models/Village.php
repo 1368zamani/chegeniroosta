@@ -126,6 +126,11 @@ class Village extends Model
         return $this->hasMany(VillageCouncilMember::class)->where('is_active', true)->orderBy('sort_order');
     }
 
+    public function notables()
+    {
+        return $this->hasMany(VillageNotable::class)->orderBy('sort_order');
+    }
+
     public function attractions()
     {
         return $this->hasMany(VillageAttraction::class)->orderBy('sort_order');
