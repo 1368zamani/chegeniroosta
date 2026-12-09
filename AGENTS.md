@@ -44,4 +44,24 @@ php artisan boost:install
 ```
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
+
+## استقرار تغییرات (مهم — قبل از پایان کار)
+
+روی این سرور `opcache.validate_timestamps=0` است؛ یعنی بعد از ویرایش هر فایل PHP/Blade،
+PHP-FPM تا زمان reload **همان نسخهٔ قدیمی** را سرو می‌کند. پاک‌کردن کش قالب به‌تنهایی
+کافی نیست (فایل کامپایل‌شدهٔ Blade هم از همان opcache کهنه اجرا می‌شود).
+
+بنابراین **بعد از هر تغییر در `app/`، `resources/views/`، `routes/` یا `config/`** اجرا کن:
+
+```sh
+sudo bash scripts/deploy-quick.sh
+```
+
+استقرار کامل‌تر (با `git pull`، `composer`، `migrate`):
+
+```sh
+sudo bash scripts/deploy.sh
+```
+
+نکته: `systemctl reload php8.5-fpm` بدون خاموشی است و opcache را پاک می‌کند.
 </laravel-boost-guidelines>

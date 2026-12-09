@@ -86,6 +86,16 @@ sudo bash /var/www/chegeniroosta/scripts/deploy.sh <branch>
 
 اسکریپت به‌ترتیب: بکاپ می‌گیرد، `git pull --ff-only` می‌زند، `composer install`، مایگریشن، بازسازی کش‌ها، ری‌لود PHP-FPM و ری‌استارت صف را انجام می‌دهد و در پایان هر ۴ دامنه را چک می‌کند.
 
+### استقرار سریع (تغییرات قالب و کد)
+
+اگر فقط قالب، کنترلر یا مسیر تغییر کرده و `composer`/`migrate` لازم نیست:
+
+```bash
+sudo bash /var/www/chegeniroosta/scripts/deploy-quick.sh
+```
+
+این دستور `view:clear` می‌زند، پیکربندی PHP-FPM را آزمایش می‌کند، `reload php8.5-fpm` اجرا می‌کند (پاک‌شدن opcache بدون خاموشی) و در پایان سایت را چک می‌کند.
+
 ### نکات مهم
 
 1. **OPcache**: `opcache.validate_timestamps=0` شده است. یعنی هر تغییری در فایل‌های PHP **تا زمانی که `systemctl reload php8.5-fpm` اجرا نشود اعمال نمی‌شود**. هرگز فایل را دستی روی سرور ویرایش نکنید؛ از گیت دیپلوی کنید.
