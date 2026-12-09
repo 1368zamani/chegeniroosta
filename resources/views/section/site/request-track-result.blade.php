@@ -8,7 +8,7 @@
 <title>نتیجه پیگیری | بخشداری {{ $section->name }}</title>
 {{-- فونت وزیرمتن اکنون محلی از css/persian-fonts.css لود می‌شود (قبلاً از jsDelivr بود) --}}
 @include('section.site._styles')
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.pwa')
 </head>
 <body>
@@ -16,7 +16,7 @@
     <a href="{{ url('/') }}" class="back">→ بازگشت به صفحه بخش</a>
     <div class="card">
         @if($found)
-            <h1 style="color:#c94a2b">✅ درخواست پیدا شد</h1>
+            <h1 style="color:#00A872">✅ درخواست پیدا شد</h1>
             <p class="subtitle">وضعیت فعلی درخواست شما:</p>
 
             <div style="text-align:center; margin-bottom:1rem">
@@ -30,13 +30,13 @@
             <div class="info-row"><div class="k">توضیحات:</div><div class="v">{{ $found->description }}</div></div>
 
             @if($found->admin_response)
-                <div style="background:#fff3e6; border-right:4px solid #c94a2b; padding:1rem; border-radius:8px; margin-top:1rem">
-                    <strong style="color:#8e2f18">پاسخ بخشداری:</strong>
+                <div style="background:#F0FFF8; border-right:4px solid #00A872; padding:1rem; border-radius:8px; margin-top:1rem">
+                    <strong style="color:#007854">پاسخ بخشداری:</strong>
                     <p style="margin-top:.5rem">{{ $found->admin_response }}</p>
                 </div>
             @endif
         @else
-            <h1 style="color:#b3401f">❌ درخواستی با این کد پیدا نشد</h1>
+            <h1 style="color:#008F61">❌ درخواستی با این کد پیدا نشد</h1>
             <p class="subtitle">لطفاً کد پیگیری را دوباره بررسی کنید.</p>
         @endif
 

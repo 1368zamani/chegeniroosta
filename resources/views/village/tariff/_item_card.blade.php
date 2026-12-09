@@ -15,7 +15,7 @@
 
 <label class="item-card block bg-white rounded-xl p-4 transition-all shadow-sm"
        id="card-{{ $t->id }}"
-       style="border:2px solid #e0e0e0; {{ $selectable ? 'cursor:pointer;' : 'opacity:.72;cursor:not-allowed;' }}">
+       style="border:2px solid #D9EEE5; {{ $selectable ? 'cursor:pointer;' : 'opacity:.72;cursor:not-allowed;' }}">
 
     <div class="flex items-start gap-3">
         <input type="checkbox"

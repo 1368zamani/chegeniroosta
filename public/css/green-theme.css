@@ -4,12 +4,12 @@
    ═══════════════════════════════════════════════════ */
 
 :root {
-    --green-dark:  #5c2313;
-    --green-mid:   #5c2313;
-    --green-light: #c94a2b;
-    --green-soft:  #fdeee7;
-    --green-pale:  #fff7e9;
-    --text-dark:   #5c2313;
+    --green-dark:  #0E2A1F;
+    --green-mid:   #0E2A1F;
+    --green-light: #00A872;
+    --green-soft:  #E9FFF7;
+    --green-pale:  #F0FFF7;
+    --text-dark:   #0E2A1F;
     --text-light:  #ffffff;
 }
 
@@ -27,7 +27,7 @@ header,
 .main-header,
 header.gov-header {
     background: var(--green-dark) !important;
-    background-image: linear-gradient(135deg, #5c2313 0%, #5c2313 100%) !important;
+    background-image: linear-gradient(135deg, #0E2A1F 0%, #0E2A1F 100%) !important;
     border-bottom: 3px solid var(--green-light) !important;
     color: #fff !important;
 }
@@ -39,7 +39,7 @@ footer,
 footer.gov-footer,
 .gov-footer-main {
     background: var(--green-dark) !important;
-    background-image: linear-gradient(135deg, #5c2313 0%, #5c2313 100%) !important;
+    background-image: linear-gradient(135deg, #0E2A1F 0%, #0E2A1F 100%) !important;
     border-top: 4px solid var(--green-light) !important;
     color: #fff !important;
 }
@@ -47,7 +47,7 @@ footer.gov-footer,
 .s-footer-bottom {
     background: rgba(0,0,0,0.25) !important;
     border-top: 1px solid rgba(16,185,129,0.3) !important;
-    color: #fdeee7 !important;
+    color: #E9FFF7 !important;
 }
 
 /* نوار ناوبری */
@@ -120,14 +120,14 @@ input[type="submit"]:hover {
     background: #ffffff !important;
     border-radius: 14px !important;
     border: 1px solid rgba(16,185,129,0.15) !important;
-    box-shadow: 0 4px 15px rgba(92,35,19,0.08) !important;
+    box-shadow: 0 4px 15px rgba(14,42,31,0.08) !important;
 }
 
 .card:hover, .v-news-card:hover, .v-facility-card:hover,
 .news-list-item:hover {
     background: var(--green-dark) !important;
     color: #ffffff !important;
-    box-shadow: 0 10px 30px rgba(92,35,19,0.25) !important;
+    box-shadow: 0 10px 30px rgba(14,42,31,0.25) !important;
 }
 
 .card:hover *,
@@ -161,7 +161,7 @@ header a, footer a, nav a, .gov-header a, .gov-footer a {
 
 /* ═══ ۶. فرم‌ها ═══ */
 input, select, textarea {
-    border: 1px solid #fbdcd0 !important;
+    border: 1px solid #C9FFE7 !important;
     border-radius: 9px !important;
     font-weight: 600 !important;
     background: #ffffff !important;
@@ -182,18 +182,18 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* ═══ ۸. حذف همه آبی‌های باقیمانده ═══ */
-[style*="#5c2313"], [style*="#c94a2b"], [style*="#c94a2b"],
-[style*="#b3401f"], [style*="#b3401f"], [style*="#8e2f18"] {
+[style*="#0E2A1F"], [style*="#00A872"], [style*="#00A872"],
+[style*="#008F61"], [style*="#008F61"], [style*="#007854"] {
     background-color: var(--green-dark) !important;
 }
-[style*="color: #c94a2b"], [style*="color:#c94a2b"],
-[style*="color: #8e2f18"], [style*="color:#8e2f18"] {
+[style*="color: #00A872"], [style*="color:#00A872"],
+[style*="color: #007854"], [style*="color:#007854"] {
     color: var(--green-light) !important;
 }
 
 /* ═══ ۹. نوار تیکر اخبار ═══ */
 .news-ticker {
-    background: linear-gradient(90deg, #5c2313 0%, #5c2313 50%, #5c2313 100%) !important;
+    background: linear-gradient(90deg, #0E2A1F 0%, #0E2A1F 50%, #0E2A1F 100%) !important;
     border-top: 2px solid var(--green-light) !important;
     border-bottom: 2px solid var(--green-light) !important;
 }

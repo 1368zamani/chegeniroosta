@@ -17,17 +17,17 @@
     </div>
 
     @if(session('success'))
-        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#e8f5e9;color:#1b5e20;border-right:4px solid #2e7d32;">
+        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#E6FFF4;color:#006044;border-right:4px solid #009B69;">
             {{ session('success') }}
         </div>
     @endif
     @if(session('error'))
-        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#fdeceb;color:#8e2f18;border-right:4px solid #b3401f;">
+        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#FFF0EF;color:#007854;border-right:4px solid #008F61;">
             {{ session('error') }}
         </div>
     @endif
     @if($errors->any())
-        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#fdeceb;color:#8e2f18;border-right:4px solid #b3401f;">
+        <div class="mb-5 p-4 rounded-xl text-sm" style="background:#FFF0EF;color:#007854;border-right:4px solid #008F61;">
             @foreach($errors->all() as $e)<div>• {{ $e }}</div>@endforeach
         </div>
     @endif
@@ -35,9 +35,9 @@
     {{-- تبها --}}
     <div class="flex gap-2 mb-5 border-b border-gray-200">
         <button type="button" class="levy-tab px-5 py-3 font-bold text-sm rounded-t-lg" data-tab="construction"
-                style="border-bottom:3px solid #27689f;color:#27689f;">🏗 عوارض احداث بنا</button>
+                style="border-bottom:3px solid #1596CE;color:#1596CE;">🏗 عوارض احداث بنا</button>
         <button type="button" class="levy-tab px-5 py-3 font-bold text-sm rounded-t-lg" data-tab="waste"
-                style="border-bottom:3px solid transparent;color:#6b7280;">🗑 عوارض پسماند</button>
+                style="border-bottom:3px solid transparent;color:#5A7166;">🗑 عوارض پسماند</button>
         <a href="{{ route('tariff.invoice.track.form', $village->slug) }}"
            class="mr-auto px-4 py-3 text-sm text-emerald-700 hover:underline">پیگیری درخواست →</a>
     </div>
@@ -90,7 +90,7 @@
 
                 {{-- پنل پsmاند --}}
                 <div class="levy-panel" data-panel="waste" style="display:none;">
-                    <h2 class="text-lg font-bold mb-1" style="color:#2e7d32;">انتخاب اقلام عوارض پسماند</h2>
+                    <h2 class="text-lg font-bold mb-1" style="color:#009B69;">انتخاب اقلام عوارض پسماند</h2>
                     <p class="text-xs text-gray-500 mb-4">
                         مبالغ توسط کارشناس عمرانی تعیین و بهصورت سراسری اعمال شدهاند.
                     </p>
@@ -140,7 +140,7 @@
                             </button>
                             <button type="button" id="calcWaste"
                                     class="px-5 py-2.5 rounded-lg text-white text-sm font-bold hover:opacity-90"
-                                    style="background:#2e7d32;">محاسبه مبلغ</button>
+                                    style="background:#009B69;">محاسبه مبلغ</button>
                         </div>
                     @endif
                 </div>
@@ -187,9 +187,9 @@
                     <div id="calcDetails" class="mt-3 text-xs text-gray-600 space-y-1" style="display:none;"></div>
                 </div>
 
-                <div class="rounded-2xl p-5 border" style="background:#eef6fb;border-color:#b9d9ec;">
-                    <h3 class="text-sm font-bold mb-3" style="color:#1565c0;">💳 حساب واریز عوارض</h3>
-                    <table class="w-full text-xs" style="color:#0d47a1;">
+                <div class="rounded-2xl p-5 border" style="background:#F1FCFF;border-color:#CFF2FE;">
+                    <h3 class="text-sm font-bold mb-3" style="color:#0E80BE;">💳 حساب واریز عوارض</h3>
+                    <table class="w-full text-xs" style="color:#0B6395;">
                         <tr><td class="py-1 text-gray-600">نام دارنده:</td><td class="py-1 font-bold">{{ $account['holder'] }}</td></tr>
                         <tr><td class="py-1 text-gray-600">بانک:</td><td class="py-1 font-bold">{{ $account['bank'] }}</td></tr>
                         @if($account['number'])
@@ -224,8 +224,8 @@
     function activate(tab) {
         tabs.forEach(function (t) {
             var on = t === tab;
-            t.style.borderBottom = on ? '3px solid ' + (t.dataset.tab === 'construction' ? '#27689f' : '#2e7d32') : '3px solid transparent';
-            t.style.color = on ? (t.dataset.tab === 'construction' ? '#27689f' : '#2e7d32') : '#6b7280';
+            t.style.borderBottom = on ? '3px solid ' + (t.dataset.tab === 'construction' ? '#1596CE' : '#009B69') : '3px solid transparent';
+            t.style.color = on ? (t.dataset.tab === 'construction' ? '#1596CE' : '#009B69') : '#5A7166';
         });
         panels.forEach(function (p) { p.style.display = p.dataset.panel === tab.dataset.tab ? '' : 'none'; });
         typeInput.value = tab.dataset.tab;

@@ -30,7 +30,7 @@
 }
 .v-glb-caption {
     background: rgba(255,255,255,.95);
-    color: #3a2a1c;
+    color: #163026;
     padding: .9rem 1.2rem;
     border-radius: 8px;
     margin-top: 1rem;
@@ -39,8 +39,8 @@
     font-family: 'Vazirmatn', Tahoma, sans-serif;
     direction: rtl;
 }
-.v-glb-caption h4 { color: #c94a2b; margin-bottom: .35rem; font-size: 1.05rem; }
-.v-glb-caption p { color: #6b5a4a; font-size: .9rem; line-height: 1.6; }
+.v-glb-caption h4 { color: #00A872; margin-bottom: .35rem; font-size: 1.05rem; }
+.v-glb-caption p { color: #4F6A5E; font-size: .9rem; line-height: 1.6; }
 .v-glb-close {
     position: absolute;
     top: -50px;

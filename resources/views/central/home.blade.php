@@ -6,13 +6,16 @@
     <title>چگنی روستا | پایگاه اطلاعرسانی بخش‌های شهرستان چگنی</title>
     <meta name="description" content="سامانه رسمی معرفی و اطلاع‌رسانی بخش‌های شهرستان چگنی، استان لرستان">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#c94a2b">
+    <meta name="theme-color" content="#00A872">
 
-    <meta property="og:site_name" content="پایگاه اط‌رسانی بخش‌های شهرستان چگنی">
+    <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
     <meta property="og:type" content="website">
     <meta property="og:title" content="چگنی روستا | پایگاه اطلاع‌رسانی بخش‌های شهرستان چگنی">
     <meta property="og:description" content="سامانه رسمی معرفی و اطلاع‌رسانی بخش‌های شهرستان چگنی">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -21,7 +24,7 @@
     <link rel="preload" href="{{ asset('fonts/lalezar-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/mikhak-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/mikhak-bold.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
     @include('partials.pwa')
     @include('partials.org-jsonld')
 </head>
@@ -36,7 +39,7 @@
         <section class="hero">
             <div class="hero-copy reveal">
                 <span class="eyebrow"><i></i> سامانهٔ رسمی اطلاع‌رسانی · استان لرستان</span>
-                <h1>به <em>چگنی</em> خوش آمدید</h1>
+                <h1>به سایت اطلاع‌رسانی <em>چگنی روستا</em> خوش آمدید</h1>
                 <p class="lede">چگنی روستا یک پایگاه واحد برای <a href="/all-news">اخبار</a>، خدمات و معرفی روستاهاست. از <a href="/#sections">فهرست بخش‌های شهرستان</a> وارد صفحهٔ بخش موردنظر شوید؛ هر روستا نشانی دائمی دارد.</p>
 
                 <form class="search" role="search" action="{{ route('search.index') }}" method="GET">
@@ -96,7 +99,7 @@
                 <header class="block-head reveal">
                     <div>
                         <span class="kicker-line">تازه‌ترین‌ها</span>
-                        <h2 id="latestTitle">آخرین اخبار</h2>
+                        
                         <p>پنج خبر آخر از همهٔ بخش‌ها</p>
                     </div>
                 </header>

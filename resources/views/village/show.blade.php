@@ -17,17 +17,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پایگاه اط‌رسانی روستای {{ $village->name }}</title>
+    <title>پایگاه اطلاعرسانی روستای {{ $village->name }}</title>
     <meta name="description" content="{{ $__villageMeta }}">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#c94a2b">
+    <meta name="theme-color" content="#00A872">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
     @include('partials.pwa')
     @include('partials.village-place-schema')
+
+    {{-- Open Graph --}}
+    <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta property="og:description" content="{{ $village->description ? \Illuminate\Support\Str::limit(strip_tags($village->description), 160) : 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
+    <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta name="twitter:description" content="{{ $village->description ? \Illuminate\Support\Str::limit(strip_tags($village->description), 160) : 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
+    <meta name="twitter:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
 </head>
 <body class="v3-body">
 
@@ -76,7 +88,7 @@
         <section class="hero">
             <div class="hero-copy reveal">
                 <span class="eyebrow"><i></i> روستای {{ $village->name }}@if($__villageSectionLabel) · بخش {{ $__villageSectionLabel }}@endif</span>
-                <h1>روستای <em>{{ $village->name }}</em></h1>
+                <h1>پایگاه اطلاع‌رسانی<br><em>روستای {{ $village->name }}</em></h1>
                 <p class="lede">
                     @if($village->welcome_text)
                         {{ \Illuminate\Support\Str::limit(strip_tags($village->welcome_text), 190) }}
@@ -85,63 +97,50 @@
                     @endif
                 </p>
 
-                <div class="hero-tags">
-                    @if($village->households > 0)
-                        <span class="tag"><svg><use href="#i-homes"/></svg> {{ $__fa($village->households) }} خانوار</span>
-                    @endif
-                    @if($village->population > 0)
-                        <span class="tag"><svg><use href="#i-users"/></svg> {{ $__fa($village->population) }} نفر</span>
-                    @endif
-                    @if($village->distance_to_center)
-                        <span class="tag gold"><svg><use href="#i-pin"/></svg> {{ $village->distance_to_center }} کیلومتر تا مرکز بخش</span>
-                    @endif
-                    @if(isset($stats['active_projects']) && $stats['active_projects'] > 0)
-                        <span class="tag"><svg><use href="#i-chart"/></svg> {{ $__fa($stats['active_projects']) }} طرح عمرانی</span>
-                    @endif
-                </div>
+                @if($village->distance_to_center || (isset($stats['active_projects']) && $stats['active_projects'] > 0))
+                    <div class="hero-tags">
+                        @if($village->distance_to_center)
+                            <span class="tag gold"><svg><use href="#i-pin"/></svg> {{ $village->distance_to_center }} کیلومتر تا مرکز بخش</span>
+                        @endif
+                        @if(isset($stats['active_projects']) && $stats['active_projects'] > 0)
+                            <span class="tag"><svg><use href="#i-chart"/></svg> {{ $__fa($stats['active_projects']) }} طرح عمرانی</span>
+                        @endif
+                    </div>
+                @endif
             </div>
 
             @php
+                $__vHeroCustom = ($village->hero_image && \Illuminate\Support\Facades\Storage::disk('public')->exists($village->hero_image))
+                    ? asset('storage/' . $village->hero_image)
+                    : null;
                 $__vCover = ($village->cover_image && \Illuminate\Support\Facades\Storage::disk('public')->exists($village->cover_image))
                     ? asset('storage/' . $village->cover_image)
                     : null;
-                $__vDehyar = ($village->dehyar_photo && \Illuminate\Support\Facades\Storage::disk('public')->exists($village->dehyar_photo))
-                    ? asset('storage/' . $village->dehyar_photo)
-                    : null;
-                $__vVariant = $__vDehyar ? 'dehyar' : ($__vCover ? 'photo' : 'symbol');
-            @endphp
-            @include('partials.hero-art', [
-                'order' => ['dehyar', 'photo', 'symbol'],
-                'photo' => $__vCover,
-                'dehyarPhoto' => $__vDehyar,
-                'dehyar' => [
-                    'name' => $village->dehyar_name,
-                    'role' => 'دهیار روستا',
-                    'org' => 'دهیاری ' . $village->name . ($village->section ? ' · بخش ' . $village->section : ''),
-                    'phone' => $village->dehyar_phone,
-                    'hours' => $village->dehyar_hours,
-                    'url' => route('village.site.dehyar', $village->slug),
-                    'cta' => 'پروفایل دهیار',
-                ],
-                'alt' => 'روستای ' . $village->name,
-                'pin' => 'روستای ' . $village->name,
-                'kicker' => 'پایگاه اطلاع‌رسانی روستا',
-                'title' => $village->name,
-                'subtitle' => 'روستای ' . $village->name . ($village->section ? ' · بخش ' . $village->section : '') . ' · ' . ($village->province ?: 'لرستان'),
-                'stats' => array_filter([
+                $__vBanner = null;
+                foreach (['png', 'jpg', 'jpeg', 'webp', 'svg'] as $__ext) {
+                    $__p = 'images/village-banners/' . $village->slug . '.' . $__ext;
+                    if (file_exists(public_path($__p))) { $__vBanner = asset($__p); break; }
+                }
+                $__vHeroPhoto = $__vHeroCustom ?: $__vBanner ?: $__vCover;
+                $__vHeroPlain = $__vHeroCustom || $__vBanner;
+                $__heroStats = $__vHeroPlain ? [] : array_filter([
                     $village->population > 0 ? $__fa($village->population) . ' نفر' : null,
                     $village->households > 0 ? $__fa($village->households) . ' خانوار' : null,
                     $village->distance_to_center ? $village->distance_to_center . ' کیلومتر تا مرکز بخش' : null,
-                ]),
+                ]);
+            @endphp
+            @include('partials.hero-art', [
+                'order' => ['photo', 'symbol'],
+                'photo' => $__vHeroPhoto,
+                'alt' => 'روستای ' . $village->name,
+                'pin' => $__vHeroPlain ? null : ('روستای ' . $village->name),
+                'kicker' => $__vHeroPlain ? null : 'پایگاه اطلاع‌رسانی روستا',
+                'title' => $__vHeroPlain ? '' : $village->name,
+                'subtitle' => $__vHeroPlain ? '' : ('روستای ' . $village->name . ($village->section ? ' · ' . $village->section : '') . ' · ' . ($village->province ?: 'لرستان')),
+                'stats' => $__heroStats,
                 'initial' => mb_substr($village->name, 0, 1),
             ])
         </section>
-
-        @if($__vCover && $__vVariant !== 'photo')
-            <div class="vg-cover reveal">
-                <img src="{{ asset('storage/' . $village->cover_image) }}" alt="{{ $village->name }}" loading="lazy">
-            </div>
-        @endif
 
         {{-- ══════════ اعداد کلیدی ══════════ --}}
         <div class="facts" id="facts">
@@ -240,7 +239,7 @@
                 <div class="panel reveal" style="--d:90ms">
                     <h3>دهیار روستا</h3>
                     @if($village->dehyar_name)
-                        <div class="person" style="background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px dashed #efe2d1">
+                        <div class="person" style="background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px dashed #E0F7EE">
                             @if($village->dehyar_photo)
                                 <img class="vg-av" src="{{ asset('storage/' . $village->dehyar_photo) }}" alt="{{ $village->dehyar_name }}" loading="lazy">
                             @else
@@ -630,71 +629,79 @@
 @include('partials.gallery-lightbox')
 
 <style>
+    /* ═══ هیرو وسط‌چین ═══ */
+    .hero-copy { text-align: center; }
+    .hero-copy .eyebrow { margin-inline: auto; }
+    .hero h1 { text-align: center; }
+    .hero h1 em { display: inline-block; }
+    .hero .lede { margin-inline: auto; text-align: center; }
+    .hero-tags { justify-content: center; }
+
     /* ═══ استایل‌های اختصاصی صفحهٔ روستا — پیشوند vg ═══ */
-    .vg-cover { margin-top: 22px; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(74,27,15,.5); }
+    .vg-cover { margin-top: 22px; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(14,42,31,.5); }
     .vg-cover img { display: block; width: 100%; max-height: 380px; object-fit: cover; }
     .facts { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); }
 
-    .vg-prose { font-size: 13.5px; line-height: 2.1; color: #5a4a3c; text-align: justify; }
-    .vg-muted { color: #8a7a6a; font-style: italic; }
-    .vg-note { margin: 14px 0 0; padding: 12px 14px; background: #fdf1dc; border-radius: 14px; font-size: 12.5px; line-height: 2; color: #7a5842; }
-    .vg-note b { color: #8a5a08; }
+    .vg-prose { font-size: 13.5px; line-height: 2.1; color: #3A5449; text-align: justify; }
+    .vg-muted { color: #5A7166; font-style: italic; }
+    .vg-note { margin: 14px 0 0; padding: 12px 14px; background: #FFFDF6; border-radius: 14px; font-size: 12.5px; line-height: 2; color: #55705F; }
+    .vg-note b { color: #876707; }
 
-    .vg-av { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: #fdeee7; color: #c94a2b; font-family: 'Lalezar', Tahoma, sans-serif; font-size: 21px; }
-    .vg-tel { display: inline-block; margin-top: 4px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #c94a2b; text-decoration: none; }
-    .vg-pin { display: inline-block; font-family: 'Tanha', Tahoma, sans-serif; font-size: 10.5px; font-weight: 700; background: #fdf1dc; color: #8a5a08; padding: 1px 7px; border-radius: 999px; margin-inline-end: 6px; vertical-align: 2px; }
+    .vg-av { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: #E9FFF7; color: #00A872; font-family: 'Lalezar', Tahoma, sans-serif; font-size: 21px; }
+    .vg-tel { display: inline-block; margin-top: 4px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #00A872; text-decoration: none; }
+    .vg-pin { display: inline-block; font-family: 'Tanha', Tahoma, sans-serif; font-size: 10.5px; font-weight: 700; background: #FFFDF6; color: #876707; padding: 1px 7px; border-radius: 999px; margin-inline-end: 6px; vertical-align: 2px; }
 
     .vg-projs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .vg-proj { background: #fffdf9; border-radius: 20px; padding: 18px; box-shadow: 0 12px 30px -26px rgba(74,27,15,.5); }
+    .vg-proj { background: #FFFFFF; border-radius: 20px; padding: 18px; box-shadow: 0 12px 30px -26px rgba(14,42,31,.5); }
     .vg-proj-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .vg-proj-head b { font-size: 13.5px; line-height: 1.8; }
-    .vg-ico { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #fdeee7; color: #c94a2b; }
+    .vg-ico { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #E9FFF7; color: #00A872; }
     .vg-ico svg { width: 16px; height: 16px; }
-    .vg-proj p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.9; color: #8a7a6a; }
-    .vg-bar { height: 7px; border-radius: 999px; background: #f3ead9; overflow: hidden; }
-    .vg-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f5b841, #e2603c); }
-    .vg-proj small { display: block; margin-top: 7px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #8a7a6a; }
+    .vg-proj p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.9; color: #5A7166; }
+    .vg-bar { height: 7px; border-radius: 999px; background: #EAFBF6; overflow: hidden; }
+    .vg-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FFD23F, #00D18F); }
+    .vg-proj small { display: block; margin-top: 7px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #5A7166; }
 
     .item.vg-off { opacity: .55; }
     .item .ic { font-size: 17px; }
 
     .prod { text-decoration: none; color: inherit; }
     .prod .ph { overflow: hidden; }
-    .vg-price { color: #c94a2b !important; font-weight: 700; }
+    .vg-price { color: #00A872 !important; font-weight: 700; }
 
     .vg-cta {
         display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-        background: linear-gradient(150deg, #fdf1dc, #fbe6cf);
+        background: linear-gradient(150deg, #FFFDF6, #E4FFF8);
         border-radius: 24px; padding: 22px 24px;
-        box-shadow: inset 0 0 0 1px #f3ddb8;
+        box-shadow: inset 0 0 0 1px #FFF2D2;
     }
-    .vg-cta b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #5c2313; }
-    .vg-cta b svg { width: 17px; height: 17px; color: #b8801a; }
-    .vg-cta p { margin: 6px 0 0; font-size: 13px; line-height: 2; color: #7a5842; }
+    .vg-cta b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #0E2A1F; }
+    .vg-cta b svg { width: 17px; height: 17px; color: #C79A14; }
+    .vg-cta p { margin: 6px 0 0; font-size: 13px; line-height: 2; color: #55705F; }
 
     .vg-req {
         display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap;
-        background: linear-gradient(150deg, #fdeee7, #fbdcd0);
+        background: linear-gradient(150deg, #E9FFF7, #C9FFE7);
         border-radius: 26px; padding: 24px 26px;
-        box-shadow: inset 0 0 0 1px rgba(201,74,43,.16);
+        box-shadow: inset 0 0 0 1px rgba(0,168,114,.16);
     }
-    .vg-req-txt b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #5c2313; }
-    .vg-req-txt b svg { width: 17px; height: 17px; color: #c94a2b; }
-    .vg-req-txt p { margin: 6px 0 0; font-size: 13px; line-height: 2; color: #7a5842; max-width: 520px; }
+    .vg-req-txt b { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #0E2A1F; }
+    .vg-req-txt b svg { width: 17px; height: 17px; color: #00A872; }
+    .vg-req-txt p { margin: 6px 0 0; font-size: 13px; line-height: 2; color: #55705F; max-width: 520px; }
     .vg-req-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .vg-btn-primary, .vg-btn-ghost {
         display: inline-flex; align-items: center; gap: 7px;
         padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
         text-decoration: none; white-space: nowrap; cursor: pointer; border: 0;
     }
-    .vg-btn-primary { background: linear-gradient(150deg, #e2603c, #c94a2b); color: #fff7e9; box-shadow: 0 14px 26px -18px rgba(201,74,43,.9); }
-    .vg-btn-ghost { background: #fffdf9; color: #8e2f18; box-shadow: inset 0 0 0 1px rgba(201,74,43,.22); font-family: 'Mikhak', Tahoma, sans-serif; }
+    .vg-btn-primary { background: linear-gradient(150deg, #00D18F, #00A872); color: #F0FFF7; box-shadow: 0 14px 26px -18px rgba(0,168,114,.9); }
+    .vg-btn-ghost { background: #FFFFFF; color: #007854; box-shadow: inset 0 0 0 1px rgba(0,168,114,.22); font-family: 'Mikhak', Tahoma, sans-serif; }
     .vg-btn-primary svg, .vg-btn-ghost svg { width: 14px; height: 14px; }
     .vg-btn-primary:hover { filter: brightness(1.05); }
     .vg-btn-ghost:hover { background: #fff; }
     .vg-cta-btn {
         display: inline-flex; align-items: center; gap: 7px; flex: none;
-        background: linear-gradient(150deg, #f5b841, #d99413); color: #4a2b00;
+        background: linear-gradient(150deg, #FFD23F, #E8B31C); color: #463806;
         padding: 12px 22px; border-radius: 999px; font-size: 13px; font-weight: 700;
         text-decoration: none; white-space: nowrap; box-shadow: 0 14px 26px -18px rgba(184,128,26,.9);
     }
@@ -703,30 +710,30 @@
     .vg-tariff { position: relative; }
     .vg-tariff-menu {
         position: absolute; inset-inline-start: 0; top: calc(100% + 8px); z-index: 30;
-        min-width: 240px; background: #fffdf9; border-radius: 16px; padding: 8px;
-        box-shadow: 0 24px 50px -26px rgba(74,27,15,.5), inset 0 0 0 1px #f2e4cd;
+        min-width: 240px; background: #FFFFFF; border-radius: 16px; padding: 8px;
+        box-shadow: 0 24px 50px -26px rgba(14,42,31,.5), inset 0 0 0 1px #DFF7EC;
         display: none;
     }
     .vg-tariff.open .vg-tariff-menu { display: block; }
-    .vg-menu-label { display: block; padding: 6px 10px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11px; color: #8a7a6a; }
+    .vg-menu-label { display: block; padding: 6px 10px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11px; color: #5A7166; }
     .vg-tariff-menu a {
         display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 11px;
-        font-size: 12.5px; color: #5a4a3c; text-decoration: none;
+        font-size: 12.5px; color: #3A5449; text-decoration: none;
     }
-    .vg-tariff-menu a:hover { background: #fdeee7; color: #c94a2b; }
+    .vg-tariff-menu a:hover { background: #E9FFF7; color: #00A872; }
     .vg-tariff-menu a svg { width: 14px; height: 14px; }
 
     /* ═══ مفاخر و شخصیت‌ها ═══ */
-    .vg-people { background: #fffdf9; border: 1px solid #f0e2d6; border-radius: 22px; padding: 4px 22px; box-shadow: 0 14px 34px -30px rgba(74,27,15,.4); }
-    .vg-person-row { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px dashed #efdfd2; }
+    .vg-people { background: #FFFFFF; border: 1px solid #E9FBF5; border-radius: 22px; padding: 4px 22px; box-shadow: 0 14px 34px -30px rgba(14,42,31,.4); }
+    .vg-person-row { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px dashed #E2F6EF; }
     .vg-person-row:last-child { border-bottom: none; }
-    .vg-person-row .vg-av { width: 54px; height: 54px; font-size: 23px; box-shadow: 0 8px 18px -12px rgba(201,74,43,.45); }
+    .vg-person-row .vg-av { width: 54px; height: 54px; font-size: 23px; box-shadow: 0 8px 18px -12px rgba(0,168,114,.45); }
     .vg-person-body { flex: 1; min-width: 0; }
     .vg-person-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
-    .vg-person-top h3 { font-size: 15px; margin: 0; color: #5c2313; }
-    .vg-rolechip { display: inline-block; font-size: 10.5px; font-weight: 700; color: #a8730f; background: #fdf1dc; border-radius: 999px; padding: 2px 9px; }
-    .vg-person-body p { margin: 0; font-size: 12.5px; line-height: 1.95; color: #7a6a5c; text-align: justify; }
-    .vg-person-body p b { color: #8a5a08; }
+    .vg-person-top h3 { font-size: 15px; margin: 0; color: #0E2A1F; }
+    .vg-rolechip { display: inline-block; font-size: 10.5px; font-weight: 700; color: #AB7F0C; background: #FFFDF6; border-radius: 999px; padding: 2px 9px; }
+    .vg-person-body p { margin: 0; font-size: 12.5px; line-height: 1.95; color: #5E7B6F; text-align: justify; }
+    .vg-person-body p b { color: #876707; }
 
     @media (max-width: 900px) {
         .vg-projs { grid-template-columns: 1fr 1fr; }

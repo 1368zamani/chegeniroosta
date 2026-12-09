@@ -33,10 +33,10 @@ a[href^="tel:"] {
 }
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.site-animations')
 @include('partials.pwa')
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 @include('partials.v3-village-nav', ['label' => 'ثبت درخواست مردمی'])

@@ -15,37 +15,37 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #fff7e9; color: #2b2119; padding-bottom: 40px; }
-.s-header { background: linear-gradient(135deg, #c94a2b, #b3401f); color: white; padding: 26px 24px; box-shadow: 0 4px 15px rgba(30,91,156,0.2); }
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #F0FFF7; color: #0E2A1F; padding-bottom: 40px; }
+.s-header { background: linear-gradient(135deg, #00A872, #008F61); color: white; padding: 26px 24px; box-shadow: 0 4px 15px rgba(30,91,156,0.2); }
 .s-header h1 { margin: 0 0 6px; font-size: 22px; }
 .s-header p { margin: 0; font-size: 13.5px; opacity: 0.9; }
 .s-header a.back { color: white; text-decoration: none; display: inline-block; margin-top: 14px; background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 8px; font-size: 13px; }
 .s-container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
 .s-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
-.s-stat { background: white; border-radius: 12px; padding: 18px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid #c94a2b; }
-.s-stat .num { font-size: 26px; font-weight: 800; color: #c94a2b; }
-.s-stat .label { font-size: 12px; color: #8a7a6a; margin-top: 4px; }
-.s-stat.ok { border-top-color: #c94a2b; } .s-stat.ok .num { color: #c94a2b; }
-.s-stat.warn { border-top-color: #d97706; } .s-stat.warn .num { color: #d97706; }
+.s-stat { background: white; border-radius: 12px; padding: 18px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid #00A872; }
+.s-stat .num { font-size: 26px; font-weight: 800; color: #00A872; }
+.s-stat .label { font-size: 12px; color: #5A7166; margin-top: 4px; }
+.s-stat.ok { border-top-color: #00A872; } .s-stat.ok .num { color: #00A872; }
+.s-stat.warn { border-top-color: #DDA51A; } .s-stat.warn .num { color: #DDA51A; }
 .s-card { background: white; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; margin-bottom: 24px; }
-.s-card .card-head { padding: 16px 22px; background: #fffdf9; border-bottom: 2px solid #fdeee7; font-weight: 700; color: #c94a2b; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.s-card .card-head { padding: 16px 22px; background: #FFFFFF; border-bottom: 2px solid #E9FFF7; font-weight: 700; color: #00A872; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
 .s-table { width: 100%; border-collapse: collapse; }
-.s-table th, .s-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid #f7f0e6; font-size: 13.5px; }
-.s-table th { background: #fffdf9; color: #6b5a4a; font-weight: 700; font-size: 12.5px; }
-.s-table tr:hover { background: #fffdf9; }
+.s-table th, .s-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid #F0FFF8; font-size: 13.5px; }
+.s-table th { background: #FFFFFF; color: #4F6A5E; font-weight: 700; font-size: 12.5px; }
+.s-table tr:hover { background: #FFFFFF; }
 .s-table tr:last-child td { border-bottom: none; }
 .s-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
-.s-badge.ok { background: #f7d9cc; color: #c94a2b; }
-.s-badge.wait { background: #fdf1dc; color: #92400e; }
-.s-badge.none { background: #f7f0e6; color: #6b5a4a; }
-.s-link { display: inline-block; padding: 6px 14px; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 600; background: #c94a2b; color: white; }
-.s-link:hover { background: #8e2f18; }
-.s-warning { background: #fdf1dc; border-right: 4px solid #d97706; color: #78350f; padding: 14px 18px; border-radius: 10px; margin-bottom: 24px; font-size: 13.5px; line-height: 1.9; }
-.s-empty { padding: 40px 20px; text-align: center; color: #a2948a; }
+.s-badge.ok { background: #DFFEF3; color: #00A872; }
+.s-badge.wait { background: #FFFDF6; color: #8B6B09; }
+.s-badge.none { background: #F0FFF8; color: #4F6A5E; }
+.s-link { display: inline-block; padding: 6px 14px; border-radius: 8px; text-decoration: none; font-size: 12.5px; font-weight: 600; background: #00A872; color: white; }
+.s-link:hover { background: #007854; }
+.s-warning { background: #FFFDF6; border-right: 4px solid #DDA51A; color: #5E4A06; padding: 14px 18px; border-radius: 10px; margin-bottom: 24px; font-size: 13.5px; line-height: 1.9; }
+.s-empty { padding: 40px 20px; text-align: center; color: #8CA396; }
 @media (max-width: 700px) { .s-table { font-size: 12px; } .s-table th, .s-table td { padding: 8px 10px; } .s-table .hide-sm { display: none; } }
 </style>
 @include('partials.pwa')
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 @include('partials.v3-crumbs', ['crumbs' => [
@@ -71,7 +71,7 @@ body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #fff7e9; c
     <div class="s-card">
         <div class="card-head">
             <span>🏘 لیست روستاها</span>
-            <span style="font-size:12px;color:#8a7a6a;">{{ number_format($villages->count()) }} روستا</span>
+            <span style="font-size:12px;color:#5A7166;">{{ number_format($villages->count()) }} روستا</span>
         </div>
         @if($villages->isEmpty())
             <div class="s-empty">هیچ روستایی برای این بخش ثبت نشده است.</div>
@@ -95,7 +95,7 @@ body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #fff7e9; c
                                 @if($param)
                                     <a href="{{ route('village.tariff.index', $village->slug) }}" class="s-link">مشاهده عوارض →</a>
                                 @else
-                                    <span style="color:#a2948a;font-size:12px;">—</span>
+                                    <span style="color:#8CA396;font-size:12px;">—</span>
                                 @endif
                             </td>
                         </tr>

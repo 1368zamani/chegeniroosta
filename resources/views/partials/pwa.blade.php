@@ -12,13 +12,13 @@
 --}}
 
 {{-- استایل موبایل (مشترک) --}}
-<link rel="stylesheet" href="{{ asset('css/mobile.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/mobile.css') }}?v=2">
 
 {{-- Manifest وب‌اپ --}}
 <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 
 {{-- رنگ نوار مرورگر + قابلیت نصب --}}
-<meta name="theme-color" content="#c94a2b">
+<meta name="theme-color" content="#00A872">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">

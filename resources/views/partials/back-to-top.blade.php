@@ -12,15 +12,15 @@
         right: 30px;
         width: 46px;
         height: 46px;
-        background: linear-gradient(150deg, #e2603c, #c94a2b);
-        color: #fff7e9;
+        background: linear-gradient(150deg, #00D18F, #00A872);
+        color: #F0FFF7;
         border: none;
         border-radius: 50%;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 12px 26px -12px rgba(201, 74, 43, .8);
+        box-shadow: 0 12px 26px -12px rgba(0,168,114, .8);
         opacity: 0;
         visibility: hidden;
         transition: all .3s;

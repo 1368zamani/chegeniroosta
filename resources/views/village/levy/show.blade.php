@@ -21,7 +21,7 @@
                 <a href="{{ route('village.tariff.invoice.receipt.pdf', $requestRow->tracking_code) }}"
                    target="_blank" rel="noopener"
                    class="px-4 py-2 rounded-lg text-white text-sm font-bold hover:opacity-90"
-                   style="background:#1565c0;">
+                   style="background:#0E80BE;">
                     📄 دانلود رسید پرداخت (PDF)
                 </a>
                 <span class="px-3 py-1.5 rounded-full text-xs font-bold {{ $requestRow->statusColor() }}">
@@ -31,17 +31,17 @@
         </div>
 
         @if(session('success'))
-            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#e8f5e9;color:#1b5e20;border-right:4px solid #2e7d32;">
+            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#E6FFF4;color:#006044;border-right:4px solid #009B69;">
                 {{ session('success') }}
             </div>
         @endif
         @if(session('info'))
-            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#e3f2fd;color:#0d47a1;border-right:4px solid #1565c0;">
+            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#E6F9FF;color:#0B6395;border-right:4px solid #0E80BE;">
                 {{ session('info') }}
             </div>
         @endif
         @if($errors->any())
-            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#fdeceb;color:#8e2f18;border-right:4px solid #b3401f;">
+            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#FFF0EF;color:#007854;border-right:4px solid #008F61;">
                 @foreach($errors->all() as $e)<div>• {{ $e }}</div>@endforeach
             </div>
         @endif
@@ -59,9 +59,9 @@
                     </a>
                 </div>
             </div>
-            <div class="rounded-2xl p-5 border" style="background:#eef6fb;border-color:#b9d9ec;">
-                <h3 class="text-sm font-bold mb-2" style="color:#1565c0;">💳 حساب واریز</h3>
-                <div class="text-xs space-y-1" style="color:#0d47a1;">
+            <div class="rounded-2xl p-5 border" style="background:#F1FCFF;border-color:#CFF2FE;">
+                <h3 class="text-sm font-bold mb-2" style="color:#0E80BE;">💳 حساب واریز</h3>
+                <div class="text-xs space-y-1" style="color:#0B6395;">
                     <div>دارنده: <strong>{{ $requestRow->account_holder }}</strong></div>
                     @if($requestRow->account_no)<div dir="ltr">شماره حساب: <strong>{{ $requestRow->account_no }}</strong></div>@endif
                     @if($requestRow->iban)<div dir="ltr">شبا: <strong>{{ $requestRow->iban }}</strong></div>@endif

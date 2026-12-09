@@ -17,18 +17,18 @@
     @if($news->image)
         <meta property="og:image" content="{{ asset('storage/' . $news->image) }}">
     @endif
-    <meta name="theme-color" content="#5c2313">
+    <meta name="theme-color" content="#0E2A1F">
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f0f3f7; color: #2b2119; line-height: 1.9; }
+        body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #F2FBFE; color: #0E2A1F; line-height: 1.9; }
         .s-container { max-width: 1200px; margin: auto; padding: 0 15px; }
 
         .breadcrumb {
             padding: 14px 0;
-            color: #8a7a6a;
+            color: #5A7166;
             font-size: 12.5px;
         }
-        .breadcrumb a { color: #c94a2b; text-decoration: none; }
+        .breadcrumb a { color: #00A872; text-decoration: none; }
         .breadcrumb a:hover { text-decoration: underline; }
 
         .two-columns {
@@ -39,13 +39,13 @@
         }
 
         .box { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(13,46,79,0.06); margin-bottom: 20px; overflow: hidden; }
-        .box-header { padding: 14px 18px; border-bottom: 2px solid #f7f0e6; display: flex; align-items: center; justify-content: space-between; }
-        .box-header h3 { margin: 0; color: #5c2313; font-size: 14.5px; font-weight: 800; }
-        .box-header .line { width: 40px; height: 3px; background: #f5b841; border-radius: 2px; }
+        .box-header { padding: 14px 18px; border-bottom: 2px solid #F0FFF8; display: flex; align-items: center; justify-content: space-between; }
+        .box-header h3 { margin: 0; color: #0E2A1F; font-size: 14.5px; font-weight: 800; }
+        .box-header .line { width: 40px; height: 3px; background: #FFD23F; border-radius: 2px; }
         .box-body { padding: 24px; }
 
         .article-title {
-            color: #5c2313;
+            color: #0E2A1F;
             font-size: 24px;
             font-weight: 800;
             margin: 0 0 14px;
@@ -54,10 +54,10 @@
         .article-meta {
             display: flex;
             gap: 18px;
-            color: #a2948a;
+            color: #8CA396;
             font-size: 12.5px;
             padding-bottom: 16px;
-            border-bottom: 1px solid #f7f0e6;
+            border-bottom: 1px solid #F0FFF8;
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
@@ -71,24 +71,24 @@
         .article-body {
             font-size: 15px;
             line-height: 2.1;
-            color: #4a3a2c;
+            color: #1E4034;
         }
         .article-body p { margin: 0 0 16px; }
 
         .back-link {
             display: inline-block;
             margin-top: 24px;
-            color: #c94a2b;
+            color: #00A872;
             text-decoration: none;
             font-size: 13.5px;
         }
         .back-link:hover { text-decoration: underline; }
 
         .related-list { list-style: none; margin: 0; padding: 0; }
-        .related-list li { border-bottom: 1px solid #f0f3f7; }
+        .related-list li { border-bottom: 1px solid #F2FBFE; }
         .related-list li:last-child { border-bottom: none; }
-        .related-list a { display: block; padding: 12px 14px; color: #4a3a2c; text-decoration: none; font-size: 13px; line-height: 1.7; }
-        .related-list a:hover { background: #fff7e9; color: #c94a2b; }
+        .related-list a { display: block; padding: 12px 14px; color: #1E4034; text-decoration: none; font-size: 13px; line-height: 1.7; }
+        .related-list a:hover { background: #F0FFF7; color: #00A872; }
 
         @media (max-width: 900px) {
             .two-columns { grid-template-columns: 1fr; }
@@ -522,10 +522,10 @@ a[href^="tel:"] {
 }
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.pwa')
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 
@@ -566,8 +566,8 @@ a[href^="tel:"] {
 
 {{-- section-news-public-gallery --}}
 @if($news->images && $news->images->count() > 0)
-    <div style="margin: 35px 0; padding: 25px; background: #fffdf9; border-radius: 14px; border: 1px solid #efe2d1;">
-        <h3 style="color: #c94a2b; font-size: 18px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid #c94a2b; display: flex; align-items: center; gap: 8px;">
+    <div style="margin: 35px 0; padding: 25px; background: #FFFFFF; border-radius: 14px; border: 1px solid #E0F7EE;">
+        <h3 style="color: #00A872; font-size: 18px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid #00A872; display: flex; align-items: center; gap: 8px;">
             🖼 گالری تصاویر این خبر ({{ $news->images->count() }})
         </h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;">
@@ -580,7 +580,7 @@ a[href^="tel:"] {
                          loading="lazy"
                          style="width: 100%; height: 180px; object-fit: cover; display: block;">
                     @if($img->caption)
-                        <div style="padding: 10px 12px; font-size: 12.5px; color: #6b5a4a; text-align: center; background: #fffdf9;">
+                        <div style="padding: 10px 12px; font-size: 12.5px; color: #4F6A5E; text-align: center; background: #FFFFFF;">
                             {{ $img->caption }}
                         </div>
                     @endif
@@ -592,7 +592,7 @@ a[href^="tel:"] {
     <style>
         .section-news-gallery-item:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(92,35,19,.18) !important;
+            box-shadow: 0 12px 30px rgba(14,42,31,.18) !important;
         }
         .sg-lightbox-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,.92);
@@ -601,7 +601,7 @@ a[href^="tel:"] {
         .sg-lightbox-overlay.active { display: flex; }
         .sg-lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; }
         .sg-lightbox-image { max-width: 90vw; max-height: 78vh; border-radius: 10px; box-shadow: 0 15px 50px rgba(0,0,0,.6); }
-        .sg-lightbox-caption { background: rgba(255,255,255,.95); color: #1e293b; padding: 12px 24px; border-radius: 10px; margin-top: 15px; text-align: center; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        .sg-lightbox-caption { background: rgba(255,255,255,.95); color: #14302A; padding: 12px 24px; border-radius: 10px; margin-top: 15px; text-align: center; font-family: 'Vazirmatn', Tahoma, sans-serif; }
         .sg-lightbox-close { position: absolute; top: -55px; left: 0; background: rgba(255,255,255,.15); color: #fff; border: none; font-size: 26px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; line-height: 1; }
         .sg-lightbox-close:hover { background: rgba(255,255,255,.3); }
         @media (max-width: 700px) {
@@ -612,7 +612,7 @@ a[href^="tel:"] {
         <style>
         /* ============ NEWS-CARD-DARK-2026 ============ */
         .news-list-item {
-            background: #5c2313 !important;
+            background: #0E2A1F !important;
             border-radius: 10px !important;
             padding: 14px 16px !important;
             margin-bottom: 10px !important;
@@ -621,11 +621,11 @@ a[href^="tel:"] {
         .news-list-item h4, .news-list-item h4 a, .news-list-item p,
         .news-list-item span, .news-list-item .meta, .news-list-item .date,
         .news-list-item .news-content, .news-list-item .news-content * {
-            color: #2b2119 !important;
-            -webkit-text-fill-color: #2b2119 !important;
+            color: #0E2A1F !important;
+            -webkit-text-fill-color: #0E2A1F !important;
         }
-        .news-list-item h4 a:hover { color: #f5b841 !important; }
-        .news-list-item:hover { background: #5c2313 !important; }
+        .news-list-item h4 a:hover { color: #FFD23F !important; }
+        .news-list-item:hover { background: #0E2A1F !important; }
         /* ============ END ============ */
         </style>
         </style>

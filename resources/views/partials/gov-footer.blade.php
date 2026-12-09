@@ -109,9 +109,9 @@
     .v3f {
         margin-top: 56px;
         background:
-            radial-gradient(600px 320px at 82% 0%, rgba(245,184,65,.12), transparent 62%),
-            linear-gradient(160deg, #5c2313, #4a1b0f 62%, #3a160a);
-        color: #f0ddcb;
+            radial-gradient(600px 320px at 82% 0%, rgba(255,210,63,.12), transparent 62%),
+            linear-gradient(160deg, #0E2A1F, #071C14 62%, #04130D);
+        color: #DDF7EF;
         border-radius: 34px 34px 0 0;
         font-family: 'Mikhak', Tahoma, sans-serif;
     }
@@ -121,31 +121,31 @@
     .v3f-brand { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
     .v3f-mark {
         width: 50px; height: 50px; flex: none; border-radius: 16px; display: grid; place-items: center;
-        background: linear-gradient(150deg, #e2603c, #a4451f);
-        font-family: 'Lalezar', Tahoma, sans-serif; font-size: 27px; line-height: 1; color: #fff7e9;
+        background: linear-gradient(150deg, #00D18F, #007854);
+        font-family: 'Lalezar', Tahoma, sans-serif; font-size: 27px; line-height: 1; color: #F0FFF7;
     }
     .v3f-brand h4 { color: #fff; font-size: 15px; margin: 0 0 6px; font-weight: 700; }
-    .v3f-brand p { margin: 0; font-size: 12.5px; line-height: 2; color: #e6cbb6; }
+    .v3f-brand p { margin: 0; font-size: 12.5px; line-height: 2; color: #C9EDDF; }
     .v3f-crests { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .v3f-crest {
         display: inline-flex; align-items: center; gap: 8px;
         padding: 7px 12px 7px 10px; border-radius: 12px;
-        background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(245,184,65,.22);
-        color: #f5b841;
+        background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,210,63,.22);
+        color: #FFD23F;
     }
     .v3f-crest svg { width: 22px; height: 22px; flex: none; }
-    .v3f-crest b { font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; font-weight: 700; color: #e6d6c8; }
-    .v3f h5 { color: #f8d489; font-size: 12.5px; margin: 4px 0 14px; font-weight: 700; }
+    .v3f-crest b { font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; font-weight: 700; color: #CFF2E6; }
+    .v3f h5 { color: #FFDF8F; font-size: 12.5px; margin: 4px 0 14px; font-weight: 700; }
     .v3f-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-    .v3f-list li { font-size: 12.5px; color: #f0ddcb; display: flex; align-items: flex-start; gap: 7px; }
-    .v3f-list a { font-size: 12.5px; color: #f0ddcb; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: color .18s; }
-    .v3f-list a:hover { color: #f5b841; }
+    .v3f-list li { font-size: 12.5px; color: #DDF7EF; display: flex; align-items: flex-start; gap: 7px; }
+    .v3f-list a { font-size: 12.5px; color: #DDF7EF; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: color .18s; }
+    .v3f-list a:hover { color: #FFD23F; }
     .v3f-list svg { width: 13px; height: 13px; opacity: .65; flex: none; margin-top: 3px; }
     .v3f-bottom {
         display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         margin-top: 34px; padding-top: 18px;
-        border-top: 1px solid rgba(245,184,65,.18);
-        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #cfb7a4;
+        border-top: 1px solid rgba(255,210,63,.18);
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #B5D4C8;
     }
     @media (max-width: 980px) { .v3f-cols { grid-template-columns: 1fr 1fr; gap: 26px; } }
     @media (max-width: 620px) { .v3f-cols { grid-template-columns: 1fr; } .v3f { border-radius: 26px 26px 0 0; } }

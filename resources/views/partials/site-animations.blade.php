@@ -10,7 +10,7 @@
     • شبکه‌ی ایمنی ۲.۶ ثانیه‌ای → همه‌چیز حتماً نمایش داده می‌شود
     ═══════════════════════════════════════════════════════════════
 --}}
-<link rel="stylesheet" href="{{ asset('css/site-animations.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/site-animations.css') }}?v=11">
 <script>
 document.documentElement.classList.add('js-anim');
 

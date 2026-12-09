@@ -80,11 +80,11 @@
 
     if (isset($village) && $__hdrIsVillage && !empty($village->name)) {
         $brandName = mb_substr($village->name, 0, 18);
-        $brandSub = 'روستای بخش ' . ($section->name ?? 'چگنی');
+        $brandSub = 'پایگاه اطلاع‌رسانی روستای ' . $village->name;
         $brandLetter = mb_substr($village->name, 0, 1);
     } elseif (isset($section) && !empty($section->name)) {
         $brandName = mb_substr($section->name, 0, 18);
-        $brandSub = 'پایگاه اطلاع‌رسانی بخش';
+        $brandSub = 'پایگاه اطلاع‌رسانی بخشداری ' . $section->name;
         $brandLetter = mb_substr($section->name, 0, 1);
     }
 
@@ -146,7 +146,7 @@
 <div class="v3h-pill-wrap">
     <div class="v3h-pill" id="navPill">
         <a class="v3h-brand" href="{{ $brandUrl }}">
-            <span class="v3h-brand-mark">{{ $brandLetter }}</span>
+            <span class="v3h-brand-mark"><img src="{{ asset('images/logo-gov-lorestan.svg') }}" alt="وزارت کشور - استانداری لرستان"></span>
             <span class="v3h-brand-txt">
                 <b>{{ $brandName }}</b>
                 <small>{{ $brandSub }}</small>
@@ -159,7 +159,7 @@
             </a>
 
             @if($__hdrIsVillage)
-                <a href="/news" class="{{ str_contains(request()->path(), 'news') ? 'on' : '' }}">اخبار</a>
+                <a href="{{ $__hdrVillageSlug ? route('village.site.news', $__hdrVillageSlug) : '/news' }}" class="{{ request()->routeIs('village.site.news*') ? 'on' : '' }}">اخبار</a>
                 <div class="v3h-item">
                     <a href="#vaboutTitle">معرفی روستا <svg><use href="#i-chevron"/></svg></a>
                     <div class="v3h-menu">
@@ -172,7 +172,7 @@
                 <a href="#vgalTitle">تصاویر</a>
                 @if($__hdrVillageSlug)
                     <div class="v3h-item">
-                        <a href="#">بخش {{ $section->name ?? 'چگنی' }} <svg><use href="#i-chevron"/></svg></a>
+                        <a href="#">سایر <svg><use href="#i-chevron"/></svg></a>
                         <div class="v3h-menu">
                             <a href="{{ request()->getScheme() }}://{{ config('app.base_domain') }}">پرتال چگنی</a>
                             <a href="{{ request()->getScheme() }}://{{ $section->subdomain ?? 'visian' }}.{{ config('app.base_domain') }}">صفحهٔ بخش</a>
@@ -185,24 +185,25 @@
                 @if($__hdrVillageSlug)
                     @php $__vQuickHome = route('public.village.show', $__hdrVillageSlug); @endphp
                     <div class="v3h-item">
-                        <a href="#">?????? ???? <svg><use href="#i-chevron"/></svg></a>
+                        <a href="#">دسترسی سریع <svg><use href="#i-chevron"/></svg></a>
                         <div class="v3h-menu">
                             @if(isset($notables) && $notables->count() > 0)
-                                <a href="{{ $__vQuickHome }}#vnotablesTitle">????? ? ????????</a>
+                                <a href="{{ $__vQuickHome }}#vnotablesTitle">مفاخر و شخصیت‌ها</a>
                             @endif
-                            <a href="{{ $__vQuickHome }}#projTitle">????????? ??????</a>
-                            <a href="{{ $__vQuickHome }}#prodTitle">??????? ?????</a>
-                            <a href="{{ $__vQuickHome }}#decTitle">?????? ????</a>
-                            <a href="{{ $__vQuickHome }}#fileTitle">??????? ? ????????</a>
-                            <a href="{{ route('village.site.events', $__hdrVillageSlug) }}">????????</a>
-                            <a href="{{ $__vQuickHome }}#mapTitle">???? ? ??????</a>
+                            <a href="{{ $__vQuickHome }}#projTitle">پروژه‌های عمرانی</a>
+                            <a href="{{ $__vQuickHome }}#prodTitle">محصولات روستا</a>
+                            <a href="{{ $__vQuickHome }}#decTitle">مصوبات شورا</a>
+                            <a href="{{ $__vQuickHome }}#fileTitle">فایل‌ها و دانلودها</a>
+                            <a href="{{ route('village.site.events', $__hdrVillageSlug) }}">رویدادها</a>
+                            <a href="{{ $__vQuickHome }}#mapTitle">نقشه و موقعیت</a>
                         </div>
                     </div>
                 @endif
             @elseif(isset($section))
                 <a href="/#villages">روستاها</a>
                 <a href="/news" class="{{ str_contains(request()->path(), 'news') ? 'on' : '' }}">اخبار</a>
-                <a href="/bakhshdar" class="{{ str_contains(request()->path(), 'bakhshdar') ? 'on' : '' }}">دربارهٔ بخش</a>
+                <a href="/#about">دربارهٔ بخش</a>
+                <a href="/bakhshdar" class="{{ str_contains(request()->path(), 'bakhshdar') ? 'on' : '' }}">معرفی بخشدار</a>
                 <a href="/council" class="{{ str_contains(request()->path(), 'council') ? 'on' : '' }}">شورای بخش</a>
             @else
                 <div class="v3h-item">
@@ -227,8 +228,7 @@
                         <a href="/officials/bakhshdars">بخشداران</a>
                     </div>
                 </div>
-                <a href="/#news">اخبار</a>
-                <a href="/#sections">روستاها</a>
+                <a href="/all-news">اخبار</a>
             @endif
         </nav>
 
@@ -270,7 +270,7 @@
     /* ═══ هدر نسخهٔ ۳ — کلاس‌ها با پیشوند v3h تا با استایل صفحات قدیمی تعارض نداشته باشند ═══ */
     .v3h-wrap { width: min(1200px, 94%); margin: 0 auto; }
     .v3h-strip {
-        background: #4a1b0f; color: #f1ddc9;
+        background: #071C14; color: #E2F8F0;
         font-family: 'Tanha', 'Mikhak', Tahoma, sans-serif; font-size: 12.5px;
     }
     .v3h-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
@@ -278,12 +278,12 @@
     .v3h-strip-date { display: inline-flex; align-items: center; gap: 6px; opacity: .92; }
     .v3h-strip-date svg { width: 13px; height: 13px; }
     .v3h-strip-link {
-        color: #f5b841; text-decoration: none; font-weight: 700;
-        padding-inline-start: 14px; border-inline-start: 1px solid rgba(245,184,65,.35);
+        color: #FFD23F; text-decoration: none; font-weight: 700;
+        padding-inline-start: 14px; border-inline-start: 1px solid rgba(255,210,63,.35);
     }
-    .v3h-strip-link:hover { color: #ffd98a; }
+    .v3h-strip-link:hover { color: #FFE8A8; }
     .v3h-strip-poem { display: inline-flex; align-items: center; gap: 7px; opacity: .9; }
-    .v3h-strip-poem b { font-weight: 400; color: #f5b841; }
+    .v3h-strip-poem b { font-weight: 400; color: #FFD23F; }
 
     .v3h-pill-wrap {
         position: sticky; top: 10px; z-index: 60;
@@ -292,41 +292,42 @@
     .v3h-pill {
         width: min(1200px, 94%); margin: 0 auto;
         display: flex; align-items: center; gap: 14px;
-        background: rgba(255, 253, 249, .92);
+        background: rgba(255,255,255, .92);
         -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
         border-radius: 999px; padding: 9px 12px 9px 18px;
-        box-shadow: 0 14px 34px -22px rgba(74, 27, 15, .45), inset 0 0 0 1px rgba(201, 74, 43, .1);
+        box-shadow: 0 14px 34px -22px rgba(14,42,31, .45), inset 0 0 0 1px rgba(0,168,114, .1);
         font-family: 'Mikhak', Tahoma, sans-serif;
     }
-    .v3h-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2b2119; min-width: 0; }
+    .v3h-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E2A1F; min-width: 0; }
     .v3h-brand-mark {
         width: 42px; height: 42px; flex: none; border-radius: 14px;
-        display: grid; place-items: center;
-        background: linear-gradient(150deg, #e2603c, #a4451f);
-        color: #fff7e9; font-family: 'Lalezar', Tahoma, sans-serif; font-size: 24px; line-height: 1;
-        box-shadow: 0 8px 18px -10px rgba(201,74,43,.8);
+        display: grid; place-items: center; overflow: hidden;
+        background: linear-gradient(150deg, #00D18F, #007854);
+        color: #F0FFF7; font-family: 'Lalezar', Tahoma, sans-serif; font-size: 24px; line-height: 1;
+        box-shadow: 0 8px 18px -10px rgba(0,168,114,.8);
     }
+    .v3h-brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .v3h-brand-txt { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-    .v3h-brand-txt b { font-family: 'Lalezar', Tahoma, sans-serif; font-weight: 400; font-size: 21px; color: #5c2313; white-space: nowrap; }
-    .v3h-brand-txt small { font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #8a7a6a; white-space: nowrap; }
+    .v3h-brand-txt b { font-family: 'Lalezar', Tahoma, sans-serif; font-weight: 400; font-size: 21px; color: #0E2A1F; white-space: nowrap; }
+    .v3h-brand-txt small { font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #5A7166; white-space: nowrap; }
 
     .v3h-links { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; }
     .v3h-links > a, .v3h-item > a {
         display: inline-flex; align-items: center; gap: 6px;
         padding: 9px 13px; border-radius: 999px;
-        font-size: 13.5px; font-weight: 600; color: #5a4a3c;
+        font-size: 13.5px; font-weight: 600; color: #3A5449;
         text-decoration: none; white-space: nowrap; transition: background .18s, color .18s;
     }
-    .v3h-links > a:hover, .v3h-item > a:hover { background: #fdeee7; color: #c94a2b; }
-    .v3h-links > a.on { background: #c94a2b; color: #fff7e9; }
+    .v3h-links > a:hover, .v3h-item > a:hover { background: #E9FFF7; color: #00A872; }
+    .v3h-links > a.on { background: #00A872; color: #F0FFF7; }
     .v3h-links svg { width: 14px; height: 14px; }
     .v3h-item { position: relative; }
     .v3h-item > a svg { transition: transform .2s; }
     .v3h-item:hover > a svg { transform: rotate(180deg); }
     .v3h-menu {
         position: absolute; inset-inline-start: 0; top: calc(100% + 10px);
-        min-width: 218px; background: #fffdf9; border-radius: 18px; padding: 8px;
-        box-shadow: 0 24px 50px -26px rgba(74,27,15,.5), inset 0 0 0 1px rgba(242,228,205,.9);
+        min-width: 218px; background: #FFFFFF; border-radius: 18px; padding: 8px;
+        box-shadow: 0 24px 50px -26px rgba(14,42,31,.5), inset 0 0 0 1px rgba(223,248,236,.9);
         display: flex; flex-direction: column; gap: 2px;
         opacity: 0; visibility: hidden; transform: translateY(-6px);
         transition: opacity .16s, transform .16s, visibility .16s;
@@ -334,36 +335,36 @@
     .v3h-item:hover .v3h-menu, .v3h-item:focus-within .v3h-menu { opacity: 1; visibility: visible; transform: none; }
     .v3h-menu a {
         padding: 9px 12px; border-radius: 11px; font-size: 13px;
-        color: #5a4a3c; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        color: #3A5449; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .v3h-menu a:hover { background: #fdeee7; color: #c94a2b; }
+    .v3h-menu a:hover { background: #E9FFF7; color: #00A872; }
 
     .v3h-actions { display: flex; align-items: center; gap: 7px; flex: none; }
     .v3h-round {
         width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-        background: #fdeee7; color: #c94a2b; text-decoration: none; transition: background .18s;
+        background: #E9FFF7; color: #00A872; text-decoration: none; transition: background .18s;
     }
-    .v3h-round:hover { background: #fbdcd0; }
+    .v3h-round:hover { background: #C9FFE7; }
     .v3h-round svg { width: 17px; height: 17px; }
     .v3h-btn {
         display: inline-flex; align-items: center; gap: 6px;
-        background: linear-gradient(150deg, #e2603c, #c94a2b);
-        color: #fff7e9; text-decoration: none;
+        background: linear-gradient(150deg, #00D18F, #00A872);
+        color: #F0FFF7; text-decoration: none;
         padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-        box-shadow: 0 12px 22px -16px rgba(201,74,43,.9);
+        box-shadow: 0 12px 22px -16px rgba(0,168,114,.9);
     }
     .v3h-btn svg { width: 15px; height: 15px; }
     .v3h-btn:hover { filter: brightness(1.05); }
     .v3h-burger {
         display: none; width: 38px; height: 38px; border-radius: 12px; border: 0;
-        background: #fdeee7; color: #c94a2b; cursor: pointer; place-items: center;
+        background: #E9FFF7; color: #00A872; cursor: pointer; place-items: center;
     }
     .v3h-burger svg { width: 18px; height: 18px; }
 
     .v3h-consensus {
-        background: linear-gradient(90deg, rgba(245,184,65,.16), rgba(245,184,65,.05));
-        border-block: 1px solid rgba(245,184,65,.22);
-        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #8a5a08;
+        background: linear-gradient(90deg, rgba(255,210,63,.16), rgba(255,210,63,.05));
+        border-block: 1px solid rgba(255,210,63,.22);
+        font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #876707;
     }
     .v3h-consensus-inner { padding: 7px 0; text-align: center; letter-spacing: .2px; }
 
@@ -374,8 +375,8 @@
         .v3h-pill.open .v3h-links {
             display: flex; flex-direction: column; align-items: stretch;
             position: absolute; inset-inline: 3vw; top: calc(100% + 8px);
-            background: #fffdf9; border-radius: 22px; padding: 10px;
-            box-shadow: 0 26px 60px -30px rgba(74,27,15,.55), inset 0 0 0 1px rgba(242,228,205,.9);
+            background: #FFFFFF; border-radius: 22px; padding: 10px;
+            box-shadow: 0 26px 60px -30px rgba(14,42,31,.55), inset 0 0 0 1px rgba(223,248,236,.9);
         }
         .v3h-pill { position: relative; }
         .v3h-pill.open .v3h-links > a, .v3h-pill.open .v3h-item > a { width: 100%; justify-content: space-between; }

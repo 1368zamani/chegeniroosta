@@ -31,7 +31,7 @@ a[href^="tel:"] {
 }
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.site-animations')
 @include('partials.pwa')
 </head>
@@ -39,12 +39,12 @@ a[href^="tel:"] {
 <div class="wrap">
     <a href="{{ url('/village/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
     <div class="card" style="text-align:center">
-        <h1 style="color:#c94a2b">✅ درخواست شما ثبت شد</h1>
+        <h1 style="color:#00A872">✅ درخواست شما ثبت شد</h1>
         <p class="subtitle">کد پیگیری خود را نزد خود نگه دارید.</p>
 
         <div class="track-code" id="code">{{ $request->tracking_code }}</div>
 
-        <p style="color:#6b5a4a; font-size:.9rem; margin-bottom:1rem">
+        <p style="color:#4F6A5E; font-size:.9rem; margin-bottom:1rem">
             برای پیگیری وضعیت، این کد را در بخش «پیگیری درخواست» وارد کنید.
         </p>
 

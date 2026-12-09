@@ -16,10 +16,10 @@
     <meta property="og:description" content="آخرین اخبار و اطلاعیههای بخش {{ $section->name }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#5c2313">
+    <meta name="theme-color" content="#0E2A1F">
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #f0f3f7; color: #2b2119; line-height: 1.8; }
+        body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #F2FBFE; color: #0E2A1F; line-height: 1.8; }
         .s-container { max-width: 1200px; margin: auto; padding: 0 15px; }
 
         
@@ -34,28 +34,28 @@
         }
 
         .box { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(13,46,79,0.06); margin-bottom: 20px; overflow: hidden; }
-        .box-header { padding: 14px 18px; border-bottom: 2px solid #f7f0e6; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .box-header h3 { margin: 0; color: #5c2313; font-size: 15px; font-weight: 800; }
-        .box-header .line { width: 40px; height: 3px; background: #f5b841; border-radius: 2px; }
+        .box-header { padding: 14px 18px; border-bottom: 2px solid #F0FFF8; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .box-header h3 { margin: 0; color: #0E2A1F; font-size: 15px; font-weight: 800; }
+        .box-header .line { width: 40px; height: 3px; background: #FFD23F; border-radius: 2px; }
         .box-body { padding: 18px; }
 
-        .news-list-item { padding: 16px 0; border-bottom: 1px solid #f7f0e6; }
+        .news-list-item { padding: 16px 0; border-bottom: 1px solid #F0FFF8; }
         .news-list-item:last-child { border-bottom: none; }
         .news-list-item h4 { margin: 0 0 6px; font-size: 15px; line-height: 1.6; }
-        .news-list-item h4 a { color: #5c2313; text-decoration: none; }
-        .news-list-item h4 a:hover { color: #c94a2b; }
-        .news-list-item .meta { font-size: 11.5px; color: #a2948a; margin-bottom: 8px; }
-        .news-list-item p { margin: 0; color: #6b5a4a; font-size: 13px; line-height: 1.9; }
-        .pin-badge { display: inline-block; background: #f5b841; color: #5c2313; font-size: 10.5px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; font-weight: 700; }
+        .news-list-item h4 a { color: #0E2A1F; text-decoration: none; }
+        .news-list-item h4 a:hover { color: #00A872; }
+        .news-list-item .meta { font-size: 11.5px; color: #8CA396; margin-bottom: 8px; }
+        .news-list-item p { margin: 0; color: #4F6A5E; font-size: 13px; line-height: 1.9; }
+        .pin-badge { display: inline-block; background: #FFD23F; color: #0E2A1F; font-size: 10.5px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; font-weight: 700; }
 
         .pagination-wrap { text-align: center; padding: 20px 0; }
         .pagination-wrap nav { display: inline-block; }
 
         .quick-links { list-style: none; margin: 0; padding: 0; }
-        .quick-links li { border-bottom: 1px solid #f0f3f7; }
+        .quick-links li { border-bottom: 1px solid #F2FBFE; }
         .quick-links li:last-child { border-bottom: none; }
-        .quick-links a { display: block; padding: 10px 14px; color: #4a3a2c; text-decoration: none; font-size: 13px; }
-        .quick-links a:hover { background: #fff7e9; color: #c94a2b; }
+        .quick-links a { display: block; padding: 10px 14px; color: #1E4034; text-decoration: none; font-size: 13px; }
+        .quick-links a:hover { background: #F0FFF7; color: #00A872; }
 
         @media (max-width: 900px) {
             .two-columns { grid-template-columns: 1fr; }
@@ -489,21 +489,21 @@ a[href^="tel:"] {
 
         /* ✨ کارت خبر — ظاهر خوانا */
         .news-list-item {
-            background: #fff; border: 1px solid #f2e4cd; border-radius: 12px;
+            background: #fff; border: 1px solid #DFF7EC; border-radius: 12px;
             padding: 14px 16px; margin-bottom: 10px; transition: all .25s ease;
         }
         .news-list-item:hover {
-            background: #fff7e9;
+            background: #F0FFF7;
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px -20px rgba(74, 27, 15, .45);
+            box-shadow: 0 12px 28px -20px rgba(14,42,31, .45);
         }
-        .news-list-item:hover h4 a { color: #c94a2b; }
+        .news-list-item:hover h4 a { color: #00A872; }
         </style>
 
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.pwa')
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 
@@ -545,7 +545,7 @@ a[href^="tel:"] {
                             {{ $news->links() }}
                         </div>
                     @else
-                        <div style="text-align:center;padding:30px;color:#a2948a;">هنوز خبری منتشر نشده است.</div>
+                        <div style="text-align:center;padding:30px;color:#8CA396;">هنوز خبری منتشر نشده است.</div>
                     @endif
                 </div>
             </div>

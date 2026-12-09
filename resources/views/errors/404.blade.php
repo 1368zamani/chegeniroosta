@@ -10,7 +10,7 @@
         body {
             margin: 0;
             font-family: Tahoma, Arial, sans-serif;
-            background: linear-gradient(135deg, #5c2313, #c94a2b);
+            background: linear-gradient(135deg, #0E2A1F, #00A872);
             color: white;
             min-height: 100vh;
             display: flex;
@@ -25,7 +25,7 @@
         .err-code {
             font-size: 130px;
             font-weight: 900;
-            color: #f5b841;
+            color: #FFD23F;
             line-height: 1;
             margin: 0;
             text-shadow: 0 8px 30px rgba(0,0,0,0.5);
@@ -57,8 +57,8 @@
             transition: all 0.2s;
         }
         .err-btn-primary {
-            background: #f5b841;
-            color: #5c2313;
+            background: #FFD23F;
+            color: #0E2A1F;
         }
         .err-btn-primary:hover {
             background: #ffb300;
@@ -83,7 +83,7 @@
             .err-desc { font-size: 13px; }
         }
     </style>
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 </head>
 <body>
 

@@ -14,12 +14,12 @@
 <meta name="twitter:card" content="summary">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; background: #fff7e9; color: #2b2119; }
+body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; background: #F0FFF7; color: #0E2A1F; }
 .wrap { width: min(900px, 94%); margin: 40px auto; padding: 0 15px; }
 .profile-card { background: white; border-radius: 16px; box-shadow: 0 10px 35px rgba(0,0,0,0.08); overflow: hidden; }
 .profile-top {
     display: flex; gap: 30px; padding: 35px;
-    background: linear-gradient(135deg, #fdeee7, #fff7e9);
+    background: linear-gradient(135deg, #E9FFF7, #F0FFF7);
     align-items: center; flex-wrap: wrap;
 }
 .profile-photo {
@@ -29,23 +29,23 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
 }
 .profile-photo-placeholder {
     width: 180px; height: 180px; border-radius: 50%;
-    background: #e6d8c3; display: flex; align-items: center; justify-content: center;
-    font-size: 60px; color: #a2948a; border: 5px solid white; flex-shrink: 0;
+    background: #C5E8D9; display: flex; align-items: center; justify-content: center;
+    font-size: 60px; color: #8CA396; border: 5px solid white; flex-shrink: 0;
 }
-.profile-info h2 { margin: 0 0 8px; color: #c94a2b; font-size: 26px; }
-.profile-info .role { color: #6b5a4a; font-size: 15px; margin-bottom: 12px; }
-.profile-info .contact { font-size: 14px; color: #6b5a4a; line-height: 2; }
-.profile-info .contact a { color: #c94a2b; text-decoration: none; direction: ltr; display: inline-block; }
+.profile-info h2 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
+.profile-info .role { color: #4F6A5E; font-size: 15px; margin-bottom: 12px; }
+.profile-info .contact { font-size: 14px; color: #4F6A5E; line-height: 2; }
+.profile-info .contact a { color: #00A872; text-decoration: none; direction: ltr; display: inline-block; }
 .profile-info .contact a:hover { text-decoration: underline; }
 .profile-body { padding: 35px; }
 .profile-section { margin-bottom: 35px; }
 .profile-section:last-child { margin-bottom: 0; }
 .profile-section h3 {
-    color: #c94a2b; font-size: 18px; margin: 0 0 15px;
-    padding-bottom: 10px; border-bottom: 2px solid #fdeee7;
+    color: #00A872; font-size: 18px; margin: 0 0 15px;
+    padding-bottom: 10px; border-bottom: 2px solid #E9FFF7;
 }
-.profile-section p { color: #6b5a4a; line-height: 2; margin: 0; white-space: pre-line; }
-.empty-note { color: #a2948a; font-style: italic; font-size: 14px; }
+.profile-section p { color: #4F6A5E; line-height: 2; margin: 0; white-space: pre-line; }
+.empty-note { color: #8CA396; font-style: italic; font-size: 14px; }
 @media (max-width: 700px) {
     .profile-top { flex-direction: column; text-align: center; padding: 25px; }
     .profile-photo, .profile-photo-placeholder { width: 140px; height: 140px; font-size: 50px; }
@@ -53,11 +53,11 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
     .profile-body { padding: 25px; }
 }
 </style>
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.site-animations')
 @include('partials.pwa')
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 
@@ -130,7 +130,7 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
 
             <div style="text-align:center;margin-top:30px;">
                 <a href="{{ route('public.village.show', $village->slug) }}"
-                   style="display:inline-block;background:#c94a2b;color:white;padding:12px 30px;border-radius:8px;text-decoration:none;font-weight:600;">
+                   style="display:inline-block;background:#00A872;color:white;padding:12px 30px;border-radius:8px;text-decoration:none;font-weight:600;">
                     → بازگشت به سایت روستا
                 </a>
             </div>

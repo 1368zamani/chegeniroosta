@@ -8,7 +8,7 @@
 <title>ثبت درخواست | بخشداری {{ $section->name }}</title>
 {{-- فونت وزیرمتن اکنون محلی از css/persian-fonts.css لود می‌شود (قبلاً از jsDelivr بود) --}}
 @include('section.site._styles')
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 @include('partials.pwa')
 </head>
 <body>

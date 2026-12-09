@@ -22,34 +22,34 @@
 
     /* ── رنگ اصلی سایت (سبز) ──
        ⚠️ فقط همین چند خط را عوض کنید تا رنگ کل سایت تغییر کند. */
-    --brand-primary: #c94a2b;         /* سبز اصلی — دکمه‌ها، لینک‌ها، تیترها */
-    --brand-primary-dark: #8e2f18;    /* سبز تیره — حالت hover */
-    --brand-primary-light: #b3401f;   /* سبز روشن */
-    --brand-title: #c94a2b;           /* رنگ عنوان سایت */
+    --brand-primary: #00A872;         /* سبز اصلی — دکمه‌ها، لینک‌ها، تیترها */
+    --brand-primary-dark: #007854;    /* سبز تیره — حالت hover */
+    --brand-primary-light: #008F61;   /* سبز روشن */
+    --brand-title: #00A872;           /* رنگ عنوان سایت */
 
     /* ── سبز تیره‌ی سازمانی (هدر و فوتر) ── */
-    --brand-dark: #5c2313;
+    --brand-dark: #0E2A1F;
 
     /* ── رنگ‌های وضعیت ── */
-    --state-success: #c94a2b;         /* موفق / پاسخ داده شده */
-    --state-success-soft: #fdeee7;
-    --state-warning: #f5b841;         /* در انتظار */
-    --state-warning-soft: #fdf1dc;
-    --state-danger: #b3401f;          /* خطا / رد شده */
-    --state-danger-soft: #fdeceb;
-    --state-neutral: #6b5a4a;         /* عادی / ثبت شده */
-    --state-neutral-soft: #efe2d1;
+    --state-success: #00A872;         /* موفق / پاسخ داده شده */
+    --state-success-soft: #E9FFF7;
+    --state-warning: #FFD23F;         /* در انتظار */
+    --state-warning-soft: #FFFDF6;
+    --state-danger: #008F61;          /* خطا / رد شده */
+    --state-danger-soft: #FFF0EF;
+    --state-neutral: #4F6A5E;         /* عادی / ثبت شده */
+    --state-neutral-soft: #E0F7EE;
 
     /* ── رنگ تأکیدی ── */
-    --brand-gold: #f5b841;
+    --brand-gold: #FFD23F;
 
     /* ── متن و پس‌زمینه ── */
-    --text-main: #2b2119;
-    --text-muted: #6b5a4a;
-    --text-soft: #8a7a6a;
-    --bg-page: #fff7e9;
+    --text-main: #0E2A1F;
+    --text-muted: #4F6A5E;
+    --text-soft: #5A7166;
+    --bg-page: #F0FFF7;
     --bg-card: #ffffff;
-    --bg-tint: #fdeee7;               /* سبز خیلی روشن برای کارت‌ها */
+    --bg-tint: #E9FFF7;               /* سبز خیلی روشن برای کارت‌ها */
 
     /* ── شکل و سایه ── */
     --radius-card: 12px;
@@ -118,7 +118,7 @@ h1.gov-main-title,
     padding: 12px 4px !important;
     margin: 0 0 8px 0 !important;
     letter-spacing: 0 !important;
-    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.7), 0 0 20px rgba(39,104,159, 0.15) !important;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.7), 0 0 20px rgba(21,154,212, 0.15) !important;
 }
 
 @media (max-width: 700px) {

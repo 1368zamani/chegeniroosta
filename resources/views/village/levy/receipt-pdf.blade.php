@@ -9,37 +9,37 @@
             direction: rtl;
             font-family: dejavusans;
             font-size: 10.5pt;
-            color: #161616;
+            color: #0A1810;
             margin: 0;
             padding: 0;
         }
         table { width: 100%; border-collapse: collapse; }
-        .header { border-bottom: 2px solid #1565c0; padding-bottom: 6px; margin-bottom: 10px; }
+        .header { border-bottom: 2px solid #0E80BE; padding-bottom: 6px; margin-bottom: 10px; }
         .header td { vertical-align: top; font-size: 9.5pt; }
         .header .code { text-align: left; font-size: 9.5pt; }
-        h1.title { font-size: 19pt; text-align: center; color: #0d47a1; margin: 2px 0; font-weight: bold; }
+        h1.title { font-size: 19pt; text-align: center; color: #0B6395; margin: 2px 0; font-weight: bold; }
         .subtitle { text-align: center; font-size: 9.5pt; color: #444; margin-bottom: 12px; }
-        .meta td { border: 1px solid #b9d9ec; background: #eef6fb; padding: 5px 7px; font-size: 9.5pt; }
-        .meta .k { color: #0d47a1; width: 18%; }
+        .meta td { border: 1px solid #CFF2FE; background: #F1FCFF; padding: 5px 7px; font-size: 9.5pt; }
+        .meta .k { color: #0B6395; width: 18%; }
         .meta .v { font-weight: bold; width: 32%; }
-        .box { border: 1px solid #c9c9c9; padding: 7px 10px; margin-top: 10px; }
-        .box-title { font-weight: bold; color: #2e7d32; margin-bottom: 4px; font-size: 10.5pt; }
+        .box { border: 1px solid #C4DAD0; padding: 7px 10px; margin-top: 10px; }
+        .box-title { font-weight: bold; color: #009B69; margin-bottom: 4px; font-size: 10.5pt; }
         .kv td { padding: 3px 5px; font-size: 10pt; }
         .kv .k { color: #555; width: 22%; }
         .kv .v { font-weight: bold; }
         .detail { margin-top: 10px; }
         .detail th, .detail td { border: 1px solid #bbb; padding: 4px 6px; text-align: right; font-size: 9.5pt; }
-        .detail th { background: #f1f5f9; font-weight: bold; }
+        .detail th { background: #EFFAF4; font-weight: bold; }
         .detail .num { text-align: center; width: 14%; }
         .detail .amount { text-align: right; font-family: dejavusans; }
-        .detail tr.total td { background: #e8f5e9; font-weight: bold; color: #1b5e20; }
-        .payable { margin-top: 12px; border: 2px solid #2e7d32; background: #f2fbf3; padding: 9px 12px; text-align: center; }
-        .payable .label { font-size: 10pt; color: #1b5e20; }
-        .payable .amount { font-size: 17pt; color: #145a1e; margin: 2px 0; font-weight: bold; }
+        .detail tr.total td { background: #E6FFF4; font-weight: bold; color: #006044; }
+        .payable { margin-top: 12px; border: 2px solid #009B69; background: #F3FFFB; padding: 9px 12px; text-align: center; }
+        .payable .label { font-size: 10pt; color: #006044; }
+        .payable .amount { font-size: 17pt; color: #006044; margin: 2px 0; font-weight: bold; }
         .payable .words { font-size: 10pt; color: #333; }
-        .account { border: 1px solid #b9d9ec; background: #f4faff; }
-        .account .box-title { color: #1565c0; }
-        .note { margin-top: 12px; background: #fff8e1; border: 1px solid #e0b354; padding: 7px 10px; font-size: 9.5pt; line-height: 1.6; }
+        .account { border: 1px solid #CFF2FE; background: #F5FEFF; }
+        .account .box-title { color: #0E80BE; }
+        .note { margin-top: 12px; background: #FFFBEA; border: 1px solid #F5CE5C; padding: 7px 10px; font-size: 9.5pt; line-height: 1.6; }
         .sign { margin-top: 22px; width: 100%; font-size: 9.5pt; }
         .sign td { width: 33.33%; text-align: center; border-top: 1px solid #555; padding-top: 4px; }
         .footer { margin-top: 14px; border-top: 1px solid #ccc; padding-top: 5px; font-size: 8.5pt; color: #666; text-align: center; }

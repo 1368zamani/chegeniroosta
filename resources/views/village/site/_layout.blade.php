@@ -16,7 +16,7 @@
     <meta property="og:description" content="@yield('og_description', 'اخبار، معرفی روستا، امکانات، پروژهها و خدمات دهیاری.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#c94a2b">
+    <meta name="theme-color" content="#00A872">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
@@ -24,7 +24,7 @@
     {{-- Tailwind محلی: بدنهٔ صفحات قدیمی روستا بر پایهٔ کلاس‌های کاربردی نوشته شده‌اند --}}
     <script src="{{ asset('vendor/tailwind/tailwind.js') }}"></script>
     @include('partials.tailwind-v3-config')
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
     @yield('head')
     @include('partials.pwa')
     <link rel="canonical" href="{{ url()->current() }}">

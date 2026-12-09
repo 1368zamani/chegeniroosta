@@ -13,7 +13,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
 
-    <link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
     @include('partials.site-animations')
 
     <style>
@@ -21,20 +21,20 @@
         body {
             margin: 0;
             font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-            background: #fff7e9;
-            color: #2b2119;
+            background: #F0FFF7;
+            color: #0E2A1F;
         }
 
         .wrap { width: min(1140px, 94%); margin: 24px auto 60px; padding: 0 10px; }
 
         .back-link {
             display: inline-flex; align-items: center; gap: 7px;
-            background: #fff; color: #c94a2b; text-decoration: none;
+            background: #fff; color: #00A872; text-decoration: none;
             padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
-            border: 1px solid #efe2d1; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+            border: 1px solid #E0F7EE; box-shadow: 0 2px 8px rgba(0,0,0,.04);
             margin-bottom: 20px; transition: background .2s;
         }
-        .back-link:hover { background: #fdeee7; }
+        .back-link:hover { background: #E9FFF7; }
 
         /* ── چیدمان دو ستونی ── */
         .product-main {
@@ -49,20 +49,20 @@
         .gallery {
             background: #fff; border-radius: 16px; overflow: hidden;
             box-shadow: 0 6px 24px rgba(0,0,0,.07);
-            border: 1px solid #fffdf9;
+            border: 1px solid #FFFFFF;
         }
         .gallery-main {
             width: 100%; height: 380px; object-fit: cover; display: block;
-            background: #fdeee7;
+            background: #E9FFF7;
         }
         .gallery-main-ph {
             width: 100%; height: 380px; display: flex; align-items: center;
             justify-content: center; font-size: 96px;
-            background: linear-gradient(135deg, #fdeee7, #f7d9cc);
+            background: linear-gradient(135deg, #E9FFF7, #DFFEF3);
         }
         .thumbs {
             display: flex; gap: 8px; padding: 10px; overflow-x: auto;
-            background: #fafbfa;
+            background: #FCFFFE;
         }
         .thumb {
             width: 66px; height: 66px; object-fit: cover; border-radius: 8px;
@@ -70,84 +70,84 @@
             transition: border-color .2s, transform .2s;
         }
         .thumb:hover { transform: scale(1.05); }
-        .thumb.active { border-color: #c94a2b; }
+        .thumb.active { border-color: #00A872; }
 
         /* ── اطلاعات ── */
         .info-card {
             background: #fff; border-radius: 16px; padding: 24px;
             box-shadow: 0 6px 24px rgba(0,0,0,.07);
-            border: 1px solid #fffdf9;
+            border: 1px solid #FFFFFF;
         }
 
         .cat-badge {
-            display: inline-block; font-size: 11.5px; color: #c94a2b;
-            background: #fdeee7; padding: 5px 14px; border-radius: 13px;
+            display: inline-block; font-size: 11.5px; color: #00A872;
+            background: #E9FFF7; padding: 5px 14px; border-radius: 13px;
             margin-bottom: 12px; font-weight: 700;
         }
 
         .info-card h1 {
-            margin: 0 0 14px; font-size: 24px; color: #5c2313;
+            margin: 0 0 14px; font-size: 24px; color: #0E2A1F;
             line-height: 1.5; font-weight: 800;
         }
 
         .price-row {
             display: flex; align-items: baseline; gap: 10px;
-            padding: 16px 0; border-top: 1px solid #fffdf9;
-            border-bottom: 1px solid #fffdf9; margin-bottom: 16px;
+            padding: 16px 0; border-top: 1px solid #FFFFFF;
+            border-bottom: 1px solid #FFFFFF; margin-bottom: 16px;
             flex-wrap: wrap;
         }
-        .price { font-size: 27px; font-weight: 800; color: #c94a2b; }
-        .price-note { font-size: 12px; color: #a2948a; }
+        .price { font-size: 27px; font-weight: 800; color: #00A872; }
+        .price-note { font-size: 12px; color: #8CA396; }
 
         .specs { display: grid; gap: 11px; margin-bottom: 18px; }
         .spec {
             display: flex; justify-content: space-between; align-items: center;
             gap: 12px; font-size: 13.5px; padding: 9px 13px;
-            background: #f8faf9; border-radius: 9px;
+            background: #FBFFFE; border-radius: 9px;
         }
-        .spec-label { color: #8a7a6a; }
-        .spec-value { font-weight: 700; color: #4a3a2c; }
+        .spec-label { color: #5A7166; }
+        .spec-value { font-weight: 700; color: #1E4034; }
 
         .status-ok {
-            display: inline-block; background: #fdeee7; color: #c94a2b;
+            display: inline-block; background: #E9FFF7; color: #00A872;
             padding: 4px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
         }
         .status-out {
-            display: inline-block; background: #ffebee; color: #b3401f;
+            display: inline-block; background: #FFF0EF; color: #008F61;
             padding: 4px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
         }
 
         .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
         .btn-call {
             flex: 1; min-width: 170px; text-align: center;
-            padding: 14px 20px; background: #c94a2b; color: #fff !important;
+            padding: 14px 20px; background: #00A872; color: #fff !important;
             text-decoration: none; border-radius: 11px; font-weight: 800;
             font-size: 14.5px; transition: background .2s, transform .2s;
-            box-shadow: 0 4px 14px rgba(201,74,43,.25);
+            box-shadow: 0 4px 14px rgba(0,168,114,.25);
         }
-        .btn-call:hover { background: #8e2f18; transform: translateY(-2px); }
+        .btn-call:hover { background: #007854; transform: translateY(-2px); }
         .btn-secondary {
             flex: 1; min-width: 140px; text-align: center;
-            padding: 14px 20px; background: #fffdf9; color: #c94a2b !important;
+            padding: 14px 20px; background: #FFFFFF; color: #00A872 !important;
             text-decoration: none; border-radius: 11px; font-weight: 700;
-            font-size: 13.5px; border: 1px solid #efe2d1;
+            font-size: 13.5px; border: 1px solid #E0F7EE;
             transition: background .2s;
         }
-        .btn-secondary:hover { background: #fdeee7; }
+        .btn-secondary:hover { background: #E9FFF7; }
 
         /* ── بخش توضیحات ── */
         .section-card {
             background: #fff; border-radius: 16px; padding: 24px;
             box-shadow: 0 6px 24px rgba(0,0,0,.06);
-            border: 1px solid #fffdf9; margin-bottom: 20px;
+            border: 1px solid #FFFFFF; margin-bottom: 20px;
         }
         .section-card h2 {
-            margin: 0 0 16px; font-size: 17px; color: #5c2313;
-            padding-bottom: 12px; border-bottom: 2px solid #fdeee7;
+            margin: 0 0 16px; font-size: 17px; color: #0E2A1F;
+            padding-bottom: 12px; border-bottom: 2px solid #E9FFF7;
             display: flex; align-items: center; gap: 8px;
         }
         .description {
-            font-size: 14px; line-height: 2.1; color: #455a64;
+            font-size: 14px; line-height: 2.1; color: #4C6B64;
             white-space: pre-wrap; margin: 0;
         }
 
@@ -155,22 +155,22 @@
         .files-list { display: grid; gap: 10px; }
         .file-item {
             display: flex; align-items: center; gap: 13px;
-            background: #f8faf9; border: 1px solid #e8eeea;
+            background: #FBFFFE; border: 1px solid #EAF7F2;
             border-radius: 11px; padding: 13px 15px;
             text-decoration: none; color: inherit;
             transition: border-color .2s, background .2s, transform .2s;
         }
-        .file-item:hover { border-color: #c94a2b; background: #fff3e6; transform: translateY(-1px); }
+        .file-item:hover { border-color: #00A872; background: #F0FFF8; transform: translateY(-1px); }
         .file-icon {
-            width: 42px; height: 42px; border-radius: 10px; background: #fdeee7;
+            width: 42px; height: 42px; border-radius: 10px; background: #E9FFF7;
             display: flex; align-items: center; justify-content: center;
             font-size: 21px; flex-shrink: 0;
         }
         .file-meta { flex: 1; min-width: 0; }
-        .file-title { font-size: 13.5px; font-weight: 700; color: #8e2f18; }
-        .file-size { font-size: 11.5px; color: #a2948a; margin-top: 2px; }
+        .file-title { font-size: 13.5px; font-weight: 700; color: #007854; }
+        .file-size { font-size: 11.5px; color: #8CA396; margin-top: 2px; }
         .file-dl {
-            font-size: 12.5px; font-weight: 800; color: #c94a2b;
+            font-size: 12.5px; font-weight: 800; color: #00A872;
             white-space: nowrap; flex-shrink: 0;
         }
 
@@ -180,19 +180,19 @@
             gap: 14px;
         }
         .more-card {
-            background: #fafbfa; border-radius: 12px; overflow: hidden;
-            text-decoration: none; color: inherit; border: 1px solid #fffdf9;
+            background: #FCFFFE; border-radius: 12px; overflow: hidden;
+            text-decoration: none; color: inherit; border: 1px solid #FFFFFF;
             transition: transform .25s, box-shadow .25s;
         }
-        .more-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(92,35,19,.12); }
+        .more-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(14,42,31,.12); }
         .more-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
         .more-ph {
             width: 100%; height: 110px; display: flex; align-items: center; justify-content: center;
-            font-size: 34px; background: #fdeee7;
+            font-size: 34px; background: #E9FFF7;
         }
         .more-body { padding: 11px; }
-        .more-body h4 { margin: 0 0 5px; font-size: 12.5px; color: #5c2313; line-height: 1.6; }
-        .more-price { font-size: 12px; font-weight: 800; color: #c94a2b; }
+        .more-body h4 { margin: 0 0 5px; font-size: 12.5px; color: #0E2A1F; line-height: 1.6; }
+        .more-price { font-size: 12px; font-weight: 800; color: #00A872; }
 
         @media (max-width: 820px) {
             .product-main { grid-template-columns: 1fr; gap: 16px; }
@@ -216,7 +216,7 @@
     </style>
 @include('partials.pwa')
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
 </head>
 <body class="v3-body">
 @include('partials.v3-village-nav', ['label' => 'جزئیات محصول'])
@@ -320,7 +320,7 @@
             </div>
 
             @if($product->seller_phone)
-                <div style="text-align:center; margin-top:12px; font-size:12.5px; color:#8a7a6a; direction:ltr;">
+                <div style="text-align:center; margin-top:12px; font-size:12.5px; color:#5A7166; direction:ltr;">
                     {{ $product->seller_phone }}
                 </div>
             @endif

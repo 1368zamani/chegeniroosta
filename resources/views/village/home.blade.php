@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
 
-    <title>پایگاه اط‌رسانی روستای {{ $village->name }}</title>
+    <title>پایگاه اطلاعرسانی روستای {{ $village->name }}</title>
 
     <meta name="description"
           content="{{ $village->description ?: 'معرفی و اطلاع‌رسانی روستای '.$village->name }}">
@@ -23,8 +23,8 @@
         body {
             margin: 0;
             font-family: Tahoma, Arial, sans-serif;
-            background: #fff7e9;
-            color: #2b2119;
+            background: #F0FFF7;
+            color: #0E2A1F;
             line-height: 1.9;
         }
 
@@ -34,7 +34,7 @@
 
         .navbar {
             background: white;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid #DFF7EC;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -51,7 +51,7 @@
         }
 
         .brand {
-            color: #c94a2b;
+            color: #00A872;
             font-size: 22px;
             font-weight: bold;
         }
@@ -63,16 +63,16 @@
         }
 
         .nav-links a {
-            color: #455a64;
+            color: #4C6B64;
             font-size: 14px;
         }
 
         .nav-links a:hover {
-            color: #c94a2b;
+            color: #00A872;
         }
 
         .hero {
-            background: linear-gradient(135deg, #c94a2b, #b3401f);
+            background: linear-gradient(135deg, #00A872, #008F61);
             color: white;
             padding: 80px 20px;
         }
@@ -115,12 +115,12 @@
 
         .section-title h2 {
             margin: 0 0 5px;
-            color: #c94a2b;
+            color: #00A872;
         }
 
         .section-title p {
             margin: 0;
-            color: #8a7a6a;
+            color: #5A7166;
         }
 
         .stats {
@@ -140,11 +140,11 @@
         .stat-number {
             font-size: 26px;
             font-weight: bold;
-            color: #c94a2b;
+            color: #00A872;
         }
 
         .stat-label {
-            color: #8a7a6a;
+            color: #5A7166;
             font-size: 13px;
         }
 
@@ -170,11 +170,11 @@
 
         .news-card h3 {
             margin-top: 0;
-            color: #c94a2b;
+            color: #00A872;
         }
 
         .news-card p {
-            color: #6b5a4a;
+            color: #4F6A5E;
         }
 
         .gallery {
@@ -203,8 +203,8 @@
         }
 
         footer {
-            background: #2b2119;
-            color: #e6d8c3;
+            background: #0E2A1F;
+            color: #C5E8D9;
             text-align: center;
             padding: 35px 20px;
         }
@@ -213,7 +213,7 @@
             background: white;
             border-radius: 12px;
             padding: 25px;
-            color: #8a7a6a;
+            color: #5A7166;
         }
 
         @media(max-width: 850px) {
@@ -281,10 +281,22 @@ a[href^="tel:"] {
 }
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
-<link rel="stylesheet" href="{{ asset('css/green-theme.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
+<link rel="stylesheet" href="{{ asset('css/green-theme.css') }}?v=11">
 @include('partials.site-animations')
 @include('partials.pwa')
+
+    {{-- Open Graph --}}
+    <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta property="og:description" content="{{ $village->description ?: 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
+    <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta name="twitter:description" content="{{ $village->description ?: 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
+    <meta name="twitter:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
 </head>
 
 <body>
@@ -311,7 +323,7 @@ a[href^="tel:"] {
 
     <div class="hero-inner">
 
-        <h1>روستای {{ $village->name }}</h1>
+        <h1>پایگاه اطلاع‌رسانی روستای {{ $village->name }}</h1>
 
         <p>
             {{ $village->description ?: 'به سامانه روستا نما خوش آمدید.' }}

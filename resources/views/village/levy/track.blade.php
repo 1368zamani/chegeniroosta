@@ -11,12 +11,12 @@
         </p>
 
         @if(session('error'))
-            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#fdeceb;color:#8e2f18;border-right:4px solid #b3401f;">
+            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#FFF0EF;color:#007854;border-right:4px solid #008F61;">
                 {{ session('error') }}
             </div>
         @endif
         @if($errors->any())
-            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#fdeceb;color:#8e2f18;border-right:4px solid #b3401f;">
+            <div class="mb-5 p-3 rounded-lg text-sm" style="background:#FFF0EF;color:#007854;border-right:4px solid #008F61;">
                 @foreach($errors->all() as $e)<div>• {{ $e }}</div>@endforeach
             </div>
         @endif

@@ -12,13 +12,13 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Vazirmatn', Tahoma, sans-serif;
-            background: linear-gradient(135deg, #c94a2b 0%, #8e2f18 100%);
+            background: linear-gradient(135deg, #00A872 0%, #007854 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 1rem;
-            color: #1f2937;
+            color: #14302A;
         }
         .card {
             background: #fff;
@@ -34,11 +34,11 @@
         }
         .brand h1 {
             font-size: 1.4rem;
-            color: #c94a2b;
+            color: #00A872;
             margin-bottom: .35rem;
         }
         .brand p {
-            color: #6b7280;
+            color: #5A7166;
             font-size: .9rem;
         }
         .field { margin-bottom: 1.1rem; }
@@ -46,14 +46,14 @@
             display: block;
             font-size: .9rem;
             margin-bottom: .4rem;
-            color: #374151;
+            color: #27423A;
             font-weight: 500;
         }
         input[type="email"],
         input[type="password"] {
             width: 100%;
             padding: .75rem .9rem;
-            border: 1px solid #d1d5db;
+            border: 1px solid #C5E8D9;
             border-radius: 8px;
             font-size: 1rem;
             font-family: inherit;
@@ -62,7 +62,7 @@
         }
         input:focus {
             outline: none;
-            border-color: #c94a2b;
+            border-color: #00A872;
             background: #fff;
             box-shadow: 0 0 0 3px rgba(15,118,110,.15);
         }
@@ -71,13 +71,13 @@
             align-items: center;
             gap: .5rem;
             font-size: .875rem;
-            color: #4b5563;
+            color: #455E52;
             margin-bottom: 1.25rem;
         }
         button {
             width: 100%;
             padding: .85rem;
-            background: #c94a2b;
+            background: #00A872;
             color: #fff;
             border: none;
             border-radius: 8px;
@@ -87,7 +87,7 @@
             cursor: pointer;
             transition: background .15s;
         }
-        button:hover { background: #8e2f18; }
+        button:hover { background: #007854; }
         .errors {
             background: #fef2f2;
             border: 1px solid #fecaca;
@@ -106,7 +106,7 @@
             color: #9ca3af;
         }
     </style>
-<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/persian-fonts.css') }}?v=11">
 </head>
 <body>
     <div class="card">

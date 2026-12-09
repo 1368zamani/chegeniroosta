@@ -39,7 +39,7 @@
 <div class="hero-art reveal" style="--d:120ms">
 
     @if($__variant === 'photo')
-        {{-- ── پست‌کارت ── --}}
+        {{-- ── پست‌کارت / بنر ── --}}
         <div class="hcard">
             <img src="{{ $__photo }}" alt="{{ $alt ?? $__title }}" loading="eager" decoding="async">
             @if($__pin)
@@ -48,16 +48,18 @@
                     {{ $__pin }}
                 </span>
             @endif
-            <div class="hcard-copy">
-                @if($__kicker)<small>{{ $__kicker }}</small>@endif
-                <b>{{ $__title }}</b>
-                @if($__sub)<p>{{ $__sub }}</p>@endif
-                @if(count($__stats))
-                    <div class="hcard-stats">
-                        @foreach($__stats as $__st)<i>{{ $__st }}</i>@endforeach
-                    </div>
-                @endif
-            </div>
+            @if($__kicker || $__title || $__sub || count($__stats))
+                <div class="hcard-copy">
+                    @if($__kicker)<small>{{ $__kicker }}</small>@endif
+                    @if($__title)<b>{{ $__title }}</b>@endif
+                    @if($__sub)<p>{{ $__sub }}</p>@endif
+                    @if(count($__stats))
+                        <div class="hcard-stats">
+                            @foreach($__stats as $__st)<i>{{ $__st }}</i>@endforeach
+                        </div>
+                    @endif
+                </div>
+            @endif
         </div>
 
     @elseif($__variant === 'dehyar')
@@ -87,26 +89,26 @@
         {{-- ── نماد تصویری (بدون نیاز به عکس) ── --}}
         <div class="hsym">
             <svg class="hsym-scene" viewBox="0 0 390 420" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-                <circle cx="300" cy="86" r="46" fill="#f5b841" opacity=".5"/>
-                <circle cx="300" cy="86" r="30" fill="#f5b841"/>
-                <g fill="#27689f" opacity=".16">
+                <circle cx="300" cy="86" r="46" fill="#FFD23F" opacity=".5"/>
+                <circle cx="300" cy="86" r="30" fill="#FFD23F"/>
+                <g fill="#1596CE" opacity=".16">
                     <circle cx="70" cy="96" r="16"/><circle cx="96" cy="96" r="22"/><circle cx="126" cy="96" r="14"/>
                 </g>
-                <path d="M0 300 L96 176 L170 262 L232 196 L330 300 Z" fill="#e2603c" opacity=".85"/>
-                <path d="M120 300 L228 168 L330 300 Z" fill="#c94a2b"/>
-                <path d="M228 168 L262 209 L228 235 L194 209 Z" fill="#fff7e9" opacity=".85"/>
-                <path d="M0 330 H390 V420 H0 Z" fill="#fdf1dc"/>
-                <path d="M0 330 Q 60 300 120 330 T 240 330 T 390 322 V420 H0 Z" fill="#f7d9cc"/>
-                <g stroke="#b8801a" stroke-width="3" stroke-linecap="round">
+                <path d="M0 300 L96 176 L170 262 L232 196 L330 300 Z" fill="#00D18F" opacity=".85"/>
+                <path d="M120 300 L228 168 L330 300 Z" fill="#00A872"/>
+                <path d="M228 168 L262 209 L228 235 L194 209 Z" fill="#F0FFF7" opacity=".85"/>
+                <path d="M0 330 H390 V420 H0 Z" fill="#FFFDF6"/>
+                <path d="M0 330 Q 60 300 120 330 T 240 330 T 390 322 V420 H0 Z" fill="#DFFEF3"/>
+                <g stroke="#C79A14" stroke-width="3" stroke-linecap="round">
                     <path d="M60 420 V 356"/><path d="M52 366 L 60 352 L 68 366"/><path d="M52 382 L 60 368 L 68 382"/>
                     <path d="M96 420 V 350"/><path d="M88 360 L 96 346 L 104 360"/><path d="M88 376 L 96 362 L 104 376"/>
                     <path d="M132 420 V 356"/><path d="M124 366 L 132 352 L 140 366"/><path d="M124 382 L 132 368 L 140 382"/>
                 </g>
                 <g>
-                    <rect x="268" y="318" width="76" height="52" rx="6" fill="#fffdf9" stroke="#efe2d1"/>
-                    <path d="M260 320 L306 284 L352 320 Z" fill="#8e2f18"/>
-                    <rect x="296" y="342" width="20" height="28" rx="3" fill="#c94a2b"/>
-                    <rect x="276" y="330" width="12" height="12" rx="2" fill="#f5b841"/>
+                    <rect x="268" y="318" width="76" height="52" rx="6" fill="#FFFFFF" stroke="#E0F7EE"/>
+                    <path d="M260 320 L306 284 L352 320 Z" fill="#007854"/>
+                    <rect x="296" y="342" width="20" height="28" rx="3" fill="#00A872"/>
+                    <rect x="276" y="330" width="12" height="12" rx="2" fill="#FFD23F"/>
                 </g>
             </svg>
             <div class="hsym-plate">

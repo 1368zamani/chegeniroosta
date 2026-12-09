@@ -1,21 +1,21 @@
 @if(isset($news) && $news->count() > 0)
 <style>
     .news-ticker {
-        background: #5c2313;
+        background: #0E2A1F;
         color: #fff;
         height: 52px;
         overflow: hidden;
         position: relative;
-        border-top: 2px solid #f5b841;
-        border-bottom: 2px solid #f5b841;
+        border-top: 2px solid #FFD23F;
+        border-bottom: 2px solid #FFD23F;
         box-shadow: 0 4px 15px rgba(0,0,0,0.18);
         display: flex;
         align-items: stretch;
         font-family: 'Vazirmatn', Tahoma, sans-serif;
     }
     .news-ticker-label {
-        background: #f5b841;
-        color: #5c2313;
+        background: #FFD23F;
+        color: #0E2A1F;
         padding: 0 18px;
         display: flex;
         align-items: center;
@@ -49,7 +49,7 @@
         transform: translateY(-100%);
     }
     .news-ticker-item a {
-        color: #ff5252;
+        color: #FF6B6B;
         text-decoration: none;
         display: flex;
         align-items: center;
@@ -60,14 +60,14 @@
         font-size: 14px;
         font-weight: 600;
     }
-    .news-ticker-item a:hover { color: #f5b841; }
+    .news-ticker-item a:hover { color: #FFD23F; }
     .news-ticker-item .title {
         overflow: hidden;
         text-overflow: ellipsis;
-        color: #ff5252 !important;
+        color: #FF6B6B !important;
     }
     .news-ticker-item .badge {
-        background: #e2603c;
+        background: #00D18F;
         color: #fff;
         padding: 2px 8px;
         border-radius: 12px;
@@ -76,14 +76,14 @@
         flex-shrink: 0;
     }
     .news-ticker-item .date {
-        color: #a2948a;
+        color: #8CA396;
         font-size: 11.5px;
         margin-right: auto;
         flex-shrink: 0;
     }
     .news-ticker-next {
         background: rgba(255,255,255,0.08);
-        color: #f5b841;
+        color: #FFD23F;
         border: none;
         width: 44px;
         cursor: pointer;
