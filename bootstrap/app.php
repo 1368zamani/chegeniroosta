@@ -18,6 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // spoofing and login-throttle bypass.
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
 
+        // Every uploaded image is resized to the width actually rendered by
+        // the templates and converted to WebP before it is stored.
+        $middleware->append(\App\Http\Middleware\WrapUploadedFiles::class);
+
         $middleware->alias([
             'admin-section'  => \App\Http\Middleware\IdentifyAdminSubdomain::class,
             'section'        => \App\Http\Middleware\IdentifySection::class,
