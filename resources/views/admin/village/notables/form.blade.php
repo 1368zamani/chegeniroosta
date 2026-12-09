@@ -1,4 +1,4 @@
-@extends('admin.village.layout')
+﻿@extends('admin.village.layout')
 
 @section('title', isset($notable) ? 'ویرایش شخصیت' : 'شخصیت جدید')
 @section('content')
@@ -21,16 +21,47 @@
             </div>
             <div class="field">
                 <label>نقش / عنوان</label>
-                <input type="text" name="role" list="notable-roles" value="{{ old('role', $notable->role ?? '') }}" placeholder="شهید، روحانی، خیر، نخبه، ورزشکار، هنرمند ...">
-                <datalist id="notable-roles">
-                    <option value="شهید والامقام"></option>
-                    <option value="روحانی و عالم"></option>
-                    <option value="خیر و نیکوکار"></option>
-                    <option value="نخبهٔ علمی"></option>
-                    <option value="ورزشکار و پهلوان"></option>
-                    <option value="هنرمند و صنعتگر"></option>
-                    <option value="ریش‌سفید و بزرگ روستا"></option>
-                </datalist>
+                @php
+                    $roleOptions = [
+                        'شهید والامقام',
+                        'روحانی و عالم',
+                        'خیر و نیکوکار',
+                        'نخبهٔ علمی',
+                        'ورزشکار و پهلوان',
+                        'هنرمند و صنعتگر',
+                        'ریش‌سفید و بزرگ روستا',
+                        'فرهنگی و ادبی',
+                        'پزشک و درمانگر',
+                        'معلم و مربی',
+                        'کارآفرین',
+                        'مدیر و مسئول',
+                    ];
+                    $presetOld = old('role_preset');
+                    $customOld = old('role_custom');
+                    $baseRole = $notable->role ?? '';
+                    if ($presetOld !== null) {
+                        $selectedPreset = $presetOld;
+                        $selectedCustom = (string) ($customOld ?? '');
+                    } else {
+                        $selectedPreset = $baseRole;
+                        $selectedCustom = '';
+                    }
+                    $isCustom = ($selectedPreset === '__custom__') || ($selectedPreset !== '' && !in_array($selectedPreset, $roleOptions, true));
+                    if ($isCustom && $selectedPreset !== '__custom__') {
+                        $selectedCustom = $selectedPreset;
+                        $selectedPreset = '__custom__';
+                    }
+                @endphp
+                <select name="role_preset" id="role-preset" onchange="(function(v){var w=document.getElementById('role-custom-wrap');w.style.display=(v==='__custom__')?'block':'none';})(this.value)">
+                    <option value="">— انتخاب کنید —</option>
+                    @foreach($roleOptions as $opt)
+                        <option value="{{ $opt }}" {{ $selectedPreset === $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                    @endforeach
+                    <option value="__custom__" {{ $selectedPreset === '__custom__' ? 'selected' : '' }}>سایر (عنوان دلخواه…)</option>
+                </select>
+                <div id="role-custom-wrap" style="margin-top:8px; {{ $selectedPreset === '__custom__' ? '' : 'display:none;' }}">
+                    <input type="text" name="role_custom" id="role-custom" value="{{ $selectedCustom }}" placeholder="عنوان دلخواه را بنویسید">
+                </div>
             </div>
         </div>
 

@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=12">
     @include('partials.pwa')
     {{-- Open Graph --}}
     <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
@@ -73,6 +73,11 @@
                 <p class="lede">
                     {{ $__fa($__vCount) }} روستا، یک بخشداری و یک پایگاه واحد. اخبار، اطلاعیه‌ها و خدمات بخش {{ $section->name }} را از همین‌جا دنبال کنید.
                 </p>
+                @if($section->population_count > 0)
+                    <div class="hero-tags" style="margin: 6px 0 14px;">
+                        <span class="tag gold"><svg><use href="#i-users"/></svg> جمعیت بخش: {{ $__fa($section->population_count) }} نفر</span>
+                    </div>
+                @endif
 
                 <form class="search" role="search" action="{{ route('search.index') }}" method="GET">
                     <svg><use href="#i-search"/></svg>
@@ -83,9 +88,6 @@
                 <div class="hero-tags">
                     <span class="tag"><svg><use href="#i-homes"/></svg> {{ $__fa($__vCount) }} روستا</span>
                     <span class="tag"><svg><use href="#i-news"/></svg> {{ $__fa($__nCount) }} خبر</span>
-                    @if($section->population_count > 0)
-                        <span class="tag gold"><svg><use href="#i-users"/></svg> {{ $__fa($section->population_count) }} نفر جمعیت</span>
-                    @endif
                 </div>
             </div>
 
@@ -129,7 +131,7 @@
 
                 <div class="feat-big reveal" data-autoplay="3000">
                     @foreach($news->take(3) as $fi => $fnews)
-                        <div class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}">
+                        <a class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}" href="{{ route('section.news.show', $fnews->slug) }}" aria-label="{{ $fnews->title }}" style="text-decoration:none;color:inherit;">
                             @if($fnews->image)
                                 <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}">
                             @endif
@@ -148,7 +150,7 @@
                                     @endif
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                     <div class="feat-dots">
                         @foreach($news->take(3) as $fi => $fnews)
@@ -174,7 +176,7 @@
                 <div class="cols">
                     <div class="news-col">
                         <div class="vnx-list reveal">
-                            @foreach($news->take(10) as $i => $item)
+                            @foreach($news->slice(3)->take(10) as $i => $item)
                                 @php
                                     $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3];
                                     $__glyph = ['i-sprout', 'i-chart', 'i-pin', 'i-news'][$i % 4];
@@ -210,8 +212,19 @@
                     </div>
 
                     <aside>
+                        <div class="panel reveal">
+                            <h3>بخش {{ $section->name }}</h3>
+                            <div class="sh-prose">
+                                @if($section->description)
+                                    {!! nl2br(e($section->description)) !!}
+                                @else
+                                    <span class="sh-muted">توضیحات این بخش در حال تکمیل است.</span>
+                                @endif
+                            </div>
+                        </div>
+
                         @if($section->bakhshdar_name)
-                            <div class="panel reveal sh-bakhshdar">
+                            <div class="panel reveal sh-bakhshdar" style="margin-top:16px">
                                 @if($section->bakhshdar_photo)
                                     <img class="sh-avatar" src="{{ asset('storage/' . $section->bakhshdar_photo) }}" alt="{{ $section->bakhshdar_name }}" loading="lazy">
                                 @else
@@ -223,6 +236,46 @@
                                     <div class="kv"><span>تماس</span><b dir="ltr">{{ $section->bakhshdar_phone }}</b></div>
                                 @endif
                                 <a class="link-more" style="margin-top:10px" href="/bakhshdar">مشاهدهٔ پروفایل <svg><use href="#i-arrow"/></svg></a>
+                            </div>
+                        @endif
+
+                        <div class="panel reveal" style="margin-top:16px">
+                            <h3>تماس با بخشداری</h3>
+                            @if($section->phone)
+                                <div class="kv"><span>تلفن</span><b dir="ltr">{{ $section->phone }}</b></div>
+                            @else
+                                <div class="kv"><span>تلفن</span><b dir="ltr">۰۶۶-۳۳۱۳۳۲۲۵</b></div>
+                            @endif
+                            <div class="kv"><span>نشانی</span><b>{{ $section->address ?: 'بخشداری ' . $section->name }}</b></div>
+                            @if($section->email)
+                                <div class="kv"><span>رایانامه</span><b dir="ltr">{{ $section->email }}</b></div>
+                            @endif
+                            <div class="kv"><span>تعداد روستا</span><b>{{ $__fa($__vCount) }} روستا</b></div>
+                            @if($section->population_count > 0)
+                                <div class="kv"><span>جمعیت بخش</span><b>{{ $__fa($section->population_count) }} نفر</b></div>
+                            @endif
+                        </div>
+
+                        @if($section->facilities || $section->historical_sites)
+                            <div class="panel reveal" style="margin-top:16px">
+                                <h3><span class="sh-ico"><svg><use href="#i-gov"/></svg></span> امکانات و خدمات</h3>
+                                <div class="sh-prose">
+                                    @if($section->facilities)
+                                        {!! nl2br(e($section->facilities)) !!}
+                                    @else
+                                        <span class="sh-muted">در حال تکمیل…</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="panel reveal" style="margin-top:16px">
+                                <h3><span class="sh-ico gold"><svg><use href="#i-star"/></svg></span> جاذبه‌های تاریخی و زیارتی</h3>
+                                <div class="sh-prose">
+                                    @if($section->historical_sites)
+                                        {!! nl2br(e($section->historical_sites)) !!}
+                                    @else
+                                        <span class="sh-muted">در حال تکمیل…</span>
+                                    @endif
+                                </div>
                             </div>
                         @endif
 
@@ -291,80 +344,7 @@
             </section>
         @endif
 
-        {{-- ══════════ معرفی بخش ══════════ --}}
-        <section class="block" id="about" aria-labelledby="aboutTitle">
-            <header class="block-head reveal">
-                <div>
-                    <span class="kicker-line">دربارهٔ بخش</span>
-                    <h2 id="aboutTitle">معرفی بخش {{ $section->name }}</h2>
-                    <p>موقعیت، اقتصاد و خدمات بخش</p>
-                </div>
-                <a class="link-more" href="/bakhshdar">معرفی بخشدار <svg><use href="#i-arrow"/></svg></a>
-            </header>
-
-            <div class="cols">
-                <div class="panel reveal">
-                    <h3>بخش {{ $section->name }}</h3>
-                    <div class="sh-prose">
-                        @if($section->description)
-                            {!! nl2br(e($section->description)) !!}
-                        @else
-                            <span class="sh-muted">توضیحات این بخش در حال تکمیل است.</span>
-                        @endif
-                    </div>
-                </div>
-
-                <div class="panel reveal" style="--d:90ms">
-                    <h3>تماس با بخشداری</h3>
-                    @if($section->phone)
-                        <div class="kv"><span>تلفن</span><b dir="ltr">{{ $section->phone }}</b></div>
-                    @else
-                        <div class="kv"><span>تلفن</span><b dir="ltr">۰۶۶-۳۳۱۳۳۲۲۵</b></div>
-                    @endif
-                    <div class="kv"><span>نشانی</span><b>{{ $section->address ?: 'بخشداری ' . $section->name }}</b></div>
-                    @if($section->email)
-                        <div class="kv"><span>رایانامه</span><b dir="ltr">{{ $section->email }}</b></div>
-                    @endif
-                    <div class="kv"><span>تعداد روستا</span><b>{{ $__fa($__vCount) }} روستا</b></div>
-                    @if($section->population_count > 0)
-                        <div class="kv"><span>جمعیت بخش</span><b>{{ $__fa($section->population_count) }} نفر</b></div>
-                    @endif
-                </div>
-            </div>
-
-            @if($section->facilities || $section->historical_sites)
-                <div class="sh-two reveal" style="margin-top:18px">
-                    <div class="panel">
-                        <h3><span class="sh-ico"><svg><use href="#i-gov"/></svg></span> امکانات و خدمات</h3>
-                        <div class="sh-prose">
-                            @if($section->facilities)
-                                {!! nl2br(e($section->facilities)) !!}
-                            @else
-                                <span class="sh-muted">در حال تکمیل…</span>
-                            @endif
-                        </div>
-                    </div>
-                    <div class="panel">
-                        <h3><span class="sh-ico gold"><svg><use href="#i-star"/></svg></span> جاذبه‌های تاریخی و زیارتی</h3>
-                        <div class="sh-prose">
-                            @if($section->historical_sites)
-                                {!! nl2br(e($section->historical_sites)) !!}
-                            @else
-                                <span class="sh-muted">در حال تکمیل…</span>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @endif
-
-            @if($section->population_count > 0)
-                <div class="sh-stat reveal">
-                    <span class="sh-stat-label"><svg><use href="#i-users"/></svg> جمعیت کل بخش</span>
-                    <span class="sh-stat-num counter-value" data-target="{{ (int) $section->population_count }}">۰</span>
-                    <span class="sh-stat-unit">نفر</span>
-                </div>
-            @endif
-        </section>
+        {{-- ══════════ معرفی بخش (انتقال‌یافته به کنار اخبار) ══════════ --}}
 
         {{-- ══════════ کارکنان ══════════ --}}
         @if($section->staffs && $section->staffs->count() > 0)

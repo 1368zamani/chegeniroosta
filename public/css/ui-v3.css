@@ -1251,8 +1251,9 @@ body.v3-body, .v3-body { font-family: var(--font) !important; }
 }
 .feat-slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .9s cubic-bezier(.22,.7,.2,1), transform .9s cubic-bezier(.22,.7,.2,1); pointer-events: none; }
 .feat-slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
-.feat-slide .feat-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feat-slide .feat-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 30px 26px; background: linear-gradient(transparent, rgba(14,42,31,.92) 55%, rgba(14,42,31,.9)); color: #F0FFF7; }
+.feat-slide .feat-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.feat-slide::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 58%; background: linear-gradient(to bottom, rgba(14,42,31,0) 0%, rgba(14,42,31,.18) 35%, rgba(14,42,31,.55) 100%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%); pointer-events: none; z-index: 1; }
+.feat-slide .feat-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 30px 26px; background: linear-gradient(to bottom, rgba(14,42,31,0) 0%, rgba(14,42,31,.45) 35%, rgba(14,42,31,.82) 100%); color: #F0FFF7; z-index: 2; }
 .feat-slide .feat-cap .chip { display: inline-flex; margin-bottom: 12px; }
 .feat-slide .feat-cap h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 3vw, 30px); color: #F0FFF7; line-height: 1.5; margin: 0; }
 .feat-slide .feat-cap p { margin: 10px 0 0; color: #DFF7EC; font-size: 13px; line-height: 2; }

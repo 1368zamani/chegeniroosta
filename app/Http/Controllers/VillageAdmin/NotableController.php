@@ -89,13 +89,23 @@ class NotableController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
-            'name'       => 'required|string|max:255',
-            'role'       => 'nullable|string|max:100',
-            'bio'        => 'nullable|string|max:5000',
-            'photo'      => 'nullable|image|max:4096',
-            'sort_order' => 'nullable|integer',
+        $data = $request->validate([
+            'name'        => 'required|string|max:255',
+            'role_preset' => 'nullable|string|max:100',
+            'role_custom' => 'nullable|string|max:100',
+            'bio'         => 'nullable|string|max:5000',
+            'photo'       => 'nullable|image|max:4096',
+            'sort_order'  => 'nullable|integer',
         ]);
+
+        $preset = $data['role_preset'] ?? '';
+        $data['role'] = $preset === '__custom__'
+            ? trim((string) ($data['role_custom'] ?? ''))
+            : trim((string) $preset);
+
+        unset($data['role_preset'], $data['role_custom']);
+
+        return $data;
     }
 
     private function authorizeVillage($villageId): Village

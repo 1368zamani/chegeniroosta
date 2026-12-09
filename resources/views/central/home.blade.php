@@ -24,7 +24,7 @@
     <link rel="preload" href="{{ asset('fonts/lalezar-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/mikhak-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/mikhak-bold.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('css/ui-v3.css') }}?v=12">
     @include('partials.pwa')
     @include('partials.org-jsonld')
 </head>
@@ -95,18 +95,31 @@
 
             {{-- ══════════ آخرین اخبار (کادر بزرگ چرخان) ══════════ --}}
         @if(isset($news) && $news->count() > 0)
+            @php
+                if (!isset($__newsUrl)) {
+                    $__newsUrl = function ($item) {
+                        $sec = $item->section;
+                        if ($sec && $sec->subdomain) {
+                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug;
+                        }
+                        return null;
+                    };
+                }
+            @endphp
             <section class="block" id="latest" aria-labelledby="latestTitle">
                 <header class="block-head reveal">
                     <div>
                         <span class="kicker-line">تازه‌ترین‌ها</span>
-                        
+                        <h2 id="latestTitle">آخرین اخبار شهرستان</h2>
                         <p>پنج خبر آخر از همهٔ بخش‌ها</p>
                     </div>
+                    <a class="link-more" href="/all-news">همهٔ اخبار <svg><use href="#i-arrow"/></svg></a>
                 </header>
 
                 <div class="feat-big reveal" data-autoplay="3000">
                     @foreach($news->take(5) as $fi => $fnews)
-                        <div class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}">
+                        @php $__furl = $__newsUrl($fnews); @endphp
+                        <a class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}" href="{{ $__furl ?: '#' }}" @if($__furl) aria-label="{{ $fnews->title }}" @endif>
                             @if($fnews->image)
                                 <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}" width="1600" height="900" loading="{{ $fi === 0 ? 'eager' : 'lazy' }}" decoding="async"{!! $fi === 0 ? ' fetchpriority="high"' : '' !!}>
                             @endif
@@ -125,7 +138,7 @@
                                     @endif
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                     <div class="feat-dots">
                         @foreach($news->take(5) as $fi => $fnews)
@@ -137,16 +150,18 @@
         @endif
 
             @php
-                $__newsUrl = function ($item) {
-                    $sec = $item->section;
-                    if ($sec && $sec->subdomain) {
-                        return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug;
-                    }
-                    return null;
-                };
+                if (!isset($__newsUrl)) {
+                    $__newsUrl = function ($item) {
+                        $sec = $item->section;
+                        if ($sec && $sec->subdomain) {
+                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug;
+                        }
+                        return null;
+                    };
+                }
             @endphp
 
-            @php $__cards = ($news ?? collect())->slice(1, 6); @endphp
+            @php $__cards = ($news ?? collect())->slice(5, 6); @endphp
             @if($__cards->count() > 0)
                 <div class="news-slider reveal">
                     <div class="news-viewport">
@@ -195,7 +210,7 @@
                         </button>
                     </div>
                 </div>
-            @elseif(!$__featured)
+            @else
                 <div class="empty-note reveal">هنوز خبری منتشر نشده است.</div>
             @endif
 

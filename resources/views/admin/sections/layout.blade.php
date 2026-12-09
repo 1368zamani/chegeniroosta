@@ -224,12 +224,18 @@ padding:15px;
 <a href="{{ url('/admin/sections/'.$section->id.'/villages') }}">
 🏘 روستاهای بخش
 </a>
+</li>
 
 <li>
 <a href="{{ url('/admin/sections/'.$section->id.'/council') }}">
 👥 شورای بخش
 </a>
 </li>
+
+<li>
+<a href="{{ route('admin.sections.gallery.index', $section->id) }}">
+🖼️ گالری تصاویر
+</a>
 </li>
 
 
