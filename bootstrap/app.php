@@ -22,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // the templates and converted to WebP before it is stored.
         $middleware->append(\App\Http\Middleware\WrapUploadedFiles::class);
 
+        // Auto-logout authenticated users after 5 minutes of inactivity.
+        $middleware->web(append: [
+            \App\Http\Middleware\AutoLogoutInactive::class,
+        ]);
+
         $middleware->alias([
             'admin-section'  => \App\Http\Middleware\IdentifyAdminSubdomain::class,
             'section'        => \App\Http\Middleware\IdentifySection::class,
