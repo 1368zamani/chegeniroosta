@@ -52,13 +52,18 @@ class SitemapController extends Controller
         }
 
         // اخبار بخش‌ها
-        $news = SectionNews::where('is_published', true)->get();
+        $news = SectionNews::with('section:id,subdomain,is_active')
+            ->where('is_published', true)
+            ->whereNotNull('section_id')
+            ->orderByDesc('published_at')
+            ->get();
         foreach ($news as $item) {
-            $section = Section::find($item->section_id);
-            if ($section && $section->subdomain) {
+            $section = $item->section;
+            if ($section && $section->is_active && $section->subdomain) {
                 $sub = $section->subdomain . '.' . $baseDomain;
                 $urls[] = [
                     'loc' => $scheme . $sub . '/news/' . $item->slug,
+                    'lastmod' => optional($item->published_at ?? $item->updated_at)->toAtomString(),
                     'priority' => '0.6',
                     'changefreq' => 'monthly',
                 ];
@@ -86,9 +91,12 @@ class SitemapController extends Controller
         $baseDomain = config('app.base_domain', 'chegeniroosta.ir');
         $scheme = request()->getScheme() . '://';
 
-        $news = SectionNews::where('is_published', true)
-            ->orderBy('published_at', 'desc')
-            ->limit(50)
+        $news = SectionNews::with('section:id,subdomain,is_active')
+            ->where('is_published', true)
+            ->whereNotNull('section_id')
+            ->orderByDesc('published_at')
+            ->orderByDesc('created_at')
+            ->limit(100)
             ->get();
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -101,8 +109,11 @@ class SitemapController extends Controller
         $xml .= '    <atom:link href="' . $scheme . $baseDomain . '/feed.xml" rel="self" type="application/rss+xml" />' . "\n";
 
         foreach ($news as $item) {
-            $section = Section::find($item->section_id);
-            $sub = $section ? ($section->subdomain . '.' . $baseDomain) : $baseDomain;
+            $section = $item->section;
+            if (!$section || !$section->is_active || !$section->subdomain) {
+                continue;
+            }
+            $sub = $section->subdomain . '.' . $baseDomain;
             $link = $scheme . $sub . '/news/' . $item->slug;
 
             $pubDate = $item->published_at ? $item->published_at->toRfc2822String() : $item->created_at->toRfc2822String();
@@ -126,8 +137,16 @@ class SitemapController extends Controller
     /** sitemap اخبار برای Google News */
     public function sitemapNews()
     {
-        $news = \App\Models\SectionNews::orderByDesc('published_at')
-            ->orderByDesc('created_at')
+        $baseDomain = config('app.base_domain', 'chegeniroosta.ir');
+        $scheme = request()->getScheme() . '://';
+
+        $news = \App\Models\SectionNews::query()
+            ->with('section:id,name,subdomain,is_active')
+            ->where('is_published', true)
+            ->whereNotNull('published_at')
+            ->whereNotNull('section_id')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
             ->limit(1000)
             ->get();
 
@@ -135,14 +154,19 @@ class SitemapController extends Controller
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">' . "\n";
 
         foreach ($news as $n) {
+            $section = $n->section;
+            if (!$section || !$section->is_active || !$section->subdomain) {
+                continue;
+            }
+            $loc = $scheme . $section->subdomain . '.' . $baseDomain . '/news/' . $n->slug;
+            $date = $n->published_at ?? $n->created_at;
             $xml .= "  <url>\n";
-            $xml .= "    <loc>" . htmlspecialchars(url('/news/' . $n->slug)) . "</loc>\n";
+            $xml .= "    <loc>" . htmlspecialchars($loc) . "</loc>\n";
             $xml .= "    <news:news>\n";
             $xml .= "      <news:publication>\n";
             $xml .= "        <news:name>پایگاه اطلاع‌رسانی چگنی</news:name>\n";
             $xml .= "        <news:language>fa</news:language>\n";
             $xml .= "      </news:publication>\n";
-            $date = $n->published_at ?? $n->created_at;
             $xml .= "      <news:publication_date>" . $date->toAtomString() . "</news:publication_date>\n";
             $xml .= "      <news:title>" . htmlspecialchars($n->title) . "</news:title>\n";
             $xml .= "    </news:news>\n";
@@ -151,7 +175,7 @@ class SitemapController extends Controller
 
         $xml .= '</urlset>';
 
-        return response($xml)->header('Content-Type', 'application/xml');
+        return response($xml, 200)->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
 

@@ -17,6 +17,28 @@
     @if($news->image)
         <meta property="og:image" content="{{ asset('storage/' . $news->image) }}">
     @endif
+    <meta name="twitter:card" content="{{ $news->image ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:title" content="{{ $news->title }}">
+    <meta name="twitter:description" content="{{ $news->excerpt ?: Illuminate\Support\Str::limit(strip_tags($news->content), 150) }}">
+    @if($news->image)
+        <meta name="twitter:image" content="{{ asset('storage/' . $news->image) }}">
+    @endif
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": {!! json_encode($news->title, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!},
+        "description": {!! json_encode($news->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($news->content), 160), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!},
+        "datePublished": "{{ optional($news->published_at ?? $news->created_at)->toAtomString() }}",
+        "dateModified": "{{ optional($news->updated_at ?? $news->published_at ?? $news->created_at)->toAtomString() }}",
+        "mainEntityOfPage": "{{ url()->current() }}",
+        "author": {"@type": "Organization", "name": {!! json_encode($section->name ?? '', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}},
+        "publisher": {"@type": "Organization", "name": {!! json_encode(config('app.name', 'Chegeniroosta'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}, "logo": {"@type": "ImageObject", "url": "{{ asset('favicon.png') }}"}}
+        @if($news->image)
+        ,"image": {!! json_encode(asset('storage/' . $news->image), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
+        @endif
+    }
+    </script>
     <meta name="theme-color" content="#0E2A1F">
     <style>
         * { box-sizing: border-box; }
