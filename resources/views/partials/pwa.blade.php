@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="{{ asset('css/mobile.css') }}?v=2">
 
 {{-- Manifest وب‌اپ --}}
-<link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+<link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2">
 
 {{-- رنگ نوار مرورگر + قابلیت نصب --}}
 <meta name="theme-color" content="#00A872">
@@ -36,7 +36,7 @@
 
     window.addEventListener('load', function () {
         navigator.serviceWorker
-            .register('{{ asset('sw.js') }}', { scope: '/' })
+            .register('{{ asset('sw.js') }}?v=2', { scope: '/' })
             .catch(function () { /* بی‌صدا: عدم موفقیت نباید صفحه را خراب کند */ });
     });
 })();

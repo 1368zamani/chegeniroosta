@@ -6,7 +6,7 @@
    • پنل ادمین و API هرگز کش نمی‌شوند
    ═══════════════════════════════════════════════════════════════ */
 
-const VERSION = 'chegeni-v1';
+const VERSION = 'chegeni-v2';
 const PAGE_CACHE = VERSION + '-pages';
 const ASSET_CACHE = VERSION + '-assets';
 

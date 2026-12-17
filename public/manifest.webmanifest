@@ -8,11 +8,19 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "portrait-primary",
-  "background_color": "#f5f7fa",
-  "theme_color": "#2e7d32",
-  "categories": ["government", "news", "lifestyle"],
+  "background_color": "#F0FFF7",
+  "theme_color": "#00A872",
+  "categories": [
+    "government",
+    "news",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
