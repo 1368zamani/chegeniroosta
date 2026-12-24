@@ -41,7 +41,7 @@ a[href^="tel:"] {
 <body class="v3-body">
 @include('partials.v3-village-nav', ['label' => 'ثبت درخواست مردمی'])
 <div class="wrap">
-    <a href="{{ url('/village/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
+    <a href="{{ url('/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
     <div class="card">
         <h1>📩 ثبت درخواست مردمی</h1>
         <p class="subtitle">درخواست خود را ثبت کنید و با کد پیگیری وضعیت آن را دنبال کنید.</p>

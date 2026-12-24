@@ -68,7 +68,7 @@
     $homeActive = request()->path() === '/';
     if ($__hdrIsVillage) {
         if ($__hdrVillageSlug) {
-            $homeUrl = '/village/' . $__hdrVillageSlug;
+            $homeUrl = '/' . $__hdrVillageSlug;
         }
         $homeActive = false;
     }

@@ -37,7 +37,7 @@ a[href^="tel:"] {
 </head>
 <body>
 <div class="wrap">
-    <a href="{{ url('/village/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
+    <a href="{{ url('/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
     <div class="card" style="text-align:center">
         <h1 style="color:#00A872">✅ درخواست شما ثبت شد</h1>
         <p class="subtitle">کد پیگیری خود را نزد خود نگه دارید.</p>
@@ -52,7 +52,7 @@ a[href^="tel:"] {
 
         <div class="actions">
             <a href="{{ route('village.site.request.track', $village->slug) }}" class="btn">🔍 پیگیری درخواست</a>
-            <a href="{{ url('/village/' . $village->slug) }}" class="btn btn-secondary">🏠 صفحه روستا</a>
+            <a href="{{ url('/' . $village->slug) }}" class="btn btn-secondary">🏠 صفحه روستا</a>
         </div>
     </div>
 </div>

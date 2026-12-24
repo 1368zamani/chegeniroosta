@@ -7,14 +7,14 @@ use Illuminate\Support\Facades\Route;
 // ═══════════════════════════════════════════════════════════
 // فاز ۱۰: RSS و Sitemap اختصاصی روستا
 // ═══════════════════════════════════════════════════════════
-Route::get('/village/{slug}/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'villageSitemap'])->name('village.sitemap');
-Route::get('/village/{slug}/feed.xml',    [\App\Http\Controllers\SitemapController::class, 'villageRss'])->name('village.rss');
 Route::get('/villages/sitemap.xml',       [\App\Http\Controllers\SitemapController::class, 'villagesIndex'])->name('villages.sitemap.index');
+Route::get('/{slug}/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'villageSitemap'])->where('slug', '[a-zA-Z0-9\-]+')->name('village.sitemap');
+Route::get('/{slug}/feed.xml',    [\App\Http\Controllers\SitemapController::class, 'villageRss'])->where('slug', '[a-zA-Z0-9\-]+')->name('village.rss');
 
 // ═══════════════════════════════════════════════════════════
 // محاسبه / ثبت توسط کارشناس (مسیر قدیمی → کنترلر جدید)
 // ═══════════════════════════════════════════════════════════
-Route::middleware(['web', 'auth'])->prefix('village/{slug}/tariff')->group(function () {
+Route::middleware(['web', 'auth'])->prefix('{slug}/tariff')->where(['slug' => '[a-zA-Z0-9\-]+'])->group(function () {
     Route::post('/calculate',  [PublicLevyController::class, 'calculate'])->name('tariff.edit.calculate')->middleware('throttle:20,1');
     Route::post('/save',       [PublicLevyController::class, 'store'])->name('tariff.edit.update')->middleware('throttle:20,1');
     Route::get('/history/{item}', [LegacyLevyController::class, 'index'])->name('tariff.edit.history');
@@ -25,7 +25,7 @@ Route::middleware(['web', 'auth'])->prefix('village/{slug}/tariff')->group(funct
 // ═══════════════════════════════════════════════════════════
 // نکته: هر نام مسیر باید URI منحصربهفردی داشتهباشد؛ لاراول نامهای تکراری
 // روی یک URI را هنگام ساخت جدول مسیرها حذف میکند. aliasها URI جداگانه دارند.
-Route::prefix('village/{slug}/tariff')->group(function () {
+Route::prefix('{slug}/tariff')->where(['slug' => '[a-zA-Z0-9\-]+'])->group(function () {
     Route::get('/',                 [PublicLevyController::class, 'index'])->name('village.tariff.index');
     Route::post('/invoice',         [PublicLevyController::class, 'store'])->name('village.tariff.invoice.issue')->middleware('throttle:20,1');
     Route::post('/track',           [PublicLevyController::class, 'track'])->name('village.tariff.track')->middleware('throttle:20,1');

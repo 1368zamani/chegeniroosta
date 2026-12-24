@@ -148,7 +148,7 @@
             <h3>📰 اخبار مرتبط</h3>
             <div class="related-grid">
                 @foreach($related as $rel)
-                    <a href="{{ route('village.site.news.show', [$village->slug, $rel->slug]) }}" class="related-card">
+                    <a href="{{ route('village.site.news.show', [$village->slug, $rel->id, $rel->shortSlug()]) }}" class="related-card">
                         @if($rel->image)
                             <img src="{{ asset('storage/' . $rel->image) }}" alt="{{ $rel->title }}" loading="lazy">
                         @endif

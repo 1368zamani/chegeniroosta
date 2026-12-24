@@ -46,8 +46,9 @@ Route::middleware(['auth'])
     });
 
 // ماشین‌حساب عمومی (بدون احراز هویت)
-Route::post('/village/{slug}/levy/calculate',
+Route::post('/{slug}/levy/calculate',
     [\App\Http\Controllers\Public\PublicLevyController::class, 'calculate'])
+    ->where('slug', '[a-zA-Z0-9\-]+')
     ->name('tariff.public.calculate');
 
 // فرم‌های چاپی تعرفه

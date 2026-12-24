@@ -14,16 +14,18 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('village/{slug}')->group(function () {
-
-    Route::get('/', [\App\Http\Controllers\PublicVillageSiteController::class, 'home'])
-        ->name('village.site.home');
+Route::prefix('{slug}')->where(['slug' => '[a-zA-Z0-9\-]+'])->group(function () {
 
     Route::get('/news', [\App\Http\Controllers\PublicVillageSiteController::class, 'newsList'])
         ->name('village.site.news');
 
-    Route::get('/news/{newsSlug}', [\App\Http\Controllers\PublicVillageSiteController::class, 'newsShow'])
+    Route::get('/news/{id}/{shortSlug?}', [\App\Http\Controllers\PublicVillageSiteController::class, 'newsShow'])
+        ->whereNumber('id')
         ->name('village.site.news.show');
+
+    // Legacy long-slug URLs -> 301 to short canonical URL
+    Route::get('/news/{newsSlug}', [\App\Http\Controllers\PublicVillageSiteController::class, 'newsShowLegacy'])
+        ->name('village.site.news.legacy');
 
     Route::get('/projects', [\App\Http\Controllers\PublicVillageSiteController::class, 'projects'])
         ->name('village.site.projects');
@@ -80,13 +82,3 @@ Route::prefix('village/{slug}')->group(function () {
         ->where('id', '[0-9]+')
         ->name('village.site.product.file');
 });
-
-/*
-|--------------------------------------------------------------------------
-| Public Village Profile
-|--------------------------------------------------------------------------
-*/
-
-Route::get('/village/{slug}', [\App\Http\Controllers\PublicVillageController::class, 'show'])
-    ->where('slug', '[a-zA-Z0-9\-]+')
-    ->name('public.village.show');

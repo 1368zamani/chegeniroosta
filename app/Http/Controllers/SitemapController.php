@@ -45,7 +45,7 @@ class SitemapController extends Controller
         $villages = Village::where('is_active', true)->get();
         foreach ($villages as $village) {
             $urls[] = [
-                'loc' => $scheme . $baseDomain . '/village/' . $village->slug,
+                'loc' => $scheme . $baseDomain . '/' . $village->slug,
                 'priority' => '0.7',
                 'changefreq' => 'weekly',
             ];
@@ -62,7 +62,7 @@ class SitemapController extends Controller
             if ($section && $section->is_active && $section->subdomain) {
                 $sub = $section->subdomain . '.' . $baseDomain;
                 $urls[] = [
-                    'loc' => $scheme . $sub . '/news/' . $item->slug,
+                    'loc' => $scheme . $sub . '/news/' . $item->id . '/' . $item->shortSlug(),
                     'lastmod' => optional($item->published_at ?? $item->updated_at)->toAtomString(),
                     'priority' => '0.6',
                     'changefreq' => 'monthly',
@@ -76,6 +76,9 @@ class SitemapController extends Controller
         foreach ($urls as $url) {
             $xml .= "  <url>\n";
             $xml .= "    <loc>" . htmlspecialchars($url['loc']) . "</loc>\n";
+            if (!empty($url['lastmod'])) {
+                $xml .= "    <lastmod>" . $url['lastmod'] . "</lastmod>\n";
+            }
             $xml .= "    <changefreq>" . $url['changefreq'] . "</changefreq>\n";
             $xml .= "    <priority>" . $url['priority'] . "</priority>\n";
             $xml .= "  </url>\n";
@@ -114,7 +117,7 @@ class SitemapController extends Controller
                 continue;
             }
             $sub = $section->subdomain . '.' . $baseDomain;
-            $link = $scheme . $sub . '/news/' . $item->slug;
+            $link = $scheme . $sub . '/news/' . $item->id . '/' . $item->shortSlug();
 
             $pubDate = $item->published_at ? $item->published_at->toRfc2822String() : $item->created_at->toRfc2822String();
             $desc = strip_tags($item->excerpt ?: $item->content);
@@ -158,7 +161,7 @@ class SitemapController extends Controller
             if (!$section || !$section->is_active || !$section->subdomain) {
                 continue;
             }
-            $loc = $scheme . $section->subdomain . '.' . $baseDomain . '/news/' . $n->slug;
+            $loc = $scheme . $section->subdomain . '.' . $baseDomain . '/news/' . $n->id . '/' . $n->shortSlug();
             $date = $n->published_at ?? $n->created_at;
             $xml .= "  <url>\n";
             $xml .= "    <loc>" . htmlspecialchars($loc) . "</loc>\n";
@@ -189,7 +192,7 @@ class SitemapController extends Controller
             ->firstOrFail();
 
         $urls = [];
-        $base = url('/village/' . $village->slug);
+        $base = url('/' . $village->slug);
 
         $urls[] = ['loc' => $base, 'priority' => '1.0', 'changefreq' => 'daily'];
         $urls[] = ['loc' => $base . '/about', 'priority' => '0.8', 'changefreq' => 'weekly'];
@@ -212,7 +215,7 @@ class SitemapController extends Controller
 
         foreach ($news as $n) {
             $urls[] = [
-                'loc' => $base . '/news/' . $n->slug,
+                'loc' => $base . '/news/' . $n->id . '/' . $n->shortSlug(),
                 'lastmod' => optional($n->updated_at)->toAtomString(),
                 'priority' => '0.6',
                 'changefreq' => 'monthly',
@@ -257,7 +260,7 @@ class SitemapController extends Controller
             ->limit(50)
             ->get();
 
-        $base = url('/village/' . $village->slug);
+        $base = url('/' . $village->slug);
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
         $xml .= '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">' . PHP_EOL;
@@ -269,7 +272,7 @@ class SitemapController extends Controller
         $xml .= '    <atom:link href="' . htmlspecialchars($base . '/feed.xml') . '" rel="self" type="application/rss+xml" />' . PHP_EOL;
 
         foreach ($news as $n) {
-            $link = $base . '/news/' . $n->slug;
+            $link = $base . '/news/' . $n->id . '/' . $n->shortSlug();
             $pubDate = optional($n->published_at ?? $n->created_at)->toRfc2822String();
 
             $xml .= '    <item>' . PHP_EOL;
@@ -305,7 +308,7 @@ class SitemapController extends Controller
 
         foreach ($villages as $v) {
             $xml .= '  <sitemap>' . PHP_EOL;
-            $xml .= '    <loc>' . htmlspecialchars(url('/village/' . $v->slug . '/sitemap.xml')) . '</loc>' . PHP_EOL;
+            $xml .= '    <loc>' . htmlspecialchars(url('/' . $v->slug . '/sitemap.xml')) . '</loc>' . PHP_EOL;
             $xml .= '    <lastmod>' . optional($v->updated_at)->toAtomString() . '</lastmod>' . PHP_EOL;
             $xml .= '  </sitemap>' . PHP_EOL;
         }

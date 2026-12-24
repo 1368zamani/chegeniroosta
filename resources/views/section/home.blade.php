@@ -45,7 +45,7 @@
             <div class="sh-ticker-move">
                 @foreach([0, 1] as $__dup)
                     @foreach($news->take(6) as $__t)
-                        <a href="{{ route('section.news.show', $__t->slug) }}">{{ $__t->title }}</a>
+                        <a href="{{ route('section.news.show', [$__t->id, $__t->shortSlug()]) }}">{{ $__t->title }}</a>
                     @endforeach
                 @endforeach
             </div>
@@ -131,7 +131,7 @@
 
                 <div class="feat-big reveal" data-autoplay="3000">
                     @foreach($news->take(3) as $fi => $fnews)
-                        <a class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}" href="{{ route('section.news.show', $fnews->slug) }}" aria-label="{{ $fnews->title }}" style="text-decoration:none;color:inherit;">
+                        <a class="feat-slide {{ $fi === 0 ? 'active' : '' }}" data-feat-idx="{{ $fi }}" href="{{ route('section.news.show', [$fnews->id, $fnews->shortSlug()]) }}" aria-label="{{ $fnews->title }}" style="text-decoration:none;color:inherit;">
                             @if($fnews->image)
                                 <img class="feat-bg" src="{{ asset('storage/' . $fnews->image) }}" alt="{{ $fnews->title }}">
                             @endif
@@ -181,7 +181,7 @@
                                     $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3];
                                     $__glyph = ['i-sprout', 'i-chart', 'i-pin', 'i-news'][$i % 4];
                                 @endphp
-                                <a class="vnx {{ $__tone }}" href="{{ route('section.news.show', $item->slug) }}">
+                                <a class="vnx {{ $__tone }}" href="{{ route('section.news.show', [$item->id, $item->shortSlug()]) }}">
                                     <span class="vnx-thumb">
                                         @if($item->image)
                                             <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy">
@@ -283,7 +283,7 @@
                             <div class="panel reveal" style="margin-top:16px">
                                 <h3>اطلاعیه‌های مهم</h3>
                                 @foreach($news->where('is_pinned', true)->take(4) as $pin)
-                                    <a class="notice hot" href="{{ route('section.news.show', $pin->slug) }}"><span class="dot"></span><div><b>{{ \Illuminate\Support\Str::limit($pin->title, 70) }}</b><small>{{ $pin->published_at ? jalali($pin->published_at) : jalali($pin->created_at) }}</small></div></a>
+                                    <a class="notice hot" href="{{ route('section.news.show', [$pin->id, $pin->shortSlug()]) }}"><span class="dot"></span><div><b>{{ \Illuminate\Support\Str::limit($pin->title, 70) }}</b><small>{{ $pin->published_at ? jalali($pin->published_at) : jalali($pin->created_at) }}</small></div></a>
                                 @endforeach
                             </div>
                         @endif

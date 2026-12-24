@@ -114,7 +114,7 @@
     <div class="news-ticker-viewport" id="newsTickerViewport">
         @foreach($news as $i => $item)
             <div class="news-ticker-item {{ $i === 0 ? 'active' : '' }}" data-index="{{ $i }}">
-                <a href="{{ route('section.news.show', $item->slug) }}">
+                <a href="{{ route('section.news.show', [$item->id, $item->shortSlug()]) }}">
                     @if($item->is_pinned)
                         <span class="badge">📌 مهم</span>
                     @endif

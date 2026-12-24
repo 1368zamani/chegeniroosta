@@ -701,7 +701,7 @@ a[href^="tel:"] {
                     <ul class="related-list">
                         @foreach($related as $item)
                             <li>
-                                <a href="{{ route('section.news.show', $item->slug) }}">
+                                <a href="{{ route('section.news.show', [$item->id, $item->shortSlug()]) }}">
                                     {{ Illuminate\Support\Str::limit($item->title, 70) }}
                                 </a>
                             </li>

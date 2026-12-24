@@ -535,7 +535,7 @@ a[href^="tel:"] {
                                     @if($item->is_pinned)
                                         <span class="pin-badge">📌 مهم</span>
                                     @endif
-                                    <a href="{{ route('section.news.show', $item->slug) }}">{{ $item->title }}</a>
+                                    <a href="{{ route('section.news.show', [$item->id, $item->shortSlug()]) }}">{{ $item->title }}</a>
                                 </h4>
                                 <div class="meta">🗓 {{ $item->published_at ? jalali($item->published_at) : jalali($item->created_at) }} · 👁 {{ \App\Support\Number::fa(number_format($item->stat_views)) }} بازدید</div>
                                 <p>{{ Illuminate\Support\Str::limit($item->excerpt ?: strip_tags($item->content), 200) }}</p>

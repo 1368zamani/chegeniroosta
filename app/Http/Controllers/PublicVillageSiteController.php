@@ -69,15 +69,23 @@ class PublicVillageSiteController extends Controller
         return view('village.site.news', compact('village', 'news'));
     }
 
-    public function newsShow($slug, $newsSlug)
+    public function newsShow($slug, $id, $shortSlug = null)
     {
         $village = $this->getVillage($slug);
 
         $news = VillageNews::where('village_id', $village->id)
             ->with('stat')
-            ->where('slug', $newsSlug)
+            ->where('id', $id)
             ->where('is_published', true)
             ->firstOrFail();
+
+        $canonicalSlug = $news->shortSlug();
+        if ($shortSlug === null || $shortSlug !== $canonicalSlug) {
+            return redirect()->to(
+                route('village.site.news.show', [$village->slug, $news->id, $canonicalSlug]),
+                301
+            );
+        }
 
         $related = VillageNews::where('village_id', $village->id)
             ->where('is_published', true)
@@ -86,10 +94,24 @@ class PublicVillageSiteController extends Controller
             ->limit(4)
             ->get();
 
-        // ═══ شمارنده‌ی بازدید (هر نشست یک بار) ═══
         $news->recordView();
 
         return view('village.site.news-show', compact('village', 'news', 'related'));
+    }
+
+    public function newsShowLegacy($slug, $newsSlug)
+    {
+        $village = $this->getVillage($slug);
+
+        $news = VillageNews::where('village_id', $village->id)
+            ->where('slug', $newsSlug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
+        return redirect()->to(
+            route('village.site.news.show', [$village->slug, $news->id, $news->shortSlug()]),
+            301
+        );
     }
 
     public function projects($slug)

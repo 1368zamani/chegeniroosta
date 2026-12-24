@@ -39,7 +39,7 @@ a[href^="tel:"] {
 </head>
 <body>
 <div class="wrap">
-    <a href="{{ url('/village/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
+    <a href="{{ url('/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
     <div class="card">
         <h1>🔍 پیگیری درخواست</h1>
         <p class="subtitle">کد پیگیری خود را وارد کنید تا وضعیت درخواست را ببینید.</p>

@@ -45,7 +45,7 @@
     <section class="block" id="news-list">
         <div class="news-grid">
             @forelse($news as $item)
-                <a class="news-card" href="{{ $item->section?->subdomain ? 'https://' . $item->section->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug : url('/news/' . $item->slug) }}">
+                <a class="news-card" href="{{ $item->section?->subdomain ? 'https://' . $item->section->subdomain . '.' . config('app.base_domain') . '/news/' . $item->id . '/' . $item->shortSlug() : url('/news/' . $item->id . '/' . $item->shortSlug()) }}">
                     <span class="cat">{{ $item->section->name ?? 'بخش' }}</span>
                     <h3>{{ $item->title }}</h3>
                     @if($item->excerpt)

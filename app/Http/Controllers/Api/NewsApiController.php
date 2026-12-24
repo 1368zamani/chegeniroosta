@@ -37,7 +37,7 @@ class NewsApiController extends Controller
                 'is_pinned' => (bool) $n->is_pinned,
                 'published_at' => ($n->published_at ?: $n->created_at)->toIso8601String(),
                 'url' => $sub
-                    ? request()->getScheme() . '://' . $sub . '.' . config('app.base_domain') . '/news/' . $n->slug
+                    ? request()->getScheme() . '://' . $sub . '.' . config('app.base_domain') . '/news/' . $n->id . '/' . $n->shortSlug()
                     : null,
             ];
         });
@@ -79,7 +79,7 @@ class NewsApiController extends Controller
                 'is_pinned' => (bool) $news->is_pinned,
                 'published_at' => ($news->published_at ?: $news->created_at)->toIso8601String(),
                 'url' => $section
-                    ? request()->getScheme() . '://' . $section->subdomain . '.' . config('app.base_domain') . '/news/' . $news->slug
+                    ? request()->getScheme() . '://' . $section->subdomain . '.' . config('app.base_domain') . '/news/' . $news->id . '/' . $news->shortSlug()
                     : null,
             ],
         ]);

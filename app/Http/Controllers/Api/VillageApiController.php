@@ -70,7 +70,7 @@ class VillageApiController extends Controller
                 'council_head_name' => $village->council_head_name,
                 'cover_image' => $village->cover_image ? asset('storage/' . $village->cover_image) : null,
                 'gallery' => $images,
-                'url' => request()->getScheme() . '://' . config('app.base_domain') . '/village/' . $village->slug,
+                'url' => request()->getScheme() . '://' . config('app.base_domain') . '/' . $village->slug,
             ],
         ]);
     }
@@ -149,7 +149,7 @@ class VillageApiController extends Controller
                 'slug' => $v->slug,
                 'section' => $v->section,
                 'population' => (int) $v->population,
-                'url' => request()->getScheme() . '://' . config('app.base_domain') . '/village/' . $v->slug,
+                'url' => request()->getScheme() . '://' . config('app.base_domain') . '/' . $v->slug,
             ]);
 
         return response()->json([

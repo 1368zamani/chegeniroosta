@@ -130,7 +130,13 @@ Route::middleware('section')->get('/news', [
     'index'
 ])->name('section.news.index');
 
-Route::middleware('section')->get('/news/{slug}', [
+Route::middleware('section')->get('/news/{id}/{shortSlug?}', [
     \App\Http\Controllers\PublicSectionNewsController::class,
     'show'
-])->name('section.news.show');
+])->whereNumber('id')->name('section.news.show');
+
+// Legacy long-slug URLs -> 301 to short canonical URL
+Route::middleware('section')->get('/news/{slug}', [
+    \App\Http\Controllers\PublicSectionNewsController::class,
+    'showLegacy'
+])->name('section.news.legacy');

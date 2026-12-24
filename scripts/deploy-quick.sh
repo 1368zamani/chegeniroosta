@@ -36,7 +36,7 @@ systemctl reload php8.5-fpm
 
 echo "==> 4/4 بررسی سلامت سایت"
 rc=0
-for url in "$BASE_URL/" "$BASE_URL/village/abuzar"; do
+for url in "$BASE_URL/" "$BASE_URL/abuzar"; do
     code=000
     for i in $(seq 1 10); do
         code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$url" || echo 000)

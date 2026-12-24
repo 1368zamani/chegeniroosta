@@ -72,7 +72,7 @@ class SectionApiController extends Controller
                 'image' => $n->image ? asset('storage/' . $n->image) : null,
                 'is_pinned' => (bool) $n->is_pinned,
                 'published_at' => ($n->published_at ?: $n->created_at)->toIso8601String(),
-                'url' => request()->getScheme() . '://' . $section->subdomain . '.' . config('app.base_domain') . '/news/' . $n->slug,
+                'url' => request()->getScheme() . '://' . $section->subdomain . '.' . config('app.base_domain') . '/news/' . $n->id . '/' . $n->shortSlug(),
             ]);
 
         return response()->json([
@@ -138,7 +138,7 @@ class SectionApiController extends Controller
             'households' => (int) $v->households,
             'dehyar_name' => $v->dehyar_name,
             'phone' => $v->phone,
-            'url' => request()->getScheme() . '://' . config('app.base_domain') . '/village/' . $v->slug,
+            'url' => request()->getScheme() . '://' . config('app.base_domain') . '/' . $v->slug,
         ];
     }
 }

@@ -280,7 +280,7 @@
                     <div class="vnews">
                         @foreach($news as $i => $item)
                             @php $__tone = ['a', 'b', 'c'][$i % 3]; @endphp
-                            <a class="vn reveal" href="{{ route('village.site.news.show', [$village->slug, $item->slug]) }}" style="--d:{{ ($i % 3) * 60 }}ms">
+                            <a class="vn reveal" href="{{ route('village.site.news.show', [$village->slug, $item->id, $item->shortSlug()]) }}" style="--d:{{ ($i % 3) * 60 }}ms">
                                 <span class="thumb {{ $__tone }}" @if($item->image) style="background-image:url('{{ asset('storage/' . $item->image) }}');background-size:cover;background-position:center" @endif></span>
                                 <div>
                                     <h3>

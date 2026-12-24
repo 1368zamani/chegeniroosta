@@ -100,7 +100,7 @@
                     $__newsUrl = function ($item) {
                         $sec = $item->section;
                         if ($sec && $sec->subdomain) {
-                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug;
+                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->id . '/' . $item->shortSlug();
                         }
                         return null;
                     };
@@ -154,7 +154,7 @@
                     $__newsUrl = function ($item) {
                         $sec = $item->section;
                         if ($sec && $sec->subdomain) {
-                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->slug;
+                            return request()->getScheme() . '://' . $sec->subdomain . '.' . config('app.base_domain') . '/news/' . $item->id . '/' . $item->shortSlug();
                         }
                         return null;
                     };

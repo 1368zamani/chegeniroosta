@@ -37,7 +37,7 @@ a[href^="tel:"] {
 </head>
 <body>
 <div class="wrap">
-    <a href="{{ url('/village/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
+    <a href="{{ url('/' . $village->slug) }}" class="back">→ بازگشت به صفحه روستا</a>
     <div class="card">
         @if($found)
             <h1 style="color:#00A872">✅ درخواست پیدا شد</h1>

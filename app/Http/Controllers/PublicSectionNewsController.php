@@ -25,7 +25,7 @@ class PublicSectionNewsController extends Controller
         return view('section.news.index', compact('section', 'news'));
     }
 
-    public function show(Request $request, $slug)
+    public function show(Request $request, $id, $shortSlug = null)
     {
         if (!app()->bound('currentSection')) {
             abort(404);
@@ -35,11 +35,15 @@ class PublicSectionNewsController extends Controller
 
         $news = $section->sectionNews()
             ->with('stat')
-            ->where('slug', $slug)
+            ->where('id', $id)
             ->where('is_published', true)
             ->firstOrFail();
 
-        // اخبار مرتبط (آخرین اخبار)
+        $canonicalSlug = $news->shortSlug();
+        if ($shortSlug === null || $shortSlug !== $canonicalSlug) {
+            return redirect()->to(route('section.news.show', [$news->id, $canonicalSlug]), 301);
+        }
+
         $related = $section->sectionNews()
             ->where('is_published', true)
             ->where('id', '!=', $news->id)
@@ -47,9 +51,24 @@ class PublicSectionNewsController extends Controller
             ->limit(4)
             ->get();
 
-        // ═══ شمارنده‌ی بازدید (هر نشست یک بار) ═══
         $news->recordView();
 
         return view('section.news.show', compact('section', 'news', 'related'));
+    }
+
+    public function showLegacy(Request $request, $slug)
+    {
+        if (!app()->bound('currentSection')) {
+            abort(404);
+        }
+
+        $section = app('currentSection');
+
+        $news = $section->sectionNews()
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
+        return redirect()->to(route('section.news.show', [$news->id, $news->shortSlug()]), 301);
     }
 }

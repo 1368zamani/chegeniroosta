@@ -88,13 +88,13 @@
                             <span>📅 {{ $item->published_at ? jalali($item->published_at) : jalali($item->created_at) }}</span>
                             <span title="تعداد بازدید">👁 {{ \App\Support\Number::fa(number_format($item->stat_views)) }} بازدید</span>
                         </div>
-                        <h3><a href="{{ route('village.site.news.show', [$village->slug, $item->slug]) }}">{{ $item->title }}</a></h3>
+                        <h3><a href="{{ route('village.site.news.show', [$village->slug, $item->id, $item->shortSlug()]) }}">{{ $item->title }}</a></h3>
                         @if($item->excerpt)
                             <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($item->excerpt, 140) }}</p>
                         @else
                             <p class="news-excerpt">{{ \Illuminate\Support\Str::limit(strip_tags($item->body), 140) }}</p>
                         @endif
-                        <a href="{{ route('village.site.news.show', [$village->slug, $item->slug]) }}" class="news-btn">ادامه مطلب →</a>
+                        <a href="{{ route('village.site.news.show', [$village->slug, $item->id, $item->shortSlug()]) }}" class="news-btn">ادامه مطلب →</a>
                     </div>
                 </div>
             @endforeach

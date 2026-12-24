@@ -14,14 +14,16 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/village/{slug}/resolutions', [\App\Http\Controllers\PublicVillageSiteController::class, 'resolutions'])
+Route::get('/{slug}/resolutions', [\App\Http\Controllers\PublicVillageSiteController::class, 'resolutions'])
+    ->where('slug', '[a-zA-Z0-9\-]+')
     ->name('village.site.resolutions');
 
 Route::get('/council', [\App\Http\Controllers\PublicSectionController::class, 'council'])
     ->middleware('section')
     ->name('section.site.council');
 
-Route::get('/village/{slug}/dehyar', [\App\Http\Controllers\PublicVillageSiteController::class, 'dehyar'])
+Route::get('/{slug}/dehyar', [\App\Http\Controllers\PublicVillageSiteController::class, 'dehyar'])
+    ->where('slug', '[a-zA-Z0-9\-]+')
     ->name('village.site.dehyar');
 
 // ═══════════════════════════════════════════════
