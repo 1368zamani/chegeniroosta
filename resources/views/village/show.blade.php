@@ -241,7 +241,10 @@
                     @if($village->dehyar_name)
                         <div class="person" style="background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px dashed #E0F7EE">
                             @if($village->dehyar_photo)
-                                <img class="vg-av" src="{{ asset('storage/' . $village->dehyar_photo) }}" alt="{{ $village->dehyar_name }}" loading="lazy">
+                                <button type="button" class="vg-av-btn" data-photo-zoom="{{ asset('storage/' . $village->dehyar_photo) }}" data-photo-caption="{{ $village->dehyar_name }}" aria-label="بزرگ‌نمایی عکس دهیار">
+                                    <img class="vg-av" src="{{ asset('storage/' . $village->dehyar_photo) }}" alt="{{ $village->dehyar_name }}" loading="lazy">
+                                    <span class="vg-av-zoom" aria-hidden="true">🔍</span>
+                                </button>
                             @else
                                 <span class="vg-av vg-av-ph">{{ mb_substr($village->dehyar_name, 0, 1) }}</span>
                             @endif
@@ -627,6 +630,7 @@
 @include('partials.gov-footer')
 @include('partials.back-to-top')
 @include('partials.gallery-lightbox')
+@include('partials.photo-lightbox')
 
 <style>
     /* ═══ هیرو وسط‌چین ═══ */
@@ -648,6 +652,11 @@
     .vg-note b { color: #876707; }
 
     .vg-av { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: #E9FFF7; color: #00A872; font-family: 'Lalezar', Tahoma, sans-serif; font-size: 21px; }
+    .vg-av-btn { position: relative; padding: 0; border: 0; background: none; line-height: 0; border-radius: 50%; flex: none; cursor: zoom-in; }
+    .vg-av-btn .vg-av { width: 76px; height: 76px; font-size: 30px; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #DFFEF3, 0 10px 22px -14px rgba(0,168,114,.7); transition: transform .2s ease; }
+    .vg-av-btn:hover .vg-av { transform: scale(1.04); }
+    .vg-av-btn:focus-visible { outline: 3px solid #00A872; outline-offset: 3px; }
+    .vg-av-zoom { position: absolute; bottom: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; background: rgba(14,42,31,.75); color: #fff; display: grid; place-items: center; font-size: 12px; line-height: 1; pointer-events: none; }
     .vg-tel { display: inline-block; margin-top: 4px; font-family: 'Tanha', Tahoma, sans-serif; font-size: 11.5px; color: #00A872; text-decoration: none; }
     .vg-pin { display: inline-block; font-family: 'Tanha', Tahoma, sans-serif; font-size: 10.5px; font-weight: 700; background: #FFFDF6; color: #876707; padding: 1px 7px; border-radius: 999px; margin-inline-end: 6px; vertical-align: 2px; }
 

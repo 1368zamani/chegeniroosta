@@ -23,14 +23,30 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
     align-items: center; flex-wrap: wrap;
 }
 .profile-photo {
-    width: 180px; height: 180px; border-radius: 50%;
-    object-fit: cover; border: 5px solid white;
-    box-shadow: 0 8px 25px rgba(30,91,156,0.25); flex-shrink: 0;
+    width: 240px; height: 240px; border-radius: 50%;
+    object-fit: cover; border: 6px solid white;
+    box-shadow: 0 0 0 1px #DFFEF3, 0 14px 35px rgba(0,168,114,0.28); flex-shrink: 0;
+    display: block; transition: transform .2s ease, box-shadow .2s ease;
+}
+.profile-photo-btn {
+    position: relative; padding: 0; border: 0; background: none; line-height: 0;
+    border-radius: 50%; cursor: zoom-in; flex-shrink: 0;
+}
+.profile-photo-btn:hover .profile-photo {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 1px #DFFEF3, 0 18px 42px rgba(0,168,114,0.38);
+}
+.profile-photo-btn:focus-visible { outline: 3px solid #00A872; outline-offset: 4px; }
+.profile-photo-zoom {
+    position: absolute; bottom: 8px; left: 8px; width: 38px; height: 38px;
+    border-radius: 50%; background: rgba(14, 42, 31, .72); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,.25);
 }
 .profile-photo-placeholder {
-    width: 180px; height: 180px; border-radius: 50%;
+    width: 240px; height: 240px; border-radius: 50%;
     background: #C5E8D9; display: flex; align-items: center; justify-content: center;
-    font-size: 60px; color: #8CA396; border: 5px solid white; flex-shrink: 0;
+    font-size: 72px; color: #8CA396; border: 6px solid white; flex-shrink: 0;
 }
 .profile-info h2 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
 .profile-info .role { color: #4F6A5E; font-size: 15px; margin-bottom: 12px; }
@@ -48,7 +64,9 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
 .empty-note { color: #8CA396; font-style: italic; font-size: 14px; }
 @media (max-width: 700px) {
     .profile-top { flex-direction: column; text-align: center; padding: 25px; }
-    .profile-photo, .profile-photo-placeholder { width: 140px; height: 140px; font-size: 50px; }
+    .profile-photo, .profile-photo-placeholder { width: 180px; height: 180px; }
+    .profile-photo-placeholder { font-size: 56px; }
+    .profile-photo-zoom { width: 32px; height: 32px; font-size: 15px; bottom: 5px; left: 5px; }
     .profile-info h2 { font-size: 22px; }
     .profile-body { padding: 25px; }
 }
@@ -68,7 +86,10 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
 
         <div class="profile-top">
             @if($village->dehyar_photo)
-                <img src="{{ asset('storage/' . $village->dehyar_photo) }}" alt="{{ $village->dehyar_name }}" class="profile-photo">
+                <button type="button" class="profile-photo-btn" data-photo-zoom="{{ asset('storage/' . $village->dehyar_photo) }}" data-photo-caption="{{ $village->dehyar_name }}" aria-label="بزرگ‌نمایی عکس دهیار">
+                    <img src="{{ asset('storage/' . $village->dehyar_photo) }}" alt="{{ $village->dehyar_name }}" class="profile-photo">
+                    <span class="profile-photo-zoom" aria-hidden="true">🔍</span>
+                </button>
             @else
                 <div class="profile-photo-placeholder">👤</div>
             @endif
@@ -140,6 +161,7 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
 </div>
 
 @include('partials.gov-footer')
+@include('partials.photo-lightbox')
 
 </body>
 </html>
