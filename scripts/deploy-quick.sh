@@ -21,20 +21,34 @@ BASE_URL="${BASE_URL:-https://chegeniroosta.ir}"
 
 cd "$APP"
 
-echo "==> 1/4 پاک‌سازی کش قالب‌ها"
+echo "==> 1/5 پاک‌سازی کش قالب‌ها"
 php artisan view:clear
+php artisan config:clear
+php artisan route:clear
+php artisan event:clear
 
-echo "==> 2/4 آزمون پیکربندی php-fpm"
+echo "==> 2/5 آزمون پیکربندی php-fpm"
 if ! /usr/sbin/php-fpm8.5 -t >/dev/null 2>&1; then
     echo "FAIL: پیکربندی php-fpm نامعتبر است — reload انجام نشد"
     exit 1
 fi
 echo "      پیکربندی معتبر است"
 
-echo "==> 3/4 بازخوانی php-fpm (پاک‌سازی opcache، بدون خاموشی)"
+echo "==> 3/5 بازخوانی php-fpm (پاک‌سازی opcache، بدون خاموشی)"
 systemctl reload php8.5-fpm
 
-echo "==> 4/4 بررسی سلامت سایت"
+echo "==> 4/5 بازسازی کش‌ها برای سرعت"
+if php artisan config:cache >/dev/null && php artisan route:cache >/dev/null && php artisan view:cache >/dev/null && php artisan event:cache >/dev/null; then
+    echo "      caches rebuilt"
+else
+    echo "      WARN: cache rebuild failed; clearing partial caches"
+    php artisan config:clear >/dev/null 2>&1 || true
+    php artisan route:clear >/dev/null 2>&1 || true
+    php artisan view:clear >/dev/null 2>&1 || true
+    php artisan event:clear >/dev/null 2>&1 || true
+fi
+
+echo "==> 5/5 بررسی سلامت سایت"
 rc=0
 for url in "$BASE_URL/" "$BASE_URL/abuzar"; do
     code=000
