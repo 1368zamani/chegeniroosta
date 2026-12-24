@@ -54,7 +54,9 @@
     /* ── تشخیص زمینهٔ صفحه ── */
     $__hdrIsVillage = request()->routeIs('public.village.show')
         || request()->routeIs('village.site.*')
-        || request()->routeIs('village.tariff.*');
+        || request()->routeIs('village.tariff.*')
+        || request()->routeIs('tariff.*')
+        || (isset($village) && is_object($village) && !empty($village->slug));
 
     $__hdrVillageSlug = null;
     if ($__hdrIsVillage) {
