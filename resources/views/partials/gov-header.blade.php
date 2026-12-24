@@ -69,14 +69,20 @@
     if ($__hdrIsVillage) {
         if ($__hdrVillageSlug) {
             $homeUrl = '/' . $__hdrVillageSlug;
+            $homeActive = trim(request()->path(), '/') === $__hdrVillageSlug;
+        } else {
+            $homeActive = false;
         }
-        $homeActive = false;
     }
 
     $brandName = 'چگنی';
     $brandSub = 'شهرستان چگنی · لرستان';
     $brandUrl = request()->getScheme() . '://' . config('app.base_domain');
     $brandLetter = 'چ';
+
+    if ($__hdrIsVillage && $__hdrVillageSlug) {
+        $brandUrl = $homeUrl;
+    }
 
     if (isset($village) && $__hdrIsVillage && !empty($village->name)) {
         $brandName = mb_substr($village->name, 0, 18);
