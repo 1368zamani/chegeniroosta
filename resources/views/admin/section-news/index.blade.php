@@ -32,7 +32,7 @@
                 <th>عنوان</th>
                 <th>بخش</th>
                 <th>وضعیت</th>
-                <th>تاریخ</th>
+                <th>تاریخ انتشار</th>
                 <th title="تعداد بازدید">بازدید</th>
                 <th>عملیات</th>
             </tr>
@@ -67,7 +67,7 @@
                         @endif
                     </td>
                     <td style="font-size:12px; color:#8a7a6a;">
-                        {{ jalali($item->created_at) }}
+                        {{ jalali($item->published_at ?? $item->created_at) }}
                     </td>
                     <td style="font-size:13px; color:#c94a2b; font-weight:600; white-space:nowrap;">
                         👁 {{ \App\Support\Number::fa(number_format($item->stat_views)) }}

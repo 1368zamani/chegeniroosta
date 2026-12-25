@@ -38,6 +38,19 @@
         </div>
 
         <div class="field">
+            <label>تاریخ انتشار خبر (شمسی) *</label>
+            <input type="text" name="published_date"
+                   value="{{ old('published_date', jalali(now())) }}"
+                   required dir="ltr" inputmode="numeric" maxlength="10"
+                   placeholder="1405/10/05"
+                   style="max-width:200px; text-align:left; font-family:inherit;">
+            <div class="hint">
+                تاریخ خبر به شمسی؛ پیش‌فرض امروز است. برای اخبار روزهای گذشته می‌توانید آن را عوض کنید.
+                (ارقام فارسی هم قبول است؛ مثلاً ۱۴۰۵/۱۰/۵)
+            </div>
+        </div>
+
+        <div class="field">
             <label>تصویر اصلی خبر (کاور)</label>
             <input type="file" name="image" accept="image/*">
             <div class="hint">اختیاری — فرمت JPG یا PNG، حداکثر ۲۵ مگابایت.</div>
@@ -52,11 +65,13 @@
         </div>
 
         <div class="checkbox-field">
+            <input type="hidden" name="is_pinned" value="0">
             <input type="checkbox" name="is_pinned" value="1" id="is_pinned" {{ old('is_pinned') ? 'checked' : '' }}>
             <label for="is_pinned">📌 این خبر در بالای لیست سنجاق شود</label>
         </div>
 
         <div class="checkbox-field">
+            <input type="hidden" name="is_published" value="0">
             <input type="checkbox" name="is_published" value="1" id="is_published" {{ old('is_published', true) ? 'checked' : '' }}>
             <label for="is_published">✅ انتشار فوری (اگر تیک نخورد، پیش‌نویس ذخیره می‌شود)</label>
         </div>
