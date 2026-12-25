@@ -161,57 +161,72 @@
                 }
             @endphp
 
-            @php $__cards = ($news ?? collect())->slice(5, 6); @endphp
-            @if($__cards->count() > 0)
-                <div class="news-slider reveal">
-                    <div class="news-viewport">
-                        <div class="cards news-track">
-                            @foreach($__cards as $i => $item)
-                                @php $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3]; @endphp
-                                <a class="card {{ $__tone }}" href="{{ $__newsUrl($item) ?: '#' }}">
-                                    <div class="img">
-                                        @if($item->image)
-                                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" width="640" height="400" loading="lazy" decoding="async">
-                                        @else
-                                            <span class="art">
-                                                <span class="glyph"><svg><use href="#i-news"/></svg></span>
-                                            </span>
-                                        @endif
-                                        @if($item->section)
-                                            <span class="cat"><span class="chip">{{ $item->section->name }}</span></span>
-                                        @endif
-                                    </div>
-                                    <div class="body">
-                                        <h3>{{ $item->title }}</h3>
-                                        @if($item->excerpt)
-                                            <p class="excerpt">{{ \Illuminate\Support\Str::limit(strip_tags($item->excerpt), 120) }}</p>
-                                        @endif
-                                        <div class="meta">
-                                            @if($item->published_at)
-                                                <span><svg><use href="#i-calendar"/></svg> {{ \App\Support\Number::fa(\Morilog\Jalali\Jalalian::fromCarbon($item->published_at)->format('Y/m/d')) }}</span>
-                                            @endif
-                                            @if(($item->stat_views ?? 0) > 0)
-                                                <span><svg><use href="#i-eye"/></svg> {{ \App\Support\Number::fa(number_format($item->stat_views)) }} بازدید</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div class="news-nav">
-                        <button type="button" class="news-arrow news-prev" aria-label="خبرهای پیشین">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                        </button>
-                        <div class="news-dots" aria-label="صفحه‌های اخبار"></div>
-                        <button type="button" class="news-arrow news-next" aria-label="خبرهای بعدی">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-                        </button>
-                    </div>
+            @php $__allNews = $news ?? collect(); @endphp
+            @if($__allNews->count() > 0)
+                <style>
+                    .news-list-vertical{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+                    .news-rect{display:flex;flex-direction:row;background:#fff;border:1px solid #eadfce;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(90,52,24,.05);transition:transform .18s ease,box-shadow .18s ease}
+                    .news-rect:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(90,52,24,.1)}
+                    .news-rect-img{flex:0 0 280px;max-width:280px;min-height:180px;background:#f6efe4;position:relative}
+                    .news-rect-img img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+                    .news-rect-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:180px;color:#c8a97a;background:linear-gradient(135deg,#fbf3e8,#f1e4d2)}
+                    .news-rect-fallback svg{width:48px;height:48px;fill:currentColor}
+                    .news-rect-body{flex:1;min-width:0;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+                    .news-rect-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#7a6a58}
+                    .news-rect-date{display:inline-flex;align-items:center;gap:5px}
+                    .news-rect-date svg,.news-rect-meta svg,.news-rect-top .chip svg{width:14px;height:14px;fill:currentColor;flex:0 0 auto}
+                    .news-rect-top .chip{display:inline-flex;align-items:center;gap:5px;background:#fff7ea;border:1px solid #f0dfc7;color:#8a5a2b;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+                    .news-rect-title{margin:0;font-size:20px;line-height:1.7;color:#2f241a;font-weight:800}
+                    .news-rect-excerpt{margin:0;font-size:14px;line-height:1.9;color:#5f5346}
+                    .news-rect-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:#7a6a58}
+                    .news-rect-meta span{display:inline-flex;align-items:center;gap:5px}
+                    .news-rect-more{margin-inline-start:auto;color:#b8682a;font-weight:700}
+                    .news-rect-more svg{width:15px;height:15px;fill:currentColor}
+                    @media (max-width: 800px){
+                        .news-rect{flex-direction:column}
+                        .news-rect-img{flex:none;max-width:none;width:100%;min-height:210px;height:210px}
+                        .news-rect-img img{position:relative;height:210px}
+                        .news-rect-title{font-size:18px}
+                    }
+                </style>
+                <div class="news-list-vertical reveal" aria-label="????? ?????">
+                    @foreach($__allNews as $i => $item)
+                        @php $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3]; @endphp
+                        <a class="news-rect {{ $__tone }}" href="{{ $__newsUrl($item) ?: '#' }}">
+                            <div class="news-rect-img">
+                                @if($item->image)
+                                    <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" width="480" height="300" loading="lazy" decoding="async">
+                                @else
+                                    <span class="news-rect-fallback">
+                                        <svg><use href="#i-news"/></svg>
+                                    </span>
+                                @endif
+                            </div>
+                            <div class="news-rect-body">
+                                <div class="news-rect-top">
+                                    @if($item->section)
+                                        <span class="chip"><svg><use href="#i-news"/></svg> {{ $item->section->name }}</span>
+                                    @endif
+                                    @if($item->published_at)
+                                        <span class="news-rect-date"><svg><use href="#i-calendar"/></svg> {{ \App\Support\Number::fa(\Morilog\Jalali\Jalalian::fromCarbon($item->published_at)->format('Y/m/d')) }}</span>
+                                    @endif
+                                </div>
+                                <h3 class="news-rect-title">{{ $item->title }}</h3>
+                                @if($item->excerpt)
+                                    <p class="news-rect-excerpt">{{ \Illuminate\Support\Str::limit(strip_tags($item->excerpt), 170) }}</p>
+                                @endif
+                                <div class="news-rect-meta">
+                                    @if(($item->stat_views ?? 0) > 0)
+                                        <span><svg><use href="#i-eye"/></svg> {{ \App\Support\Number::fa(number_format($item->stat_views)) }} ??????</span>
+                                    @endif
+                                    <span class="news-rect-more">?????? ??? <svg><use href="#i-arrow"/></svg></span>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
             @else
-                <div class="empty-note reveal">هنوز خبری منتشر نشده است.</div>
+                <div class="empty-note reveal">???? ???? ????? ???? ???.</div>
             @endif
 
         {{-- ══════════ بخش‌ها ══════════ --}}
