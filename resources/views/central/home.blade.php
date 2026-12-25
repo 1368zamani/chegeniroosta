@@ -189,7 +189,7 @@
                         .news-rect-title{font-size:18px}
                     }
                 </style>
-                <div class="news-list-vertical reveal" aria-label="????? ?????">
+                <div class="news-list-vertical reveal" aria-label="فهرست اخبار">
                     @foreach($__allNews as $i => $item)
                         @php $__tone = ['tone-a', 'tone-b', 'tone-c'][$i % 3]; @endphp
                         <a class="news-rect {{ $__tone }}" href="{{ $__newsUrl($item) ?: '#' }}">
@@ -217,16 +217,16 @@
                                 @endif
                                 <div class="news-rect-meta">
                                     @if(($item->stat_views ?? 0) > 0)
-                                        <span><svg><use href="#i-eye"/></svg> {{ \App\Support\Number::fa(number_format($item->stat_views)) }} ??????</span>
+                                        <span><svg><use href="#i-eye"/></svg> {{ \App\Support\Number::fa(number_format($item->stat_views)) }} بازدید</span>
                                     @endif
-                                    <span class="news-rect-more">?????? ??? <svg><use href="#i-arrow"/></svg></span>
+                                    <span class="news-rect-more">مشاهده خبر <svg><use href="#i-arrow"/></svg></span>
                                 </div>
                             </div>
                         </a>
                     @endforeach
                 </div>
             @else
-                <div class="empty-note reveal">???? ???? ????? ???? ???.</div>
+                <div class="empty-note reveal">هنوز خبری منتشر نشده است.</div>
             @endif
 
         {{-- ══════════ بخش‌ها ══════════ --}}
