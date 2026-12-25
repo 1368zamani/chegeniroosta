@@ -132,6 +132,7 @@ class AdminSectionNewsController extends Controller
         }
 
         $data = $request->validate([
+            'section_id'     => 'required|exists:sections,id',
             'title'          => 'required|string|max:255',
             'excerpt'        => 'nullable|string|max:500',
             'content'        => 'required|string',
@@ -143,7 +144,14 @@ class AdminSectionNewsController extends Controller
             'is_published'   => 'nullable|boolean',
         ], [
             'published_date.required' => 'تاریخ انتشار خبر را وارد کنید.',
+            'section_id.required'     => 'بخش مربوطه را انتخاب کنید.',
+            'section_id.exists'       => 'بخش انتخاب‌شده معتبر نیست.',
         ]);
+
+        // کاربر باید به بخش فعلی و بخش مقصد دسترسی داشته باشد.
+        if (!auth()->user()->canManageSection($data['section_id'])) {
+            abort(403);
+        }
 
         $data['is_pinned'] = $request->boolean('is_pinned');
         $data['is_published'] = $request->boolean('is_published');

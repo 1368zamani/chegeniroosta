@@ -12,8 +12,13 @@
     <div class="card">
 
         <div class="field">
-            <label>بخش</label>
-            <input type="text" value="{{ $news->section->name }}" disabled style="background:#fff7e9; cursor:not-allowed;">
+            <label>بخش مربوطه *</label>
+            <select name="section_id" required>
+                @foreach($sections as $s)
+                    <option value="{{ $s->id }}" {{ (string) old('section_id', $news->section_id) === (string) $s->id ? 'selected' : '' }}>{{ $s->name }}{{ !$s->is_active ? ' (غیرفعال)' : '' }}</option>
+                @endforeach
+            </select>
+            <div class="hint">با تغییر بخش، خبر به بخش انتخاب‌شده منتقل می‌شود.</div>
         </div>
 
         <div class="field">
