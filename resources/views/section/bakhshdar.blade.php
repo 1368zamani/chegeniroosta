@@ -8,13 +8,14 @@
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرفی بخشدار {{ $section->name }}</title>
-    <meta name="robots" content="index, follow">
-    <meta name="description" content="معرفی بخشدار {{ $section->name }}، سوابق و راههای ارتباطی با بخشداری بخش در پرتال چگنی.">
-    <meta property="og:site_name" content="بخشداری {{ $section->name }}">
+    @php $__bakhshdarHasContent = filled($section->bakhshdar_name) || filled($section->bakhshdar_bio); @endphp
+    <title>معرفی بخشدار بخش {{ $section->name }} چگنی | پایگاه اطلاع‌رسانی چگنی</title>
+    <meta name="robots" content="{{ $__bakhshdarHasContent ? 'index, follow' : 'noindex, follow' }}">
+    <meta name="description" content="معرفی بخشدار بخش {{ $section->name }} چگنی؛ نام، سوابق، تحصیلات و راه‌های ارتباطی با بخشداری بخش {{ $section->name }} در شهرستان چگنی، استان لرستان.">
+    <meta property="og:site_name" content="بخشداری {{ $section->name }} چگنی">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="معرفی بخشدار {{ $section->name }}">
-    <meta property="og:description" content="معرفی بخشدار {{ $section->name }}، سوابق و راههای ارتباطی با بخشداری بخش در پرتال چگنی.">
+    <meta property="og:title" content="معرفی بخشدار بخش {{ $section->name }} چگنی">
+    <meta property="og:description" content="معرفی بخشدار بخش {{ $section->name }} چگنی؛ نام، سوابق، تحصیلات و راه‌های ارتباطی با بخشداری بخش {{ $section->name }} در شهرستان چگنی، استان لرستان.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -30,7 +31,7 @@
         .profile-top { display: flex; gap: 30px; padding: 35px; background: linear-gradient(135deg, #E9FFF7, #F0FFF7); align-items: center; flex-wrap: wrap; }
         .profile-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid white; box-shadow: 0 8px 25px rgba(21,101,192,0.25); flex-shrink: 0; }
         .profile-photo-placeholder { width: 180px; height: 180px; border-radius: 50%; background: #C5E8D9; display: flex; align-items: center; justify-content: center; font-size: 60px; color: #8CA396; border: 5px solid white; flex-shrink: 0; }
-        .profile-info h2 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
+        .profile-info h1 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
         .profile-info .role { color: #4F6A5E; font-size: 15px; margin-bottom: 12px; }
         .profile-info .contact { font-size: 14px; color: #4F6A5E; line-height: 2; }
         .profile-info .contact a { color: #00A872; text-decoration: none; direction: ltr; display: inline-block; }
@@ -45,7 +46,7 @@
         @media (max-width: 700px) {
             .profile-top { flex-direction: column; text-align: center; padding: 25px; }
             .profile-photo, .profile-photo-placeholder { width: 140px; height: 140px; }
-            .profile-info h2 { font-size: 22px; }
+            .profile-info h1 { font-size: 22px; }
             .profile-body { padding: 25px; }
         }
     
@@ -177,7 +178,7 @@ a[href^="tel:"] {
             @endif
 
             <div class="profile-info">
-                <h2>{{ $section->bakhshdar_name ?? 'در حال تکمیل' }}</h2>
+                <h1>{{ $section->bakhshdar_name ?? 'در حال تکمیل' }}</h1>
                 <div class="role">
                     بخشدار {{ $section->name }}
                     @if($section->county) — شهرستان {{ $section->county }} @endif

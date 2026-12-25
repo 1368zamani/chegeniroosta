@@ -28,12 +28,18 @@ class IdentifySection
             return $next($request);
         }
 
-        $section = Section::where('subdomain', $subdomain)
-            ->where('is_active', true)
-            ->first();
+        $section = Section::where('subdomain', $subdomain)->first();
 
         if (!$section) {
             return $next($request);
+        }
+
+        // زیردامنهٔ بخش‌های غیرفعال نباید نسخهٔ تکراری صفحهٔ اصلی را index کند.
+        if (!$section->is_active) {
+            if (in_array($request->method(), ['GET', 'HEAD'], true)) {
+                return redirect()->to($request->getScheme() . '://' . $baseDomain . '/', 301);
+            }
+            abort(404);
         }
 
         app()->instance('currentSection', $section);

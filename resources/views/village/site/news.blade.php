@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اخبار {{ $village->name }} | پایگاه اطلاع‌رسانی</title>
-    <meta name="description" content="آخرین اخبار و اطلاعیههای روستای {{ $village->name }}، اعلامیههای دهیاری و رویدادهای محلی در پرتال چگنی.">
-    <meta name="robots" content="index, follow">
-    <meta property="og:site_name" content="دهیاری روستای {{ $village->name }}">
+    <title>اخبار و اطلاعیه‌های روستای {{ $village->name }} چگنی | پایگاه اطلاع‌رسانی چگنی</title>
+    <meta name="description" content="آخرین اخبار، اطلاعیه‌ها و اعلامیه‌های دهیاری روستای {{ $village->name }} چگنی در شهرستان چگنی، استان لرستان.">
+    <meta name="robots" content="{{ $news->count() > 0 ? 'index, follow' : 'noindex, follow' }}">
+    <meta property="og:site_name" content="دهیاری روستای {{ $village->name }} چگنی">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="اخبار روستای {{ $village->name }}">
-    <meta property="og:description" content="آخرین اخبار و اطلاعیههای روستای {{ $village->name }}، اعلامیههای دهیاری و رویدادهای محلی در پرتال چگنی.">
+    <meta property="og:title" content="اخبار و اطلاعیه‌های روستای {{ $village->name }} چگنی">
+    <meta property="og:description" content="آخرین اخبار، اطلاعیه‌ها و اعلامیه‌های دهیاری روستای {{ $village->name }} چگنی در شهرستان چگنی، استان لرستان.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
     <style>

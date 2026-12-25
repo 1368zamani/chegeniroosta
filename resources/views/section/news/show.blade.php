@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $news->title }} | {{ $section->name }}</title>
+    <title>{{ $news->title }} | اخبار {{ $section->name }}، چگنی ({{ jalali($news->published_at ?? $news->created_at) }})</title>
     <meta name="description" content="{{ $news->excerpt ?: Illuminate\Support\Str::limit(strip_tags($news->content), 150) }}">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="{{ $news->title }}">

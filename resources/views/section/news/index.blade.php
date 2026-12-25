@@ -7,13 +7,13 @@
     <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اخبار و اطلاعیه‌ها | {{ $section->name }}</title>
-    <meta name="description" content="آخرین اخبار و اطلاعیه‌های بخش {{ $section->name }}">
-    <meta name="robots" content="index, follow">
+    <title>اخبار بخش {{ $section->name }} | اخبار چگنی</title>
+    <meta name="description" content="آخرین اخبار و اطلاعیه‌های بخش {{ $section->name }}، شهرستان چگنی، استان لرستان؛ اخبار بخشداری، دهیاری‌ها و روستاهای بخش.">
+    <meta name="robots" content="{{ $news->count() > 0 ? 'index, follow' : 'noindex, follow' }}">
     <meta property="og:site_name" content="بخشداری {{ $section->name }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="اخبار بخش {{ $section->name }}">
-    <meta property="og:description" content="آخرین اخبار و اطلاعیههای بخش {{ $section->name }}">
+    <meta property="og:title" content="اخبار بخش {{ $section->name }} | اخبار چگنی">
+    <meta property="og:description" content="آخرین اخبار و اطلاعیه‌های بخش {{ $section->name }}، شهرستان چگنی، استان لرستان؛ اخبار بخشداری، دهیاری‌ها و روستاهای بخش.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#0E2A1F">

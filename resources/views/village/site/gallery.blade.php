@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'گالری تصاویر ' . $village->name)
+@section('title', 'گالری تصاویر روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'گالری تصاویر روستای ' . $village->name . ' چگنی؛ تصاویری از طبیعت، مناظر، مراسم‌ها و زندگی مردم روستا در شهرستان چگنی، استان لرستان.')
+@section('seo_robots', $images->isEmpty() ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

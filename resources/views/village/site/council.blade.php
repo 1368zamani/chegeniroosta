@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'شورای اسلامی ' . $village->name)
+@section('title', 'شورای اسلامی روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'اعضای شورای اسلامی و ترکیب شورای روستای ' . $village->name . ' چگنی، شهرستان چگنی، استان لرستان؛ نام اعضا، سمت و راه‌های ارتباطی.')
+@section('seo_robots', $members->isEmpty() ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

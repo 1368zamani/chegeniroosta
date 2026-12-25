@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'امکانات ' . $village->name)
+@section('title', 'امکانات و زیرساخت‌های روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'امکانات، خدمات و زیرساخت‌های روستای ' . $village->name . ' چگنی؛ آموزش، بهداشت، آب، برق، گاز، راه و ارتباطات روستا در شهرستان چگنی.')
+@section('seo_robots', $facilities->isEmpty() ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

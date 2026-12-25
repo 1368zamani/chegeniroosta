@@ -17,7 +17,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پایگاه اطلاعرسانی روستای {{ $village->name }}</title>
+    <title>روستای {{ $village->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای چگنی</title>
     <meta name="description" content="{{ $__villageMeta }}">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#00A872">
@@ -32,12 +32,12 @@
     {{-- Open Graph --}}
     <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta property="og:title" content="روستای {{ $village->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای چگنی">
     <meta property="og:description" content="{{ $village->description ? \Illuminate\Support\Str::limit(strip_tags($village->description), 160) : 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
     <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="پایگاه اطلاعرسانی روستای {{ $village->name }}">
+    <meta name="twitter:title" content="روستای {{ $village->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای چگنی">
     <meta name="twitter:description" content="{{ $village->description ? \Illuminate\Support\Str::limit(strip_tags($village->description), 160) : 'پایگاه اطلاعرسانی روستای ' . $village->name }}">
     <meta name="twitter:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
 </head>

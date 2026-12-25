@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پایگاه اطلاعرسانی بخش {{ $section->name }}</title>
-    <meta name="description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 155) : 'پایگاه اطلاع‌رسانی بخش ' . $section->name . ' شهرستان چگنی' }}">
+    <title>بخش {{ $section->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای بخش {{ $section->name }}</title>
+    <meta name="description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 155) : 'پایگاه اطلاع‌رسانی بخش ' . $section->name . ' شهرستان چگنی؛ اخبار بخش، معرفی روستاهای بخش ' . $section->name . '، دهیاری‌ها و خدمات روستایی در استان لرستان.' }}">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#00A872">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -16,13 +16,13 @@
     {{-- Open Graph --}}
     <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="پایگاه اطلاعرسانی بخش {{ $section->name }}">
-    <meta property="og:description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 160) : 'پایگاه اطلاعرسانی بخش ' . $section->name . ' شهرستان چگنی' }}">
+    <meta property="og:title" content="بخش {{ $section->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای بخش {{ $section->name }}">
+    <meta property="og:description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 160) : 'پایگاه اطلاع‌رسانی بخش ' . $section->name . ' شهرستان چگنی؛ اخبار بخش و معرفی روستاهای بخش ' . $section->name . '، دهیاری‌ها و خدمات روستایی.' }}">
     <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="پایگاه اطلاعرسانی بخش {{ $section->name }}">
-    <meta name="twitter:description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 160) : 'پایگاه اطلاعرسانی بخش ' . $section->name . ' شهرستان چگنی' }}">
+    <meta name="twitter:title" content="بخش {{ $section->name }} چگنی | پایگاه اطلاع‌رسانی روستاهای بخش {{ $section->name }}">
+    <meta name="twitter:description" content="{{ $section->description ? \Illuminate\Support\Str::limit(strip_tags($section->description), 160) : 'پایگاه اطلاع‌رسانی بخش ' . $section->name . ' شهرستان چگنی؛ اخبار بخش و معرفی روستاهای بخش ' . $section->name . '، دهیاری‌ها و خدمات روستایی.' }}">
     <meta name="twitter:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
 </head>
 <body class="v3-body">

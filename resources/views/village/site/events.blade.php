@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'رویدادهای ' . $village->name)
+@section('title', 'رویدادهای روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'رویدادها، برنامه‌ها و مراسم‌های پیش‌رو و گذشته روستای ' . $village->name . ' چگنی در شهرستان چگنی، استان لرستان.')
+@section('seo_robots', ($upcoming->isEmpty() && $past->isEmpty()) ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

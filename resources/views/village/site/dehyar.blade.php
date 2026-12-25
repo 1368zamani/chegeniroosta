@@ -3,13 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>معرفی دهیار {{ $village->name }}</title>
-<meta name="description" content="معرفی دهیار روستای {{ $village->name }}، سوابق، تحصیلات و راههای ارتباطی با دفتر دهیاری در پرتال چگنی.">
-<meta name="robots" content="index, follow">
-<meta property="og:site_name" content="دهیاری روستای {{ $village->name }}">
+@php
+    $__dehyarHasContent = filled($village->dehyar_name) || filled($village->dehyar_photo) || filled($village->dehyar_phone) || filled($village->dehyar_bio);
+    $__dehyarSection = is_string($village->section) ? $village->section : optional($village->section)->name;
+    $__dehyarIntro = 'روستای ' . $village->name . ' در ' . ($__dehyarSection ? $__dehyarSection . ' ' : '') . 'شهرستان ' . ($village->county ?: 'چگنی') . '، استان ' . ($village->province ?: 'لرستان') . ' واقع شده است.';
+@endphp
+<title>معرفی دهیار روستای {{ $village->name }} چگنی</title>
+<meta name="description" content="معرفی دهیار روستای {{ $village->name }} چگنی؛ نام، سوابق، تحصیلات و راه‌های ارتباطی با دفتر دهیاری در شهرستان چگنی، استان لرستان.">
+<meta name="robots" content="{{ $__dehyarHasContent ? 'index, follow' : 'noindex, follow' }}">
+<meta property="og:site_name" content="دهیاری روستای {{ $village->name }} چگنی">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="معرفی دهیار {{ $village->name }}">
-<meta property="og:description" content="معرفی دهیار روستای {{ $village->name }}، سوابق، تحصیلات و راههای ارتباطی با دفتر دهیاری در پرتال چگنی.">
+<meta property="og:title" content="معرفی دهیار روستای {{ $village->name }} چگنی">
+<meta property="og:description" content="معرفی دهیار روستای {{ $village->name }} چگنی؛ نام، سوابق، تحصیلات و راه‌های ارتباطی با دفتر دهیاری در شهرستان چگنی، استان لرستان.">
 <meta property="og:url" content="{{ url()->current() }}">
 <meta name="twitter:card" content="summary">
 <style>
@@ -48,7 +53,7 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
     background: #C5E8D9; display: flex; align-items: center; justify-content: center;
     font-size: 72px; color: #8CA396; border: 6px solid white; flex-shrink: 0;
 }
-.profile-info h2 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
+.profile-info h1 { margin: 0 0 8px; color: #00A872; font-size: 26px; }
 .profile-info .role { color: #4F6A5E; font-size: 15px; margin-bottom: 12px; }
 .profile-info .contact { font-size: 14px; color: #4F6A5E; line-height: 2; }
 .profile-info .contact a { color: #00A872; text-decoration: none; direction: ltr; display: inline-block; }
@@ -67,7 +72,7 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
     .profile-photo, .profile-photo-placeholder { width: 180px; height: 180px; }
     .profile-photo-placeholder { font-size: 56px; }
     .profile-photo-zoom { width: 32px; height: 32px; font-size: 15px; bottom: 5px; left: 5px; }
-    .profile-info h2 { font-size: 22px; }
+    .profile-info h1 { font-size: 22px; }
     .profile-body { padding: 25px; }
 }
 </style>
@@ -95,7 +100,7 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
             @endif
 
             <div class="profile-info">
-                <h2>{{ $village->dehyar_name ?? 'در حال تکمیل' }}</h2>
+                <h1>{{ $village->dehyar_name ?? 'در حال تکمیل' }}</h1>
                 <div class="role">دهیار روستای {{ $village->name }}</div>
                 <div class="contact">
                     @if($village->dehyar_phone)
@@ -121,6 +126,10 @@ body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; backgroun
         </div>
 
         <div class="profile-body">
+
+            <div class="profile-section">
+                <p>{{ $__dehyarIntro }}@if(filled($village->dehyar_name)) امور دهیاری این روستا بر عهده {{ $village->dehyar_name }} است.@endif</p>
+            </div>
 
             <div class="profile-section">
                 <h3>📝 درباره دهیار</h3>

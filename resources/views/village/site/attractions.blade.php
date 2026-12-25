@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'جاذبه‌های ' . $village->name)
+@section('title', 'جاذبه‌های گردشگری روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'جاذبه‌های گردشگری و دیدنی‌های روستای ' . $village->name . ' چگنی در شهرستان چگنی، استان لرستان؛ طبیعت، آثار تاریخی و نقاط دیدنی روستا.')
+@section('seo_robots', $attractions->isEmpty() ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">

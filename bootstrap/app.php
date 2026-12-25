@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Auto-logout authenticated users after 5 minutes of inactivity.
         $middleware->web(append: [
             \App\Http\Middleware\AutoLogoutInactive::class,
+            \App\Http\Middleware\CanonicalizeVillageSlug::class,
         ]);
 
         $middleware->alias([

@@ -1,14 +1,46 @@
 @extends('village.site._layout')
 
-@section('title', 'درباره ' . $village->name)
+@php
+    $__aboutHasContent = !empty($village->description)
+        || !empty($village->history_text)
+        || !empty($village->naming_story)
+        || !empty($village->bank_account)
+        || !empty($village->bank_iban)
+        || (isset($attractions) && $attractions->count() > 0)
+        || (isset($gallery) && $gallery->count() > 0);
+    $__sectionLabel = is_string($village->section) ? $village->section : optional($village->section)->name;
+    $__aboutAuto = 'روستای ' . $village->name . ' در ' . ($__sectionLabel ? $__sectionLabel . ' ' : '') . 'شهرستان ' . ($village->county ?: 'چگنی') . '، استان ' . ($village->province ?: 'لرستان') . ' واقع شده است.';
+    if ((int) ($village->population ?? 0) > 0) {
+        $__aboutAuto .= ' بر اساس اطلاعات ثبت‌شده، جمعیت این روستا ' . \App\Support\Number::fa(number_format((int) $village->population)) . ' نفر در قالب ' . \App\Support\Number::fa(number_format((int) $village->households)) . ' خانوار است.';
+    }
+    if (!empty($village->dehyar_name)) {
+        $__aboutAuto .= ' امور دهیاری روستا بر عهده ' . $village->dehyar_name . ' است.';
+    }
+@endphp
+
+@section('title', 'درباره روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'معرفی و اطلاعات کلی روستای ' . $village->name . ' چگنی در شهرستان چگنی، استان لرستان؛ جمعیت، خانوار، دهستان، جاذبه‌ها و تصاویر روستا.')
+@section('seo_robots', $__aboutHasContent ? 'index, follow' : 'noindex, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
     
 
-    @if(!empty($village->description))
     <div class="bg-white rounded-lg shadow p-6 mb-6">
-        <p class="leading-relaxed text-gray-700">{{ $village->description }}</p>
+        <p class="leading-relaxed text-gray-700">{{ !empty($village->description) ? $village->description : $__aboutAuto }}</p>
+    </div>
+
+    @if(!empty($village->history_text))
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-xl font-bold mb-4">تاریخچه روستای {{ $village->name }}</h2>
+        <p class="leading-relaxed text-gray-700">{{ $village->history_text }}</p>
+    </div>
+    @endif
+
+    @if(!empty($village->naming_story))
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-xl font-bold mb-4">وجه تسمیه و علت نام‌گذاری</h2>
+        <p class="leading-relaxed text-gray-700">{{ $village->naming_story }}</p>
     </div>
     @endif
 
@@ -18,7 +50,7 @@
             <dl class="space-y-3">
                 <div class="flex justify-between border-b pb-2">
                     <dt class="text-gray-600">بخش</dt>
-                    <dd class="font-semibold">{{ optional($village->section)->name ?? '-' }}</dd>
+                    <dd class="font-semibold">{{ $__sectionLabel ?: '-' }}</dd>
                 </div>
                 <div class="flex justify-between border-b pb-2">
                     <dt class="text-gray-600">دهستان</dt>
@@ -26,15 +58,15 @@
                 </div>
                 <div class="flex justify-between border-b pb-2">
                     <dt class="text-gray-600">جمعیت</dt>
-                    <dd class="font-semibold">{{ number_format($village->population ?? 0) }} نفر</dd>
+                    <dd class="font-semibold">{{ number_format((int) ($village->population ?? 0)) }} نفر</dd>
                 </div>
                 <div class="flex justify-between border-b pb-2">
                     <dt class="text-gray-600">تعداد خانوار</dt>
-                    <dd class="font-semibold">{{ number_format($village->households ?? 0) }}</dd>
+                    <dd class="font-semibold">{{ number_format((int) ($village->households ?? 0)) }}</dd>
                 </div>
                 <div class="flex justify-between border-b pb-2">
-                    <dt class="text-gray-600">کد آماری</dt>
-                    <dd class="font-semibold">{{ $village->code ?? '-' }}</dd>
+                    <dt class="text-gray-600">شهرستان</dt>
+                    <dd class="font-semibold">{{ $village->county ?: 'چگنی' }}</dd>
                 </div>
             </dl>
         </div>
@@ -98,11 +130,11 @@
             <div class="bg-white rounded-lg shadow overflow-hidden">
                 @if(!empty($attr->image))
                 <img src="{{ asset('storage/' . $attr->image) }}"
-                     alt="{{ $attr->title ?? '' }}"
+                     alt="{{ $attr->name ?? $attr->title ?? '' }}"
                      class="w-full h-40 object-cover">
                 @endif
                 <div class="p-4">
-                    <h3 class="font-bold mb-2">{{ $attr->title ?? '-' }}</h3>
+                    <h3 class="font-bold mb-2">{{ $attr->name ?? $attr->title ?? '-' }}</h3>
                     @if(!empty($attr->description))
                     <p class="text-sm text-gray-700 leading-relaxed">{{ \Illuminate\Support\Str::limit($attr->description, 120) }}</p>
                     @endif

@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $news->title }} | {{ $village->name }}</title>
-    <meta name="description" content="{{ $news->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($news->body), 150) }}">
+    <title>{{ $news->title }} | اخبار روستای {{ $village->name }} چگنی</title>
+    <meta name="description" content="{{ $news->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($news->body), 150) }}">
+    <meta name="robots" content="index, follow">
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; background: #F0FFF7; color: #0E2A1F; }

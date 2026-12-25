@@ -1,5 +1,7 @@
 @extends('village.site._layout')
-@section('title', 'پروژه‌های ' . $village->name)
+@section('title', 'پروژه‌های عمرانی روستای ' . $village->name . ' چگنی')
+@section('seo_description', 'پروژه‌های عمرانی و در حال اجرای روستای ' . $village->name . ' چگنی؛ وضعیت اجرا، بودجه و پیشرفت پروژه‌های روستا در شهرستان چگنی، استان لرستان.')
+@section('seo_robots', $projects->isEmpty() ? 'noindex, follow' : 'index, follow')
 
 @section('content')
 <div class="container mx-auto px-4 py-8">
@@ -26,8 +28,17 @@
         <p class="text-gray-700 leading-relaxed mb-3">{{ $project->description }}</p>
         @endif
         <div class="flex gap-4 text-sm text-gray-600">
-            @if($project->budget ?? false)
-            <span>💰 بودجه: {{ number_format($project->budget) }} ریال</span>
+            @php
+                $__budgetRaw = trim((string) ($project->budget ?? ''));
+                $__budgetNorm = str_replace(
+                    ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', ','],
+                    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ''],
+                    $__budgetRaw
+                );
+                $__budgetNum = ($__budgetRaw !== '' && is_numeric($__budgetNorm)) ? (float) $__budgetNorm : null;
+            @endphp
+            @if($__budgetRaw !== '')
+            <span>💰 بودجه: {{ $__budgetNum !== null ? number_format($__budgetNum) : $__budgetRaw }} ریال</span>
             @endif
             @if($project->progress ?? false)
             <span>📊 پیشرفت: {{ $project->progress }}%</span>

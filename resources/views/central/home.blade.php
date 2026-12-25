@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>چگنی روستا | پایگاه اطلاعرسانی بخش‌های شهرستان چگنی</title>
-    <meta name="description" content="سامانه رسمی معرفی و اطلاع‌رسانی بخش‌های شهرستان چگنی، استان لرستان">
+    <title>روستاهای چگنی | پایگاه اطلاع‌رسانی شهرستان چگنی لرستان</title>
+    <meta name="description" content="پایگاه اطلاع‌رسانی روستاهای چگنی و بخش‌های شهرستان چگنی لرستان؛ اخبار چگنی، معرفی روستاها، بخشداری ویسیان، دهیاری‌ها و خدمات روستایی.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#00A872">
 
     <meta property="og:site_name" content="وزارت کشور - استانداری لرستان">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="چگنی روستا | پایگاه اطلاع‌رسانی بخش‌های شهرستان چگنی">
-    <meta property="og:description" content="سامانه رسمی معرفی و اطلاع‌رسانی بخش‌های شهرستان چگنی">
+    <meta property="og:title" content="روستاهای چگنی | پایگاه اطلاع‌رسانی شهرستان چگنی لرستان">
+    <meta property="og:description" content="پایگاه اطلاع‌رسانی روستاهای چگنی و بخش‌های شهرستان چگنی لرستان؛ اخبار چگنی، معرفی روستاها و خدمات روستایی.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ asset('images/logo-gov-lorestan.svg') }}">
     <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
         <section class="hero">
             <div class="hero-copy reveal">
                 <span class="eyebrow"><i></i> سامانهٔ رسمی اطلاع‌رسانی · استان لرستان</span>
-                <h1>به سایت اطلاع‌رسانی <em>چگنی روستا</em> خوش آمدید</h1>
+                <h1>به پایگاه اطلاع‌رسانی <em>روستاهای چگنی</em> خوش آمدید</h1>
                 <p class="lede">چگنی روستا یک پایگاه واحد برای <a href="/all-news">اخبار</a>، خدمات و معرفی روستاهاست. از <a href="/#sections">فهرست بخش‌های شهرستان</a> وارد صفحهٔ بخش موردنظر شوید؛ هر روستا نشانی دائمی دارد.</p>
 
                 <form class="search" role="search" action="{{ route('search.index') }}" method="GET">

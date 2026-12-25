@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مصوبات شورای اسلامی {{ $village->name }}</title>
-<meta name="description" content="مصوبات عمومی شورای اسلامی روستای {{ $village->name }} و صورتجلسات منتشرشده آن در پرتال چگنی.">
-<meta name="robots" content="index, follow">
-<meta property="og:site_name" content="دهیاری روستای {{ $village->name }}">
+<title>مصوبات شورای اسلامی روستای {{ $village->name }} چگنی</title>
+<meta name="description" content="مصوبات و صورت‌جلسات شورای اسلامی روستای {{ $village->name }} چگنی در شهرستان چگنی، استان لرستان.">
+<meta name="robots" content="{{ $resolutions->count() > 0 ? 'index, follow' : 'noindex, follow' }}">
+<meta property="og:site_name" content="دهیاری روستای {{ $village->name }} چگنی">
 <meta property="og:type" content="website">
-<meta property="og:title" content="مصوبات شورای اسلامی {{ $village->name }}">
-<meta property="og:description" content="مصوبات عمومی شورای اسلامی روستای {{ $village->name }} و صورتجلسات منتشرشده آن در پرتال چگنی.">
+<meta property="og:title" content="مصوبات شورای اسلامی روستای {{ $village->name }} چگنی">
+<meta property="og:description" content="مصوبات و صورت‌جلسات شورای اسلامی روستای {{ $village->name }} چگنی در شهرستان چگنی، استان لرستان.">
 <meta property="og:url" content="{{ url()->current() }}">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="{{ url()->current() }}">
