@@ -18,6 +18,10 @@ class PublicSectionTariffController extends Controller
 
         $section = $this->resolveSection($request);
 
+        if (!($section->show_tariffs ?? true)) {
+            abort(404);
+        }
+
         $villages = Village::where('section_id', $section->id)
             ->where('is_active', true)
             ->orderBy('name')

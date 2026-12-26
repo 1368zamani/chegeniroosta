@@ -376,6 +376,7 @@
             </section>
         @endif
 
+        @if($section->show_tariffs ?? true)
         {{-- ══════════ ورود کارشناسان ══════════ --}}
         <section class="block reveal">
             <div class="sh-expert">
@@ -386,6 +387,7 @@
                 <a class="sh-expert-btn" href="{{ route('expert.login') }}">ورود کارشناسان <svg><use href="#i-arrow"/></svg></a>
             </div>
         </section>
+        @endif
 
     </div>
 </main>

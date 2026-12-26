@@ -37,6 +37,12 @@ class Section extends Model
         'bakhshdar_email',
         'bakhshdar_education',
         'bakhshdar_experience',
+        'show_tariffs',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'show_tariffs' => 'boolean',
     ];
 
     public function villages(): HasMany

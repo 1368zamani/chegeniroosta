@@ -55,6 +55,7 @@ class AdminSectionController extends Controller
             'phone'             => 'nullable|string|max:50',
             'email'             => 'nullable|email|max:100',
             'is_active'         => 'nullable|boolean',
+            'show_tariffs'      => 'nullable|boolean',
             'bakhshdar_name'    => 'nullable|string|max:255',
             'bakhshdar_bio'     => 'nullable|string',
             'bakhshdar_phone'   => 'nullable|string|max:50',
@@ -65,6 +66,7 @@ class AdminSectionController extends Controller
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
+        $data['show_tariffs'] = $request->boolean('show_tariffs');
         $section->update($data);
 
         return redirect()->route('admin.sections.edit', $section->id)
