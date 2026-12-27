@@ -276,9 +276,9 @@
                             <form method="POST" action="{{ route('admin.villages.toggle', $village->id) }}" style="display:inline;">
                                 @csrf
                                 @if($village->is_active)
-                                    <button type="submit" class="btn-toggle btn-toggle-off" onclick="return confirm('روستای «{{ $village->name }}» را غیرفعال کنم؟')" title="غیرفعال کردن">🔒</button>
+                                    <button type="submit" class="btn-toggle btn-toggle-off" onclick="return confirm('روستای «{{ $village->name }}» غیرفعال شود؟ (از دسترس خارج می‌شود ولی حذف نمی‌شود)')" title="غیرفعال کردن">🔒 غیرفعال کردن</button>
                                 @else
-                                    <button type="submit" class="btn-toggle btn-toggle-on" title="فعال کردن">🔓</button>
+                                    <button type="submit" class="btn-toggle btn-toggle-on" onclick="return confirm('روستای «{{ $village->name }}» فعال شود؟')" title="فعال کردن">🔓 فعال کردن</button>
                                 @endif
                             </form>
                             @endif
