@@ -272,7 +272,7 @@
                             <a href="{{ route('admin.villages.edit', $village->id) }}" class="btn btn-primary" title="ویرایش">✏️ ویرایش</a>
                             <a href="{{ route('admin.village.images.index', $village->id) }}" class="btn" style="background:#7b1fa2; color:white;" title="گالری">🖼 گالری</a>
                             <a href="{{ route('admin.village.news.index', $village->id) }}" class="btn btn-warning" title="اخبار">📰 اخبار</a>
-                            @if(auth()->user()->isSuperAdmin())
+                            @if(auth()->user()->canManageVillage($village))
                             <form method="POST" action="{{ route('admin.villages.toggle', $village->id) }}" style="display:inline;">
                                 @csrf
                                 @if($village->is_active)
