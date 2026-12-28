@@ -119,6 +119,16 @@ body { margin:0; font-family: Tahoma, Arial, sans-serif; background:#fff7e9; col
         </div>
     </form>
 
+    <div class="card" style="border:1px solid #f3c7c7;">
+        <h3 style="color:#b3261e;">🗑 حذف درخواست</h3>
+        <p style="font-size:13px;color:#7a5a5a;margin-bottom:14px;">این کار درخواست را برای همیشه حذف می‌کند و قابل بازگشت نیست.</p>
+        <form method="POST" action="{{ route('admin.sections.requests.destroy', [$section->id, $request->id]) }}" onsubmit="return confirm('درخواست «{{ $request->tracking_code }}» حذف شود؟ این عمل قابل بازگشت نیست.');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" style="padding:12px 24px;background:#b3261e;color:white;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;">🗑 حذف این درخواست</button>
+        </form>
+    </div>
+
 </div>
 
 </body>

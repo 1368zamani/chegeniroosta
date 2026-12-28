@@ -158,6 +158,34 @@ class AdminSectionRequestController extends Controller
         return view('admin.sections.requests.show-village', compact('section', 'request'));
     }
 
+    public function destroy($sectionId, $id)
+    {
+        $section = $this->authorizeSection($sectionId);
+        $sectionRequest = SectionRequest::where('section_id', $section->id)->findOrFail($id);
+
+        $code = $sectionRequest->tracking_code;
+        $sectionRequest->delete();
+
+        return redirect()
+            ->route('admin.sections.requests.index', $section->id)
+            ->with('success', "درخواست «{$code}» حذف شد.");
+    }
+
+    public function destroyVillageRequest($sectionId, $requestId)
+    {
+        $section = $this->authorizeSection($sectionId);
+
+        $villageIds = \App\Models\Village::where('section_id', $section->id)->pluck('id');
+        $requestModel = \App\Models\VillageRequest::whereIn('village_id', $villageIds)->findOrFail($requestId);
+
+        $code = $requestModel->tracking_code;
+        $requestModel->delete();
+
+        return redirect()
+            ->route('admin.sections.all-requests', $section->id)
+            ->with('success', "درخواست روستایی «{$code}» حذف شد.");
+    }
+
     private function authorizeSection($sectionId): Section
     {
         $section = Section::findOrFail($sectionId);

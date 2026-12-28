@@ -82,6 +82,10 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         ->name('admin.sections.requests.show');
     Route::put('sections/{id}/requests/{requestId}', [\App\Http\Controllers\AdminSectionRequestController::class, 'update'])
         ->name('admin.sections.requests.update');
+    Route::delete('sections/{id}/requests/{requestId}', [\App\Http\Controllers\AdminSectionRequestController::class, 'destroy'])
+        ->name('admin.sections.requests.destroy');
+    Route::delete('sections/{id}/all-requests/{requestId}', [\App\Http\Controllers\AdminSectionRequestController::class, 'destroyVillageRequest'])
+        ->name('admin.sections.all-requests.destroy');
 
     // فعال/غیرفعال کردن بخش و روستا (سوپرادمین)
     Route::post('sections/{id}/toggle', [\App\Http\Controllers\AdminSectionController::class, 'toggleActive'])->name('admin.sections.toggle');

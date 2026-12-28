@@ -116,8 +116,13 @@ tr:hover { background: #fffdf9; }
                             <span class="badge" style="background:{{ $b['bg'] }};color:{{ $b['color'] }};">{{ $b['label'] }}</span>
                         </td>
                         <td style="font-size:12px;color:#5a4a3c;">{{ jalali($req->created_at, 'Y/m/d H:i') }}</td>
-                        <td>
+                        <td style="white-space:nowrap;">
                             <a href="{{ route('admin.sections.requests.show', [$section->id, $req->id]) }}" class="btn">مشاهده و پاسخ</a>
+                            <form method="POST" action="{{ route('admin.sections.requests.destroy', [$section->id, $req->id]) }}" style="display:inline;" onsubmit="return confirm('درخواست «{{ $req->tracking_code }}» حذف شود؟');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" style="padding:6px 10px;background:#b3261e;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit;">حذف</button>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
