@@ -243,10 +243,8 @@
             <div class="card-header">✦ نوار دولت وفاق ملی</div>
             <div class="card-body">
 
-                <div class="field">
-                    <label>متن نوار</label>
-                    <input type="text" name="banner_text" value="{{ old('banner_text', $settings['banner_text']) }}">
-                    <div class="hint">این متن زیر منوی ناوبری نمایش داده می‌شود.</div>
+                <div class="hint" style="margin-bottom:14px; color:#5a4a3c;">
+                    این متن زیر منوی ناوبری نمایش داده می‌شود (دو بخش طلایی).
                 </div>
 
                 <div class="field">

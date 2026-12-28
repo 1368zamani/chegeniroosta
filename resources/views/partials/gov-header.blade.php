@@ -77,10 +77,11 @@
         }
     }
 
-    $brandName = 'چگنی';
-    $brandSub = 'شهرستان چگنی · لرستان';
+    $brandName = setting('header_title', 'چگنی');
+    $brandSub = setting('header_subtitle', 'شهرستان چگنی · لرستان');
     $brandUrl = request()->getScheme() . '://' . config('app.base_domain');
     $brandLetter = 'چ';
+    $__hdrEmblem = \App\Models\SiteSetting::emblemUrl();
 
     if ($__hdrIsVillage && $__hdrVillageSlug) {
         $brandUrl = $homeUrl;
@@ -154,7 +155,7 @@
 <div class="v3h-pill-wrap">
     <div class="v3h-pill" id="navPill">
         <a class="v3h-brand" href="{{ $brandUrl }}">
-            <span class="v3h-brand-mark"><img src="{{ asset('images/logo-gov-lorestan.svg') }}" alt="وزارت کشور - استانداری لرستان"></span>
+            <span class="v3h-brand-mark"><img src="{{ $__hdrEmblem ?: asset('images/logo-gov-lorestan.svg') }}" alt="{{ $brandName }}"></span>
             <span class="v3h-brand-txt">
                 <b>{{ $brandName }}</b>
                 <small>{{ $brandSub }}</small>
@@ -261,12 +262,24 @@
 </div>
 
 {{-- ══════════ نوار دولت وفاق ملی ══════════ --}}
+@php
+    $__bannerText = trim((string) setting('banner_text', 'دولت چهاردهم، دولت وفاق ملی'));
+    $__bannerH1 = trim((string) setting('banner_highlight_1', 'دولت چهاردهم'));
+    $__bannerH2 = trim((string) setting('banner_highlight_2', 'دولت وفاق ملی'));
+@endphp
+@if($__bannerText !== '' || $__bannerH1 !== '' || $__bannerH2 !== '')
 <div class="v3h-consensus">
     <div class="v3h-wrap v3h-consensus-inner">
-        <span>{{ setting('banner_highlight_1', 'دولت چهاردهم') }}</span>،
-        <span>{{ setting('banner_highlight_2', 'دولت وفاق ملی') }}</span>
+        @if($__bannerH1 !== '' || $__bannerH2 !== '')
+            @if($__bannerH1 !== '')<span>{{ $__bannerH1 }}</span>@endif
+            @if($__bannerH1 !== '' && $__bannerH2 !== '')، @endif
+            @if($__bannerH2 !== '')<span>{{ $__bannerH2 }}</span>@endif
+        @else
+            <span>{{ $__bannerText }}</span>
+        @endif
     </div>
 </div>
+@endif
 
 <style>
     /* ═══ فونت‌های خودمیزبان (یک‌بار در هر صفحه) ═══ */

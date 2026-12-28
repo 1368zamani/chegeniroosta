@@ -74,14 +74,14 @@ class AdminSettingsController extends Controller
 
         // ---- آرم هدر (عکس) ----
         if ($request->hasFile('header_emblem_file')) {
-            $request->validate(['header_emblem_file' => 'image|max:2048']);
+            $request->validate(['header_emblem_file' => 'image|max:5120']);
             $path = $request->file('header_emblem_file')->store('settings', 'public');
             SiteSetting::set('header_emblem', $path, 'header', 'image');
         }
 
         // ---- عکس صفحهٔ اصلی (هیرو) ----
         if ($request->hasFile('hero_image_file')) {
-            $request->validate(['hero_image_file' => 'image|max:2048']);
+            $request->validate(['hero_image_file' => 'image|max:5120']);
             $path = $request->file('hero_image_file')->store('hero', 'public');
             SiteSetting::set('hero_image', $path, 'hero', 'image');
         }

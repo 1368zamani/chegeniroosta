@@ -43,13 +43,24 @@
             <div>
                 <h5>لینک‌های مفید</h5>
                 <ul class="v3f-list">
-                    <li><a href="https://www.moi.ir" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> وزارت کشور</a></li>
-                    <li><a href="https://lorestan.ostan-lr.ir" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> استانداری لرستان</a></li>
-                    <li><a href="http://chegeni.gov.ir/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> فرمانداری چگنی</a></li>
-                    <li><a href="https://tek.mcls.gov.ir" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> تسهیلات اشتغال کشور</a></li>
-                    <li><a href="https://mojavez.ir/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> درگاه ملی مجوزها</a></li>
-                    <li><a href="https://adliran.ir/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> خدمات الکترونیک قضایی</a></li>
-                    <li><a href="https://www.dolat.ir" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> پایگاه اطلاع‌رسانی دولت</a></li>
+                    @foreach(setting('footer_links', [
+                        ['title' => 'وزارت کشور', 'url' => 'https://www.moi.ir'],
+                        ['title' => 'استانداری لرستان', 'url' => 'https://lorestan.ostan-lr.ir'],
+                        ['title' => 'فرمانداری چگنی', 'url' => 'http://chegeni.gov.ir/'],
+                        ['title' => 'تسهیلات اشتغال کشور', 'url' => 'https://tek.mcls.gov.ir'],
+                        ['title' => 'درگاه ملی مجوزها', 'url' => 'https://mojavez.ir/'],
+                        ['title' => 'خدمات الکترونیک قضایی', 'url' => 'https://adliran.ir/'],
+                        ['title' => 'پایگاه اطلاع‌رسانی دولت', 'url' => 'https://www.dolat.ir'],
+                    ]) as $l)
+                        @php
+                            $__lUrl = $l['url'] ?? '#';
+                            $__lTitle = $l['title'] ?? '';
+                            $__lExt = str_starts_with($__lUrl, 'http://') || str_starts_with($__lUrl, 'https://');
+                        @endphp
+                        @if($__lTitle !== '' && $__lUrl !== '')
+                            <li><a href="{{ $__lUrl }}" @if($__lExt) target="_blank" rel="noopener" @endif><svg><use href="#i-{{ $__lExt ? 'ext' : 'arrow' }}"/></svg> {{ $__lTitle }}</a></li>
+                        @endif
+                    @endforeach
                 </ul>
             </div>
 
