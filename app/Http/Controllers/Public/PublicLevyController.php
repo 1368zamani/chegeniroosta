@@ -32,7 +32,14 @@ class PublicLevyController extends Controller
 
     private function village(string $slug): Village
     {
-        return Village::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $village = Village::where('slug', $slug)->where('is_active', true)->firstOrFail();
+
+        $section = $village->section_id ? \App\Models\Section::find($village->section_id) : null;
+        if ($section && !($section->show_tariffs ?? true)) {
+            abort(404);
+        }
+
+        return $village;
     }
 
     private function params(Village $village): ?LevyVillageParam

@@ -7,6 +7,11 @@
     $__slug = $village->slug;
     $__label = $label ?? $village->name;
     $__showHeading = $heading ?? false;
+    $__sectionTariffsEnabled = true;
+    if (!empty($village->section_id)) {
+        $__sec = $village->relationLoaded('sectionObj') ? $village->sectionObj : \App\Models\Section::find($village->section_id);
+        if ($__sec && !($__sec->show_tariffs ?? true)) $__sectionTariffsEnabled = false;
+    }
     $__tabs = [
         ['label' => 'خانه', 'url' => route('public.village.show', $__slug), 'on' => false],
         ['label' => 'اخبار', 'url' => route('village.site.news', $__slug), 'on' => request()->routeIs('village.site.news*')],
@@ -18,10 +23,12 @@
         ['label' => 'مصوبات', 'url' => route('village.site.resolutions', $__slug), 'on' => request()->routeIs('village.site.resolutions')],
         ['label' => 'محصولات', 'url' => route('village.site.products', $__slug), 'on' => request()->routeIs('village.site.products*')],
         ['label' => 'فایل‌ها', 'url' => route('village.site.downloads', $__slug), 'on' => request()->routeIs('village.site.downloads')],
-        ['label' => 'عوارض', 'url' => route('village.tariff.index', $__slug), 'on' => request()->routeIs('village.tariff.*')],
-        ['label' => 'عوارض پسماند', 'url' => route('village.tariff.index', $__slug) . '#waste', 'on' => false],
-        ['label' => 'ثبت درخواست', 'url' => route('village.site.request.create', $__slug), 'on' => request()->routeIs('village.site.request.*')],
     ];
+    if ($__sectionTariffsEnabled) {
+        $__tabs[] = ['label' => 'عوارض', 'url' => route('village.tariff.index', $__slug), 'on' => request()->routeIs('village.tariff.*')];
+        $__tabs[] = ['label' => 'عوارض پسماند', 'url' => route('village.tariff.index', $__slug) . '#waste', 'on' => false];
+    }
+    $__tabs[] = ['label' => 'ثبت درخواست', 'url' => route('village.site.request.create', $__slug), 'on' => request()->routeIs('village.site.request.*')];
 @endphp
 <div class="v3i-crumbs">
     <div class="crumbs">

@@ -593,6 +593,14 @@
                 <div class="vg-req-actions">
                     <a class="vg-btn-primary" href="{{ route('village.site.request.create', $village->slug) }}"><svg><use href="#i-send"/></svg> ثبت درخواست</a>
                     <a class="vg-btn-ghost" href="{{ route('village.site.request.track', $village->slug) }}"><svg><use href="#i-search"/></svg> پیگیری</a>
+                    @php
+                        $__vShowTariffs = true;
+                        if (!empty($village->section_id)) {
+                            $__vSec = \App\Models\Section::find($village->section_id);
+                            if ($__vSec && !($__vSec->show_tariffs ?? true)) $__vShowTariffs = false;
+                        }
+                    @endphp
+                    @if($__vShowTariffs)
                     <div class="vg-tariff" id="vTariffDropdown">
                         <button type="button" class="vg-btn-ghost vg-btn-tariff">
                             <span><svg><use href="#i-doc"/></svg> تعرفهٔ عوارض</span>
@@ -608,6 +616,7 @@
                             </a>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </section>

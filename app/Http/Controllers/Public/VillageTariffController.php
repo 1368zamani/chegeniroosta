@@ -24,6 +24,11 @@ class VillageTariffController extends Controller
     {
         $village = Village::where('slug', $slug)->where('is_active', true)->firstOrFail();
 
+        $section = $village->section_id ? \App\Models\Section::find($village->section_id) : null;
+        if ($section && !($section->show_tariffs ?? true)) {
+            abort(404);
+        }
+
         $set = TariffSet::where('village_id', $village->id)
             ->where('status', 'published')
             ->orderByDesc('jalali_year')
